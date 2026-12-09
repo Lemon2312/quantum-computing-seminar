@@ -610,6 +610,39 @@ svg.zx{display:block;width:100%;height:auto;user-select:none;-webkit-user-select
 .atlas,.route{font-family:"Hiragino Sans","Noto Sans CJK JP",sans-serif}
 .supp-figure{flex:1}
 .route{display:block;width:100%;height:auto;flex:1;min-height:0;margin:4px auto 0}
+
+/* HTML previews that do not run scripts can scroll through the same headings and figures. */
+@media screen {
+  html:not(.presentation), html:not(.presentation) body { height: auto; overflow: auto; }
+  html:not(.presentation) #viewport, html:not(.presentation) #stage {
+    position: static; width: 100%; height: auto; overflow: visible; transform: none;
+  }
+  html:not(.presentation) #stage { counter-reset: slide-number; touch-action: auto; }
+  html:not(.presentation) .slide {
+    position: relative; inset: auto; opacity: 1; transform: none; pointer-events: auto;
+    padding: clamp(18px, 4vw, 46px); min-height: min(64vw, 720px);
+    background: var(--bg); counter-increment: slide-number; overflow: hidden;
+  }
+  html:not(.presentation) .slide .frag, html:not(.presentation) .slide .pop {
+    opacity: 1; transform: none;
+  }
+  html:not(.presentation) .picture > svg, html:not(.presentation) .supp-figure,
+  html:not(.presentation) .route { height: auto; max-height: 55vh; }
+  html:not(.presentation) .chap, html:not(.presentation) h2 { flex: none; }
+  html:not(.presentation) .pageno::after { content: counter(slide-number); }
+  html:not(.presentation) #penbar, html:not(.presentation) #ui, html:not(.presentation) #progress { display: none; }
+}
+@media screen and (max-width: 760px) {
+  html:not(.presentation) h2 { font-size: clamp(21px, 5vw, 34px); padding-left: 42px; }
+  html:not(.presentation) h2::before { width: 32px; }
+  html:not(.presentation) .body.cols { display: flex; flex-direction: column; }
+  html:not(.presentation) .body.cols .card { width: 100%; }
+  html:not(.presentation) .sumfig svg.zx { width: 100%; height: auto; }
+  html:not(.presentation) .bite-scene .atlas { height: auto; }
+  html:not(.presentation) .door-wrap { gap: 18px; padding: 0; }
+  html:not(.presentation) .door-num { width: 72px; height: 72px; font-size: 44px; flex: none; }
+  html:not(.presentation) .door h1, html:not(.presentation) .bite-head h1 { font-size: 36px; }
+}
 </style>
 </head>
 <body>
@@ -675,7 +708,9 @@ svg.zx{display:block;width:100%;height:auto;user-select:none;-webkit-user-select
   <h2>並べると 0 と 1 の列になる<small>2.2（ビット）</small></h2>
   <div class="body wide-fig">
     <div class="card pop">
-      <svg class="zx" id="zStr" viewBox="0 0 600 220"></svg>
+      <svg class="zx" id="zStr" viewBox="127 16 346 190">
+      <g class="static-frame"><g><path class="zw" d="M164,110 C164,70 164,70 164,30"></path><path class="zw" d="M232,110 C232,70 232,70 232,30"></path><path class="zw" d="M300,110 C300,70 300,70 300,30"></path><path class="zw" d="M368,110 C368,70 368,70 368,30"></path><path class="zw" d="M436,110 C436,70 436,70 436,30"></path></g><g><g transform="translate(164,110)" class="zn r"><circle r="23"></circle><text style="font-size: 14px;">180°</text></g><text x="164" y="172" class="zt big o">1</text><g transform="translate(232,110)" class="zn r"><circle r="23"></circle><text style="font-size: 14px;"></text></g><text x="232" y="172" class="zt big">0</text><g transform="translate(300,110)" class="zn r"><circle r="23"></circle><text style="font-size: 14px;"></text></g><text x="300" y="172" class="zt big">0</text><g transform="translate(368,110)" class="zn r"><circle r="23"></circle><text style="font-size: 14px;">180°</text></g><text x="368" y="172" class="zt big o">1</text><g transform="translate(436,110)" class="zn r"><circle r="23"></circle><text style="font-size: 14px;"></text></g><text x="436" y="172" class="zt big">0</text></g></g>
+    </svg>
     </div>
     <p class="lead pop" style="--d:.1s;text-align:center;margin:0">1 つ 1 つの量子ビットを 0 か 1 にすると、ふつうのコンピュータと同じ <b class="k">0 と 1 の列</b></p>
   </div>
@@ -698,7 +733,9 @@ svg.zx{display:block;width:100%;height:auto;user-select:none;-webkit-user-select
 <section class="slide" data-id="copy" aria-label="緑のCOPY：入力0と1">
 <div class="chap">SECTION 2 ／ 緑のクモはビットをコピーする</div>
   <h2>緑のクモは 0 も 1 もコピーする<small>2.2（COPY）</small></h2>
-<div class="picture"><svg id="zCopy" class="zx" viewBox="0 -40 660 465" role="img" aria-label="緑のCOPY：入力0と1"></svg></div><div class="pageno"></div></section>
+<div class="picture"><svg id="zCopy" class="zx" viewBox="60 -49.23818588256836 554 473.2381896972656" role="img" aria-label="緑のCOPY：入力0と1">
+      <g class="static-frame"><g><g><path class="zw" d="M180,140 C180,81 110,81 110,22"></path><path class="zw" d="M180,140 C180,81 250,81 250,22"></path><path class="zw" d="M180,140 C180,186 180,186 180,232"></path></g><g><g transform="translate(180,140)" class="zn g"><circle r="26"></circle><text style="font-size: 14px;"></text></g><g transform="translate(180,232)" class="zn r"><circle r="21"></circle><text style="font-size: 12.5px;"></text></g><text x="128" y="236" class="zt big b">0</text></g></g><g transform="translate(300,0)"><g><path class="zw" d="M180,140 C180,81 110,81 110,22"></path><path class="zw" d="M180,140 C180,81 250,81 250,22"></path><path class="zw" d="M180,140 C180,186 180,186 180,232"></path></g><g><g transform="translate(180,140)" class="zn g"><circle r="26"></circle><text style="font-size: 14px;"></text></g><g transform="translate(180,232)" class="zn r"><circle r="21"></circle><text style="font-size: 12.5px;">180°</text></g><text x="128" y="236" class="zt big b">1</text></g></g><text x="180" y="-18" class="zt hd">入力が 0</text><text x="480" y="-18" class="zt hd">入力が 1</text><line x1="330" y1="-30" x2="330" y2="410" class="zsep"></line><g transform="translate(30,272)"><g><path class="zw" d="M70,60 C70,34 44,34 44,8"></path><path class="zw" d="M70,60 C70,34 96,34 96,8"></path><path class="zw" d="M70,60 C70,86 70,86 70,112"></path><path class="zw" d="M205,84 C205,52 205,52 205,20"></path><path class="zw" d="M255,84 C255,52 255,52 255,20"></path></g><g><g transform="translate(70,60)" class="zn g"><circle r="19"></circle><text style="font-size: 12.5px;"></text></g><g transform="translate(70,112)" class="zn r"><circle r="15"></circle><text style="font-size: 10px;"></text></g><text x="145" y="72" class="zt eqs">=</text><text x="145" y="42" class="zt sm">コピー</text><g transform="translate(205,84)" class="zn r"><circle r="15"></circle><text style="font-size: 10px;"></text></g><g transform="translate(255,84)" class="zn r"><circle r="15"></circle><text style="font-size: 10px;"></text></g></g></g><g transform="translate(330,272)"><g><path class="zw" d="M70,60 C70,34 44,34 44,8"></path><path class="zw" d="M70,60 C70,34 96,34 96,8"></path><path class="zw" d="M70,60 C70,86 70,86 70,112"></path><path class="zw" d="M205,84 C205,52 205,52 205,20"></path><path class="zw" d="M255,84 C255,52 255,52 255,20"></path></g><g><g transform="translate(70,60)" class="zn g"><circle r="19"></circle><text style="font-size: 12.5px;"></text></g><g transform="translate(70,112)" class="zn r"><circle r="15"></circle><text style="font-size: 10px;">180°</text></g><text x="145" y="72" class="zt eqs">=</text><text x="145" y="42" class="zt sm">コピー</text><g transform="translate(205,84)" class="zn r"><circle r="15"></circle><text style="font-size: 10px;">180°</text></g><g transform="translate(255,84)" class="zn r"><circle r="15"></circle><text style="font-size: 10px;">180°</text></g></g></g></g>
+    </svg></div><div class="pageno"></div></section>
 
 <!-- 扉 3 -->
 <section class="slide door" style="--c:var(--blue)">
@@ -723,7 +760,9 @@ svg.zx{display:block;width:100%;height:auto;user-select:none;-webkit-user-select
   <div class="chap">SECTION 3 ／ ADD 箱</div>
   <h2>赤のクモ＝ADD箱（XOR）</h2>
   <div class="body cols">
-    <div class="card pop"><svg class="zx" id="zAddBox" viewBox="0 0 260 300"></svg></div>
+    <div class="card pop"><svg class="zx" id="zAddBox" viewBox="41.00162124633789 -12.297412872314453 177.9967803955078 330.5948486328125">
+      <g class="static-frame"><g><path class="zw" d="M130,140 C130,92 130,92 130,44"></path><path class="zw" d="M130,140 C130,199 72,199 72,258"></path><path class="zw" d="M130,140 C130,199 188,199 188,258"></path></g><g><g transform="translate(130,140)" class="zn r"><circle r="26"></circle><text style="font-size: 14px;"></text></g><text x="62" y="284" class="zt big b">a</text><text x="198" y="284" class="zt big b">b</text><text x="130" y="22" class="zt big o">a ⊕ b</text></g></g>
+    </svg></div>
     <div>
       <p class="lead pop">ビットには 2 がないので <b class="k">1 + 1 = 0</b> とする。<br>この箱を <b>ADD 箱</b> とよび、<b class="k">⊕</b> で書く</p>
       <div class="xor4 pop" style="--d:.1s">
@@ -742,13 +781,17 @@ svg.zx{display:block;width:100%;height:auto;user-select:none;-webkit-user-select
 <section class="slide" data-id="not" aria-label="NOT：0は1に、1は0に">
 <div class="chap">SECTION 3 ／ NOT 箱</div>
   <h2>180° の赤のクモは NOT 箱（0 と 1 を入れかえる）<small>2.2（NOT）</small></h2>
-<div class="picture"><svg id="zNot" class="zx" viewBox="10 0 470 250" role="img" aria-label="NOT：0は1に、1は0に"></svg></div><div class="pageno"></div></section>
+<div class="picture"><svg id="zNot" class="zx" viewBox="10 0 470 250" role="img" aria-label="NOT：0は1に、1は0に">
+      <g class="static-frame"><g><path class="zw" d="M60,90 C60,57.5 60,57.5 60,25"></path><path class="zw" d="M60,90 C60,131 60,131 60,172"></path><path class="zw" d="M188,125 C188,92.5 188,92.5 188,60"></path><path class="zw" d="M305,90 C305,57.5 305,57.5 305,25"></path><path class="zw" d="M305,90 C305,131 305,131 305,172"></path><path class="zw" d="M433,125 C433,92.5 433,92.5 433,60"></path></g><g><g transform="translate(60,90)" class="zn r"><circle r="21"></circle><text style="font-size: 12.5px;">180°</text></g><g transform="translate(60,172)" class="zn r"><circle r="16"></circle><text style="font-size: 10px;"></text></g><text x="125" y="112" class="zt eqs">=</text><text x="125" y="82" class="zt sm">融合</text><g transform="translate(188,125)" class="zn r"><circle r="17"></circle><text style="font-size: 12.5px;">180°</text></g><text x="60" y="222" class="zt big b">NOT 0</text><text x="188" y="222" class="zt big o">1</text><g transform="translate(305,90)" class="zn r"><circle r="21"></circle><text style="font-size: 12.5px;">180°</text></g><g transform="translate(305,172)" class="zn r"><circle r="16"></circle><text style="font-size: 10px;">180°</text></g><text x="370" y="112" class="zt eqs">=</text><text x="370" y="82" class="zt sm">融合</text><g transform="translate(433,125)" class="zn r"><circle r="17"></circle><text style="font-size: 12.5px;"></text></g><text x="305" y="222" class="zt big b">NOT 1</text><text x="433" y="222" class="zt big o">0</text></g></g>
+    </svg></div><div class="pageno"></div></section>
 
 <!-- ADD に 1 を入れると NOT -->
 <section class="slide" data-id="addnot" aria-label="ADDに1を入れるとNOTになる">
 <div class="chap">SECTION 3 ／ 箱どうしの関係</div>
   <h2>ADD 箱に 1 を差しこむと NOT 箱になる<small>2.2（ADD と NOT）</small></h2>
-<div class="picture"><svg id="zAnEq" class="zx" viewBox="0 0 330 240" role="img" aria-label="ADDに1を入れるとNOTになる"></svg></div><div class="pageno"></div></section>
+<div class="picture"><svg id="zAnEq" class="zx" viewBox="0 0 330 240" role="img" aria-label="ADDに1を入れるとNOTになる">
+      <g class="static-frame"><g><path class="zw" d="M80,95 C80,60 80,60 80,25"></path><path class="zw" d="M80,95 C80,150 42,150 42,205"></path><path class="zw" d="M80,95 C80,121.5 128,121.5 128,148"></path><path class="zw" d="M262,110 C262,67.5 262,67.5 262,25"></path><path class="zw" d="M262,110 C262,145 262,145 262,180"></path></g><g><g transform="translate(80,95)" class="zn r"><circle r="22"></circle><text style="font-size: 12.5px;"></text></g><g transform="translate(128,148)" class="zn r"><circle r="17"></circle><text style="font-size: 12.5px;">180°</text></g><text x="160" y="158" class="zt big b">1</text><text x="195" y="110" class="zt eqs">=</text><g transform="translate(262,110)" class="zn r"><circle r="24"></circle><text style="font-size: 14px;">180°</text></g><text x="262" y="200" class="zt tag">NOT</text></g></g>
+    </svg></div><div class="pageno"></div></section>
 
 <!-- 扉 4 -->
 <section class="slide door" style="--c:var(--purple)">
@@ -767,7 +810,9 @@ svg.zx{display:block;width:100%;height:auto;user-select:none;-webkit-user-select
   <div class="chap">SECTION 4 ／ CNOT</div>
   <h2>CNOT は 3 本足の緑と赤のクモの握手<small>2.2（CNOT）</small></h2>
   <div class="body cols">
-    <div class="card pop"><svg class="zx" id="zCn" viewBox="0 0 420 330"></svg></div>
+    <div class="card pop"><svg class="zx" id="zCn" viewBox="108 -14.386669278144836 204 358.7733459472656">
+      <g class="static-frame"><g><path class="zw" d="M150,165 C150,98.5 150,98.5 150,32"></path><path class="zw" d="M150,165 C150,231.5 150,231.5 150,298"></path><path class="zw" d="M270,165 C270,98.5 270,98.5 270,32"></path><path class="zw" d="M270,165 C270,231.5 270,231.5 270,298"></path><path class="zw" d="M150,165 C210,165 210,165 270,165"></path></g><g><g transform="translate(150,165)" class="zn g"><circle r="28"></circle><text style="font-size: 14px;"></text></g><g transform="translate(270,165)" class="zn r"><circle r="28"></circle><text style="font-size: 14px;"></text></g><text x="150" y="318" class="zt ">入力 1</text><text x="270" y="318" class="zt ">入力 2</text><text x="150" y="12" class="zt ">出力 1</text><text x="270" y="12" class="zt ">出力 2</text><text x="210" y="140" class="zt tag">握手</text></g></g>
+    </svg></div>
     <div>
       <ul class="plain">
         <li class="pop"><span class="ico">2</span><span><b>入力 2 本・出力 2 本</b> の箱</span></li>
@@ -783,7 +828,9 @@ svg.zx{display:block;width:100%;height:auto;user-select:none;-webkit-user-select
 <section class="slide" data-id="cnotstep" aria-label="CNOT：制御のコピーと標的への加算">
 <div class="chap">SECTION 4 ／ CNOT の中で何が起きている？</div>
   <h2>左が 0 なら右はそのまま、1 なら右に NOT<small>2.2（CNOT）</small></h2>
-<div class="picture"><svg id="zCs" class="zx" viewBox="0 -40 800 530" role="img" aria-label="CNOT：制御のコピーと標的への加算"></svg></div><div class="pageno"></div></section>
+<div class="picture"><svg id="zCs" class="zx" viewBox="57 -49.19184112548828 683.04736328125 543.1918334960938" role="img" aria-label="CNOT：制御のコピーと標的への加算">
+      <g class="static-frame"><g><g><path class="zw" d="M150,160 C150,91 150,91 150,22"></path><path class="zw" d="M270,160 C270,91 270,91 270,22"></path><path class="zw" d="M150,160 C210,160 210,160 270,160"></path><path class="zw" d="M150,160 C150,209 150,209 150,258"></path><path class="zw" d="M270,160 C270,231 270,231 270,302"></path></g><g><g transform="translate(150,160)" class="zn g"><circle r="26"></circle><text style="font-size: 14px;"></text></g><g transform="translate(270,160)" class="zn r"><circle r="26"></circle><text style="font-size: 14px;"></text></g><g transform="translate(150,258)" class="zn r"><circle r="21"></circle><text style="font-size: 12.5px;"></text></g><text x="104" y="262" class="zt big b">0</text></g></g><g transform="translate(350,0)"><g><path class="zw" d="M150,160 C150,91 150,91 150,22"></path><path class="zw" d="M270,160 C270,91 270,91 270,22"></path><path class="zw" d="M150,160 C210,160 210,160 270,160"></path><path class="zw" d="M150,160 C150,209 150,209 150,258"></path><path class="zw" d="M270,160 C270,231 270,231 270,302"></path></g><g><g transform="translate(150,160)" class="zn g"><circle r="26"></circle><text style="font-size: 14px;"></text></g><g transform="translate(270,160)" class="zn r"><circle r="26"></circle><text style="font-size: 14px;"></text></g><g transform="translate(150,258)" class="zn r"><circle r="21"></circle><text style="font-size: 12.5px;">180°</text></g><text x="104" y="262" class="zt big b">1</text></g></g><text x="210" y="-18" class="zt hd">左が 0</text><text x="560" y="-18" class="zt hd">左が 1</text><line x1="425" y1="-30" x2="425" y2="480" class="zsep"></line><g transform="translate(50,325)"><g><path class="zw" d="M40,65 C40,36.5 40,36.5 40,8"></path><path class="zw" d="M115,65 C115,36.5 115,36.5 115,8"></path><path class="zw" d="M40,65 C77.5,65 77.5,65 115,65"></path><path class="zw" d="M40,65 C40,96.5 40,96.5 40,128"></path><path class="zw" d="M115,65 C115,107.5 115,107.5 115,150"></path><path class="zw" d="M228,92 C228,60 228,60 228,28"></path><path class="zw" d="M290,8 L290,150"></path></g><g><g transform="translate(40,65)" class="zn g"><circle r="19"></circle><text style="font-size: 12.5px;"></text></g><g transform="translate(115,65)" class="zn r"><circle r="19"></circle><text style="font-size: 12.5px;"></text></g><g transform="translate(40,128)" class="zn r"><circle r="15"></circle><text style="font-size: 10px;"></text></g><text x="172" y="80" class="zt eqs">=</text><text x="172" y="50" class="zt sm">融合</text><g transform="translate(228,92)" class="zn r"><circle r="15"></circle><text style="font-size: 10px;"></text></g></g></g><g transform="translate(400,325)"><g><path class="zw" d="M40,65 C40,36.5 40,36.5 40,8"></path><path class="zw" d="M115,65 C115,36.5 115,36.5 115,8"></path><path class="zw" d="M40,65 C77.5,65 77.5,65 115,65"></path><path class="zw" d="M40,65 C40,96.5 40,96.5 40,128"></path><path class="zw" d="M115,65 C115,107.5 115,107.5 115,150"></path><path class="zw" d="M228,92 C228,60 228,60 228,28"></path><path class="zw" d="M290,80 C290,44 290,44 290,8"></path><path class="zw" d="M290,80 C290,115 290,115 290,150"></path></g><g><g transform="translate(40,65)" class="zn g"><circle r="19"></circle><text style="font-size: 12.5px;"></text></g><g transform="translate(115,65)" class="zn r"><circle r="19"></circle><text style="font-size: 12.5px;"></text></g><g transform="translate(40,128)" class="zn r"><circle r="15"></circle><text style="font-size: 10px;">180°</text></g><text x="172" y="80" class="zt eqs">=</text><text x="172" y="50" class="zt sm">融合</text><g transform="translate(228,92)" class="zn r"><circle r="15"></circle><text style="font-size: 10px;">180°</text></g><g transform="translate(290,80)" class="zn r"><circle r="17"></circle><text style="font-size: 12.5px;">180°</text></g></g></g></g>
+    </svg></div><div class="pageno"></div></section>
 
 <!-- CNOT の入力と出力 -->
 
@@ -801,7 +848,9 @@ svg.zx{display:block;width:100%;height:auto;user-select:none;-webkit-user-select
       <div class="sl pop" style="--d:0.28s;--c:var(--blue)"><span class="sl-n">5</span><div><b>180° の赤のクモ</b> は <b class="k">NOT 箱</b>（0 と 1 を入れかえる）</div></div>
       <div class="sl pop" style="--d:0.35s;--c:var(--purple)"><span class="sl-n">6</span><div><b class="k">CNOT ＝ COPY ＋ ADD</b></div></div>
     </div>
-    <div class="card pop" style="--d:.2s"><svg class="zx" id="zSum" viewBox="0 0 480 450"></svg></div>
+    <div class="card pop" style="--d:.2s"><svg class="zx" id="zSum" viewBox="74 13 351 456.2342224121094">
+      <g class="static-frame"><g><path class="zw" d="M120,90 C120,57.5 120,57.5 120,25"></path><path class="zw" d="M360,90 C360,57.5 360,57.5 360,25"></path><path class="zw" d="M120,215 C120,188.5 86,188.5 86,162"></path><path class="zw" d="M120,215 C120,188.5 154,188.5 154,162"></path><path class="zw" d="M120,215 C120,238.5 120,238.5 120,262"></path><path class="zw" d="M360,208 C360,185 360,185 360,162"></path><path class="zw" d="M360,208 C360,235 326,235 326,262"></path><path class="zw" d="M360,208 C360,235 394,235 394,262"></path><path class="zw" d="M120,365 C120,341.5 120,341.5 120,318"></path><path class="zw" d="M120,365 C120,388.5 120,388.5 120,412"></path><path class="zw" d="M326,365 C326,341.5 326,341.5 326,318"></path><path class="zw" d="M326,365 C326,388.5 326,388.5 326,412"></path><path class="zw" d="M394,365 C394,341.5 394,341.5 394,318"></path><path class="zw" d="M394,365 C394,388.5 394,388.5 394,412"></path><path class="zw" d="M326,365 C360,365 360,365 394,365"></path></g><g><g transform="translate(120,90)" class="zn r"><circle r="22"></circle><text style="font-size: 12.5px;"></text></g><text x="120" y="135" class="zt dl">0</text><g transform="translate(360,90)" class="zn r"><circle r="22"></circle><text style="font-size: 12.5px;">180°</text></g><text x="360" y="135" class="zt dl">1</text><g transform="translate(120,215)" class="zn g"><circle r="22"></circle><text style="font-size: 12.5px;"></text></g><text x="120" y="290" class="zt dl">COPY</text><g transform="translate(360,208)" class="zn r"><circle r="22"></circle><text style="font-size: 12.5px;"></text></g><text x="360" y="290" class="zt dl">ADD ⊕</text><g transform="translate(120,365)" class="zn r"><circle r="22"></circle><text style="font-size: 12.5px;">180°</text></g><text x="120" y="440" class="zt dl">NOT</text><g transform="translate(326,365)" class="zn g"><circle r="19"></circle><text style="font-size: 12.5px;"></text></g><g transform="translate(394,365)" class="zn r"><circle r="19"></circle><text style="font-size: 12.5px;"></text></g><text x="360" y="440" class="zt dl">CNOT</text></g></g>
+    </svg></div>
   </div>
   <div class="pageno"></div>
 </section>
@@ -826,6 +875,8 @@ svg.zx{display:block;width:100%;height:auto;user-select:none;-webkit-user-select
   <button id="inkClear" title="このスライドの書き込みを全部消す">🗑️</button>
 </div>
 <script>
+document.documentElement.classList.add('presentation');
+document.querySelectorAll('.static-frame').forEach(frame => frame.remove());
 const NS = 'http://www.w3.org/2000/svg';
 const $ = s => document.querySelector(s);
 function el(tag, attrs, parent) {
