@@ -582,8 +582,6 @@ svg.zx{display:block;width:100%;height:auto;user-select:none;-webkit-user-select
 .zsep{stroke:#c9c5da;stroke-width:2.5;stroke-dasharray:10 8}
 /* まとめ：項目と文章は左、1・2 ページと同じビットの辞書の図を右 */
 .body.sumfig{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:26px;align-items:center}
-.sumfig .sumlist{gap:12px !important}
-.sumfig .sumlist .sl{font-size:22px !important;padding:10px 18px !important}
 .sumfig .card{padding:12px 18px}
 .sumfig svg.zx{height:470px;width:auto}
 /* 補足・教科書外 */
@@ -679,7 +677,8 @@ svg.zx{display:block;width:100%;height:auto;user-select:none;-webkit-user-select
   html:not(.presentation) h2::before { width: 32px; }
   html:not(.presentation) .body.cols { display: flex; flex-direction: column; }
   html:not(.presentation) .body.cols .card { width: 100%; }
-  html:not(.presentation) .sumfig svg.zx { width: 100%; height: auto; }
+  html:not(.presentation) .body.sumfig { grid-template-columns:1fr; }
+  html:not(.presentation) .sumfig svg.zx { width:100%; height:auto; max-height:55vh; }
   html:not(.presentation) .bite-scene .atlas { height: auto; }
   html:not(.presentation) .door-wrap { gap: 18px; padding: 0; }
   html:not(.presentation) .door-num { width: 72px; height: 72px; font-size: 44px; flex: none; }
@@ -737,6 +736,7 @@ svg.zx{display:block;width:100%;height:auto;user-select:none;-webkit-user-select
 <h2>目標：CNOT ゲートを構成する</h2>
 <svg class="route" viewBox="0 0 1100 485" role="img" aria-label="0 と 1 の表現から、緑のクモの COPY と赤のクモの ADD に分岐し、両者をつないで CNOT を構成する">
 <defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#485c56" stroke-width="1.3"/></marker></defs>
+<g id="cnot-route">
 <g fill="none" stroke="#485c56" stroke-width="3.5" marker-end="url(#tip)">
 <path d="M550 91 V111 Q550 125 535 125 H290 Q268 125 268 148 V171"/>
 <path d="M550 91 V111 Q550 125 565 125 H810 Q832 125 832 148 V171"/>
@@ -755,7 +755,8 @@ svg.zx{display:block;width:100%;height:auto;user-select:none;-webkit-user-select
 <g stroke="#292d36" stroke-width="4" fill="none"><path d="M259 375V438M327 375V438M259 407H327"/></g>
 <circle cx="259" cy="407" r="16" fill="#65b784" stroke="#24312d" stroke-width="3"/><circle cx="327" cy="407" r="16" fill="#ef938a" stroke="#24312d" stroke-width="3"/>
 <text x="617" y="405" font-weight="800" font-size="39">CNOT ＝ COPY ＋ ADD</text>
-<text x="617" y="443" font-size="23">制御ビットのコピーを標的ビットに足す</text></g></svg>
+<text x="617" y="443" font-size="23">制御ビットのコピーを標的ビットに足す</text></g>
+</g></svg>
 <div class="pageno"></div></section>
 
 <section class="slide" data-id="cnotIntro" aria-label="補足：CNOTゲート"><div class="chap">補足 ／ Controlled NOT</div><h2>CNOT は制御ビットが 1 のときだけ標的ビットを反転</h2><svg class="supp-figure atlas" viewBox="0 0 1100 385" role="img" aria-label="CNOTの全4通り。下が入力、上が出力。00から00、01から01、10から11、11から10。">
@@ -836,7 +837,7 @@ svg.zx{display:block;width:100%;height:auto;user-select:none;-webkit-user-select
 <!-- 2 つのビット状態 -->
 <section class="slide" data-id="bitstate" data-section="1" aria-label="赤の 0° は 0、赤の 180° は 1">
 <div class="chap">SECTION 1 ／ 1 量子ビットの「ビット状態」</div>
-  <h2>2 つの状態だけを許す：赤 0° ＝ 0、赤 180° ＝ 1</h2>
+  <h2>赤 0° ＝ 0、赤 180° ＝ 1</h2>
 <div class="picture"><svg class="atlas" viewBox="0 0 1000 480" role="img" aria-label="1本脚の赤い状態。0° がビット0、180° がビット1"><path d="M265 210 v-120" fill="none" stroke="#282c37" stroke-width="6.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="265" cy="210" r="64" fill="#c43c4c" stroke="#282c37" stroke-width="4.9"/><path d="M735 210 v-120" fill="none" stroke="#282c37" stroke-width="6.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="735" cy="210" r="64" fill="#c43c4c" stroke="#282c37" stroke-width="4.9"/><text x="735" y="210" text-anchor="middle" dominant-baseline="central" font-size="51" font-weight="700" fill="white">180°</text><text x="265" y="355" text-anchor="middle" dominant-baseline="central" font-size="92" font-weight="700" fill="#202832">0</text><text x="735" y="355" text-anchor="middle" dominant-baseline="central" font-size="92" font-weight="700" fill="#202832">1</text></svg></div><div class="pageno"></div></section>
 
 <!-- ビット列 -->
@@ -922,18 +923,19 @@ svg.zx{display:block;width:100%;height:auto;user-select:none;-webkit-user-select
 <!-- CNOT の形 -->
 <section class="slide" data-id="cnot" data-section="4">
   <div class="chap">SECTION 4 ／ CNOT</div>
-  <h2>CNOT は 3 本足の緑と赤のクモの握手</h2>
-  <div class="body cols">
-    <div class="card pop"><svg class="zx" id="zCn" viewBox="108 -14.386669278144836 204 358.7733459472656">
-      <g class="static-frame"><g><path class="zw" d="M150,165 C150,98.5 150,98.5 150,32"></path><path class="zw" d="M150,165 C150,231.5 150,231.5 150,298"></path><path class="zw" d="M270,165 C270,98.5 270,98.5 270,32"></path><path class="zw" d="M270,165 C270,231.5 270,231.5 270,298"></path><path class="zw" d="M150,165 C210,165 210,165 270,165"></path></g><g><g transform="translate(150,165)" class="zn g"><circle r="28"></circle><text style="font-size: 14px;"></text></g><g transform="translate(270,165)" class="zn r"><circle r="28"></circle><text style="font-size: 14px;"></text></g><text x="150" y="318" class="zt ">入力 1</text><text x="270" y="318" class="zt ">入力 2</text><text x="150" y="12" class="zt ">出力 1</text><text x="270" y="12" class="zt ">出力 2</text><text x="210" y="140" class="zt tag">握手</text></g></g>
-    </svg></div>
-    <div>
-      <ul class="plain">
-        <li class="pop"><span class="ico">2</span><span><b>入力 2 本・出力 2 本</b> の箱</span></li>
-        <li class="pop" style="--d:.08s"><span class="ico">―</span><span>3 本足の緑と 3 本足の赤が、横の線でつながる</span></li>
-        <li class="pop" style="--d:.16s"><span class="ico">C</span><span>左が <b class="k">制御ビット</b>、右が <b class="k">標的ビット</b>。制御ビットが 1 のとき、標的ビットを反転する</span></li>
-      </ul>
-    </div>
+  <h2>CNOT は緑と赤のクモをつないだ図</h2>
+  <div class="picture">
+    <svg class="atlas" viewBox="0 0 1100 480" role="img" aria-label="左の入力1は制御ビット、右の入力2は標的ビット。左の緑のクモと右の赤のクモを横の線でつなぐ。">
+      <path d="M360 75V367 M740 75V367 M360 225H740" fill="none" stroke="#282c37" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="360" cy="225" r="39" fill="#17935f" stroke="#282c37" stroke-width="4"/>
+      <circle cx="740" cy="225" r="39" fill="#c43c4c" stroke="#282c37" stroke-width="4"/>
+      <g fill="#202832" text-anchor="middle" font-size="33" font-weight="700">
+        <text x="360" y="54">出力 1</text>
+        <text x="740" y="54">出力 2</text>
+        <text x="360" y="420">入力 1（制御ビット）</text>
+        <text x="740" y="420">入力 2（標的ビット）</text>
+      </g>
+    </svg>
   </div>
   <div class="pageno"></div>
 </section>
@@ -954,14 +956,9 @@ svg.zx{display:block;width:100%;height:auto;user-select:none;-webkit-user-select
   <div class="chap">Summary ／ 2.2</div>
   <h2>2.2 のまとめ</h2>
   <div class="body sumfig">
-    <div class="sumlist">
-      <div class="sl pop" style="--d:0.00s;--c:var(--ink)"><span class="sl-n">1</span><div><b class="k">0 と 1</b> の表現</div></div>
-      <div class="sl pop" style="--d:0.07s;--c:var(--ink)"><span class="sl-n">2</span><div>2 つの状態だけを許す：<b>赤 0° ＝ 0、赤 180° ＝ 1</b></div></div>
-      <div class="sl pop" style="--d:0.14s;--c:var(--accent)"><span class="sl-n">3</span><div><b>緑のクモ</b> は 0 も 1 も <b class="k">コピー</b> する</div></div>
-      <div class="sl pop" style="--d:0.21s;--c:var(--blue)"><span class="sl-n">4</span><div><b>ADD 箱</b>：ビットの足し算では <b class="k">1 + 1 = 0</b></div></div>
-      <div class="sl pop" style="--d:0.28s;--c:var(--blue)"><span class="sl-n">5</span><div><b>180° の赤のクモ</b> は <b class="k">NOT 箱</b>（0 と 1 を入れかえる）</div></div>
-      <div class="sl pop" style="--d:0.35s;--c:var(--purple)"><span class="sl-n">6</span><div><b class="k">CNOT ＝ COPY ＋ ADD</b></div></div>
-    </div>
+    <svg class="route" viewBox="0 0 1100 485" role="img" aria-label="0 と 1 の表現から COPY と ADD に分かれ、CNOT ＝ COPY ＋ ADD で合流する">
+      <use href="#cnot-route"/>
+    </svg>
     <div class="card pop" style="--d:.2s"><svg class="zx" id="zSum" viewBox="74 13 351 456.2342224121094">
       <g class="static-frame"><g><path class="zw" d="M120,90 C120,57.5 120,57.5 120,25"></path><path class="zw" d="M360,90 C360,57.5 360,57.5 360,25"></path><path class="zw" d="M120,215 C120,188.5 86,188.5 86,162"></path><path class="zw" d="M120,215 C120,188.5 154,188.5 154,162"></path><path class="zw" d="M120,215 C120,238.5 120,238.5 120,262"></path><path class="zw" d="M360,208 C360,185 360,185 360,162"></path><path class="zw" d="M360,208 C360,235 326,235 326,262"></path><path class="zw" d="M360,208 C360,235 394,235 394,262"></path><path class="zw" d="M120,365 C120,341.5 120,341.5 120,318"></path><path class="zw" d="M120,365 C120,388.5 120,388.5 120,412"></path><path class="zw" d="M326,365 C326,341.5 326,341.5 326,318"></path><path class="zw" d="M326,365 C326,388.5 326,388.5 326,412"></path><path class="zw" d="M394,365 C394,341.5 394,341.5 394,318"></path><path class="zw" d="M394,365 C394,388.5 394,388.5 394,412"></path><path class="zw" d="M326,365 C360,365 360,365 394,365"></path></g><g><g transform="translate(120,90)" class="zn r"><circle r="22"></circle><text style="font-size: 12.5px;"></text></g><text x="120" y="135" class="zt dl">0</text><g transform="translate(360,90)" class="zn r"><circle r="22"></circle><text style="font-size: 12.5px;">180°</text></g><text x="360" y="135" class="zt dl">1</text><g transform="translate(120,215)" class="zn g"><circle r="22"></circle><text style="font-size: 12.5px;"></text></g><text x="120" y="290" class="zt dl">COPY</text><g transform="translate(360,208)" class="zn r"><circle r="22"></circle><text style="font-size: 12.5px;"></text></g><text x="360" y="290" class="zt dl">ADD</text><g transform="translate(120,365)" class="zn r"><circle r="22"></circle><text style="font-size: 12.5px;">180°</text></g><text x="120" y="440" class="zt dl">NOT</text><g transform="translate(326,365)" class="zn g"><circle r="19"></circle><text style="font-size: 12.5px;"></text></g><g transform="translate(394,365)" class="zn r"><circle r="19"></circle><text style="font-size: 12.5px;"></text></g><text x="360" y="440" class="zt dl">CNOT</text></g></g>
     </svg></div>
@@ -1289,15 +1286,8 @@ zfig('zAnEq', {
   w: { o: { a: 'S', b: [80, 25] }, i: { a: 'S', b: [42, 205] }, p: { a: 'S', b: 'P' }, no: { a: 'N', b: [262, 25] }, ni: { a: 'N', b: [262, 180] } },
 });
 
-/* ---------- CNOT の形（静止図） ---------- */
-zfig('zCn', {
-  n: { G: { x: 150, y: 165, c: 'g', r: 28 }, X: { x: 270, y: 165, c: 'r', r: 28 },
-    i1: { x: 150, y: 318, t: '入力 1', cls: '' }, i2: { x: 270, y: 318, t: '入力 2', cls: '' }, o1: { x: 150, y: 12, t: '出力 1', cls: '' }, o2: { x: 270, y: 12, t: '出力 2', cls: '' },
-    hd: { x: 210, y: 140, t: '握手', cls: 'tag' } },
-  w: { a: { a: 'G', b: [150, 32] }, b: { a: 'G', b: [150, 298] }, c: { a: 'X', b: [270, 32] }, d: { a: 'X', b: [270, 298] }, h: { a: 'G', b: 'X', h: 1 } },
-});
 /* =====================================================================
-   CNOT：緑（コピー）と赤（ADD）の握手
+   CNOT：緑（コピー）と赤（ADD）をつないだ図
    a = 左の入力、b = 右の入力（null なら右は入力なしの線）
    ===================================================================== */
 function cnotStates(a, b) {
