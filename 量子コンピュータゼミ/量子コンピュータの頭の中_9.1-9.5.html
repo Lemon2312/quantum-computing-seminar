@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>量子テレポーテーション ― 第9章</title>
+<style>
+/* 量子コンピュータゼミのポップ調テーマ ＋ 共通部品の見た目。6.1-7.9 のスライドから切り出し、8.1-8.10 で追加した部品を足したもの */
+:root{
+  --ink:#1f1a3d; --muted:#6b6790; --line:#1f1a3d; --bg:#fffaf0;
+  --accent:#ff6b1a; --accent-d:#e04e00; --accent-l:#fff1c2;
+  --blue:#3b6cff; --blue-l:#dfe8ff; --green:#14a35a;
+  --off:#b9b5d0; --pink:#ff4f9a; --yellow:#ffd53d; --purple:#8a5cff;
+  --hard:4px 4px 0 var(--ink);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0;height:100%;background:#1e293b;overflow:hidden;
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;color:var(--ink)}
+#viewport{position:fixed;inset:0}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;
+  background:var(--bg);box-shadow:0 20px 60px rgba(0,0,0,.4);overflow:hidden}
+
+/* ---------- slides ---------- */
+.slide{position:absolute;inset:0;padding:44px 64px 50px;opacity:0;pointer-events:none;
+  transform:translateX(60px);transition:opacity .55s ease,transform .55s ease;display:flex;flex-direction:column}
+.slide.past{transform:translateX(-60px)}
+.slide.active{opacity:1;transform:none;pointer-events:auto}
+.slide::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;
+  background:linear-gradient(90deg,var(--accent),#facc15 50%,var(--blue))}
+.chap{font-size:15px;color:var(--muted);letter-spacing:.05em}
+h2{font-size:38px;margin:6px 0 22px;padding-left:16px;border-left:10px solid var(--accent);line-height:1.25}
+h2 small{font-size:22px;color:var(--muted);font-weight:500;margin-left:12px}
+.pageno{position:absolute;right:30px;bottom:16px;font-size:14px;color:var(--muted)}
+.body{flex:1;min-height:0}
+p,li{font-size:23px;line-height:1.6}
+ul{margin:0;padding-left:1.2em}
+li{margin:6px 0}
+b.k{color:var(--accent-d)}
+b.kb{color:var(--blue)}
+.muted{color:var(--muted)}
+.cols{display:grid;grid-template-columns:1.25fr 1fr;gap:30px;align-items:center;height:100%}
+.cols.even{grid-template-columns:1fr 1fr}
+.cols.wide{grid-template-columns:1.7fr 1fr}
+.card{background:#fff;border-radius:18px;box-shadow:0 6px 24px rgba(15,23,42,.08);padding:18px 22px}
+.point{background:var(--accent-l);border-left:7px solid var(--accent);padding:12px 18px;border-radius:10px;font-size:22px;line-height:1.55;margin-top:14px}
+.point.blue{background:var(--blue-l);border-left-color:var(--blue)}
+.hint{font-size:16px;color:var(--muted);margin-top:6px}
+.formula{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:30px;background:#fff;border-radius:12px;
+  padding:10px 20px;display:inline-block;box-shadow:0 3px 12px rgba(15,23,42,.08)}
+sub{font-size:.65em}
+.center{display:flex;justify-content:center;align-items:center}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+button.b{font:inherit;font-size:16px;padding:7px 16px;border-radius:999px;border:2px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer;font-weight:700}
+button.b:hover{background:var(--blue-l)}
+button.b.playing{background:var(--blue);color:#fff}
+
+/* fragments & entrance animations */
+.frag{opacity:0;transform:translateY(18px);transition:opacity .45s ease,transform .45s ease}
+.frag.vis{opacity:1;transform:none}
+.slide.active .pop{animation:pop .6s cubic-bezier(.2,.8,.3,1.2) both;animation-delay:var(--d,0s)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+
+/* ---------- truth tables ---------- */
+.ttcap{text-align:center;font-size:18px;font-weight:800;color:#334155;margin:0 0 6px}
+.bitex{display:flex;gap:10px;margin:6px 0 4px;flex-wrap:wrap}
+.bitex span{background:#fff;border-radius:10px;padding:4px 12px;font-size:18px;box-shadow:0 2px 8px rgba(15,23,42,.08)}
+.bitex small{display:block;font-size:12px;color:var(--muted)}
+.bitex b{color:var(--accent-d);font-family:Consolas,Menlo,monospace}
+.quote{display:block;background:#fff;border-left:6px solid var(--blue);border-radius:8px;padding:6px 14px;box-shadow:0 2px 8px rgba(15,23,42,.08)}
+.quote small{display:block;text-align:right;font-size:15px;color:var(--muted)}
+.mapline{text-align:center;font-size:20px;margin-top:4px;font-family:Consolas,Menlo,monospace}
+.mapline b{color:var(--blue);font-size:24px}
+.mapline b.o{color:var(--accent-d)}
+table.tt{border-collapse:collapse;font-size:22px;text-align:center;background:#fff;border-radius:12px;overflow:hidden;
+  box-shadow:0 4px 16px rgba(15,23,42,.08);margin:0 auto}
+table.tt th,table.tt td{padding:6px 16px;border:1px solid var(--line)}
+table.tt th{background:#e2e8f0;font-size:18px;white-space:nowrap}
+table.tt th.out{background:#fde7d3}
+table.tt td.calc{font-family:Consolas,Menlo,monospace;color:var(--muted);font-size:19px}
+table.tt td.out.one{color:var(--accent-d);font-weight:800}
+table.tt tbody tr{cursor:pointer;transition:background .2s}
+table.tt tbody tr:hover td{background:#f8fafc}
+table.tt tbody tr.cur td{box-shadow:inset 0 0 0 999px rgba(250,204,21,.38)}
+table.tt.small{font-size:18px}
+.point.logic{display:flex;align-items:center;gap:14px}
+.venn{width:112px;flex:none}
+table.tt.small th,table.tt.small td{padding:3px 12px}
+table.tt.small th{font-size:15px}
+table.tt td{transition:background .3s,color .3s}
+.slide.show-s table.tt td.s1{background:var(--blue-l);color:var(--blue);font-weight:800}
+.slide.show-c table.tt td.c1{background:#fed7aa;color:var(--accent-d);font-weight:800}
+
+/* ---------- circuits (SVG) ---------- */
+svg.circ{width:100%;height:auto;display:block;user-select:none}
+.wire{fill:none;stroke:var(--off);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;transition:stroke .25s}
+.wire.on{stroke:var(--accent)}
+.flow{fill:none;stroke:#fff;stroke-width:2.2;stroke-dasharray:4 12;stroke-linecap:round;opacity:0;transition:opacity .25s}
+.flow.on{opacity:.95;animation:flow .55s linear infinite}
+@keyframes flow{from{stroke-dashoffset:16}to{stroke-dashoffset:0}}
+.dot{fill:var(--off);transition:fill .25s}
+.dot.on{fill:var(--accent)}
+.gate path,.gate circle{fill:#fff;stroke:#1e293b;stroke-width:3;transition:fill .3s,stroke .3s}
+.gate path.xorback{fill:none}
+.gate.on path:not(.xorback),.gate.on circle{fill:var(--accent-l);stroke:var(--accent-d)}
+.gate.on path.xorback{stroke:var(--accent-d)}
+.gate.on{filter:drop-shadow(0 0 6px rgba(249,115,22,.55))}
+.glabel{font-size:11px;fill:var(--muted);text-anchor:middle;font-weight:700;pointer-events:none}
+.inp{cursor:pointer}
+.inp circle{fill:#fff;stroke:var(--blue);stroke-width:3;transition:fill .2s}
+.inp:hover circle{fill:var(--blue-l)}
+.inp.on circle{fill:var(--blue);stroke:var(--blue)}
+.inp .val{fill:var(--blue)}
+.inp.on .val{fill:#fff}
+.val{font-size:19px;font-weight:800;text-anchor:middle;pointer-events:none;font-family:Consolas,Menlo,monospace}
+.lbl{font-size:20px;font-weight:700;fill:var(--ink)}
+.lamp circle{fill:#f1f5f9;stroke:#475569;stroke-width:3;transition:fill .3s,stroke .3s}
+.lamp .val{fill:#475569}
+.lamp.on circle{fill:#facc15;stroke:var(--accent-d);filter:drop-shadow(0 0 10px rgba(250,204,21,.9))}
+.lamp.on .val{fill:#7c2d12}
+.probe{font-size:15px;font-weight:700;fill:var(--muted);font-family:Consolas,Menlo,monospace;transition:fill .3s}
+.probe.on{fill:var(--accent-d)}
+.habox{fill:rgba(37,99,235,.05);stroke:var(--blue);stroke-width:2;stroke-dasharray:7 6}
+.halbl{font-size:15px;font-weight:700;fill:var(--blue)}
+
+/* ripple adder */
+.fa rect{fill:#fff;stroke:#1e293b;stroke-width:3;transition:fill .3s,stroke .3s}
+.fa.active rect{fill:#fef3c7;stroke:var(--accent);filter:drop-shadow(0 0 12px rgba(249,115,22,.7))}
+.fa.done rect{fill:#f8fafc}
+.fa .t1{font-size:22px;font-weight:800;text-anchor:middle}
+.fa .t2{font-size:18px;text-anchor:middle;fill:var(--muted);font-family:Consolas,Menlo,monospace}
+.fa .t3{font-size:20px;text-anchor:middle;fill:var(--accent-d);font-weight:800;font-family:Consolas,Menlo,monospace}
+.wait .val{fill:#94a3b8}
+.wire.wait{stroke:#cbd5e1;stroke-dasharray:6 6}
+.readout{font-size:26px;text-align:center;margin-top:6px;font-family:Consolas,Menlo,monospace}
+.readout .eq{color:var(--accent-d);font-weight:800}
+
+/* column addition */
+.ca-grid{display:grid;grid-template-columns:110px repeat(5,72px);gap:6px 6px;justify-content:center;font-family:Consolas,Menlo,monospace}
+.ca-grid div{height:64px;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;border-radius:10px;transition:background .3s}
+.ca-grid .rl{font-size:18px;font-family:inherit;color:var(--muted);justify-content:flex-end;padding-right:10px;font-weight:700}
+.ca-grid .carry{font-size:26px;color:var(--accent);height:44px}
+.ca-grid .carry span,.ca-grid .sum span{opacity:0;transform:translateY(-20px);transition:all .5s cubic-bezier(.2,.8,.3,1.3)}
+.ca-grid .carry.show span,.ca-grid .sum.show span{opacity:1;transform:none}
+.ca-grid .sum{color:var(--blue)}
+.ca-grid .hl{background:#fef3c7}
+.ca-grid .bar{grid-column:1/-1;height:4px;background:var(--ink);border-radius:2px}
+.ca-msg{min-height:80px;font-size:23px;margin-top:16px;line-height:1.5;text-align:center}
+
+/* bars */
+.barrow{display:grid;grid-template-columns:190px 1fr;align-items:center;gap:10px;margin:8px 0;font-size:18px}
+.bar-bg{background:#e2e8f0;border-radius:8px;height:30px;overflow:hidden}
+.bar-fill{height:100%;width:0;border-radius:8px;transition:width 1.2s cubic-bezier(.2,.8,.3,1);display:flex;align-items:center;justify-content:flex-end;padding-right:10px;color:#fff;font-weight:800}
+.slide.active .bar-fill{width:var(--w)}
+.bar-fill.o{background:var(--off)}
+.bar-fill.a{background:var(--accent)}
+
+/* bit tiles */
+.tiles{display:flex;gap:14px;justify-content:center;margin:6px 0 16px}
+.tile{background:#fff;border-radius:14px;padding:10px 18px;font-family:Consolas,Menlo,monospace;font-size:28px;box-shadow:0 4px 14px rgba(15,23,42,.08);text-align:center}
+.tile b{color:var(--accent-d)}
+.tile small{display:block;font-size:14px;color:var(--muted);font-family:inherit}
+.chips{display:inline-flex;gap:6px;vertical-align:middle}
+.chip{display:inline-block;width:34px;text-align:center;border-radius:6px;background:#fff;font-family:Consolas,monospace;font-weight:800;border:2px solid var(--line)}
+.chip.ng{border-color:#dc2626;color:#dc2626;background:#fee2e2}
+.chip.ok{border-color:var(--green);color:var(--green)}
+
+/* title */
+.title-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;height:100%}
+.title-wrap h1{font-size:54px;line-height:1.25;margin:0 0 14px}
+.title-wrap .sub{font-size:30px;color:var(--accent-d);font-weight:700;margin-bottom:34px}
+.title-wrap .meta{font-size:20px;color:var(--muted);line-height:1.8}
+.agenda li{font-size:27px;margin:16px 0;list-style:none;display:flex;align-items:center;gap:16px}
+.agenda .num{width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.agenda .new{background:var(--accent)}
+.tag{font-size:15px;background:var(--accent);color:#fff;border-radius:999px;padding:2px 12px;font-weight:700}
+details{background:#fff;border-radius:12px;padding:10px 18px;margin:10px 0;box-shadow:0 3px 12px rgba(15,23,42,.06);font-size:22px}
+details summary{cursor:pointer;font-weight:700}
+details[open] summary{color:var(--accent-d)}
+details div{margin-top:8px;line-height:1.6;color:#334155}
+
+/* ---------- UI ---------- */
+#ui{position:fixed;left:0;right:0;bottom:0;height:40px;display:flex;align-items:center;gap:10px;padding:0 14px;
+  color:#cbd5e1;font-size:14px;opacity:.25;transition:opacity .3s;z-index:10}
+#ui:hover{opacity:1}
+#ui button{background:#334155;color:#fff;border:0;border-radius:6px;padding:5px 12px;cursor:pointer;font:inherit}
+#progress{position:fixed;left:0;bottom:0;height:4px;background:var(--accent);transition:width .4s;z-index:11}
+
+/* ---------- 一覧モード ---------- */
+#ovHead{display:none}
+body.overview{overflow:auto}
+body.overview #viewport{position:static;padding:64px 24px 60px}
+body.overview #ovHead{display:flex;position:fixed;left:0;right:0;top:0;height:52px;align-items:center;gap:16px;padding:0 24px;
+  background:#0f172a;color:#e2e8f0;font-size:16px;z-index:12}
+body.overview #ovHead b{font-size:18px}
+body.overview #ovHead b,body.overview #ovHead button{white-space:nowrap}
+@media (max-width:900px){body.overview #ovHead span{display:none}}
+body.overview #ovHead button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;cursor:pointer;font:inherit;font-weight:700;margin-left:auto}
+body.overview #stage{position:static;transform:none!important;width:auto;height:auto;overflow:visible;background:none;box-shadow:none;
+  display:grid;grid-template-columns:repeat(var(--cols,4),var(--ow,256px));gap:22px}
+/* 縮小は zoom ではなく transform で行う（iPad の Safari は zoom の扱いが異なり、中身の位置がずれるため）。
+   transform は並べるときの大きさに影響しないので、負の余白で縮小後の大きさ（--ow × --oh）に合わせる */
+body.overview .slide{position:relative;inset:auto;width:1280px;height:720px;opacity:1;pointer-events:auto;
+  transform:scale(var(--z,.2));transform-origin:0 0;margin:0 calc(var(--ow,256px) - 1280px) calc(var(--oh,144px) - 720px) 0;
+  cursor:pointer;background:var(--bg);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);outline:0 solid var(--accent);transition:outline-width .15s}
+body.overview .slide *{pointer-events:none}
+body.overview .slide:hover{outline-width:14px}
+body.overview .slide.current{outline-width:22px}
+body.overview .frag{opacity:1;transform:none}
+body.overview .bar-fill{width:var(--w);transition:none}
+body.overview .slide{overflow:hidden}
+/* 一覧ではページ番号を右下の札にして、中身と重なっても読めるようにする */
+body.overview .slide .pageno{font-size:40px;font-weight:900;color:#fff;background:var(--ink);border-radius:16px;padding:2px 20px;bottom:14px;right:14px;z-index:6}
+body.overview #ui,body.overview #progress{display:none}
+
+/* ---------- ポップ調デザイン（太枠・ずらし影・弾むアニメ） ---------- */
+html,body{background:#2a2350}
+#stage{background:
+  radial-gradient(circle at 92% 8%,#ffd6e8 0 120px,transparent 121px),
+  radial-gradient(circle at 4% 96%,#d4f4ff 0 150px,transparent 151px),
+  radial-gradient(circle at 98% 92%,#fff0b3 0 70px,transparent 71px),
+  radial-gradient(#e9e2cf 1.4px,transparent 1.6px) 0 0/22px 22px,
+  var(--bg)}
+.slide{transition:opacity .45s ease,transform .6s cubic-bezier(.3,1.5,.5,1)}
+.slide::before{height:10px;background:repeating-linear-gradient(90deg,var(--accent) 0 80px,var(--yellow) 80px 160px,var(--pink) 160px 240px,var(--blue) 240px 320px)}
+.chap{font-weight:700;color:var(--pink);letter-spacing:.08em}
+h2{border-left:none;padding-left:54px;position:relative}
+h2::before{content:"";position:absolute;left:0;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:10px;
+  background:linear-gradient(135deg,var(--yellow),var(--accent) 55%,var(--pink));border:3px solid var(--ink);transform:rotate(-12deg);box-shadow:3px 3px 0 var(--ink)}
+.slide.active h2::before{animation:wiggle 1s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes wiggle{from{transform:rotate(-120deg) scale(.3)}to{transform:rotate(-12deg)}}
+h2 small{white-space:nowrap;background:var(--accent-l);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:2px 14px;font-size:18px;font-weight:700;vertical-align:middle}
+b.k{color:var(--accent-d);background:linear-gradient(transparent 62%,#ffe58a 62%)}
+b.kb{color:var(--blue);background:linear-gradient(transparent 62%,#cfe0ff 62%)}
+.card{border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink)}
+.point{border:2.5px solid var(--ink);border-left:10px solid var(--accent);border-radius:16px;box-shadow:var(--hard)}
+.point.blue{border-left-color:var(--blue)}
+.formula{border:2.5px solid var(--ink);box-shadow:var(--hard)}
+button.b{border:2.5px solid var(--ink);background:var(--yellow);color:var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+button.b:hover{background:#ffe06b;transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+button.b:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+button.b.playing{background:var(--pink);color:#fff}
+.slide.active .pop{animation:pop .7s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d,0s)}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.85) rotate(-2deg)}to{opacity:1;transform:none}}
+.frag{transform:translateY(18px) scale(.95);transition:opacity .4s ease,transform .5s cubic-bezier(.3,1.6,.5,1)}
+
+.bitex span,.quote,.tile,details{border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+table.tt{border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);border-collapse:separate;border-spacing:0}
+table.tt th,table.tt td{border:0;border-right:1.5px solid #d9d4ea;border-bottom:1.5px solid #d9d4ea}
+table.tt th{background:#ece6ff;border-bottom:2.5px solid var(--ink)}
+table.tt th.out{background:#ffe1c7}
+table.tt tbody tr.cur td{box-shadow:inset 0 0 0 999px rgba(255,213,61,.55)}
+
+.wire{stroke-width:5}
+.gate path,.gate circle{stroke:var(--ink);stroke-width:3.5}
+.gate.on path:not(.xorback),.gate.on circle{fill:#ffe1c7;stroke:var(--ink)}
+.gate.on path.xorback{stroke:var(--ink)}
+.gate.on{filter:drop-shadow(3px 3px 0 var(--accent))}
+.inp circle{stroke-width:3.5}
+.inp.on circle{stroke:var(--ink)}
+.lamp circle{stroke:var(--ink)}
+.lamp.on circle{fill:var(--yellow);stroke:var(--ink);filter:drop-shadow(0 0 12px rgba(255,213,61,.95))}
+.fa rect{stroke:var(--ink);rx:16}
+.fa.active rect{fill:#fff1c2;stroke:var(--ink);filter:drop-shadow(4px 4px 0 var(--accent))}
+.ca-grid .hl{background:#fff1c2;border:2px dashed var(--accent)}
+.bar-bg{background:#ece6ff;border:2px solid var(--ink)}
+.bar-fill.a{background:linear-gradient(90deg,var(--accent),var(--pink))}
+
+.title-wrap h1{font-size:64px;background:linear-gradient(transparent 70%,#ffe58a 70%) no-repeat;display:inline;line-height:1.3;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.title-wrap .sub{color:var(--pink);margin-top:18px;margin-bottom:22px;font-size:23px;white-space:nowrap}
+.tchaps{display:flex;flex-direction:column;gap:12px}
+.tchap{display:flex;align-items:center;gap:12px;background:#fff;border:2.5px solid var(--ink);border-radius:16px;box-shadow:3px 3px 0 var(--ink);padding:6px 14px 6px 6px}
+.tchap .tno{background:var(--c);color:#fff;font-weight:900;border:2px solid var(--ink);border-radius:10px;padding:2px 10px;font-size:18px;flex:none}
+.tchap .tname{font-weight:900;font-size:21px}
+.tchap .tsec{margin-left:auto;font-size:14px;color:var(--muted);font-weight:700;white-space:nowrap}
+.agenda .num{border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);background:var(--blue)}
+.agenda li:nth-child(3) .num{background:var(--pink)}
+.agenda li:nth-child(4) .num{background:var(--green)}
+.agenda li:nth-child(6) .num{background:var(--purple)}
+.agenda li:nth-child(7) .num{background:var(--accent)}
+.agenda .new{background:var(--accent)}
+.tag{background:var(--pink);border:2px solid var(--ink);white-space:nowrap;flex:none}
+
+/* 量子ビット（第4章）の数式・図 */
+.math,.vec,.frac{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif}
+.eq{display:flex;align-items:center;justify-content:center;gap:8px;font-size:26px;flex-wrap:wrap}
+.eq.inline{display:inline-flex;font-size:inherit;vertical-align:middle;gap:5px}
+.vec{display:inline-grid;text-align:center;padding:1px 10px;border-left:3px solid currentColor;border-right:3px solid currentColor;border-radius:14px;line-height:1.25}
+.vec.row{grid-auto-flow:column;column-gap:14px}
+.eq.inline .vec{line-height:1.05;padding:0 7px;border-width:2px;border-radius:10px;font-size:.85em}
+.frac{display:inline-grid;text-align:center;line-height:1.1;font-size:.85em;vertical-align:middle}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 2px}
+.brace{font-size:2.3em;font-weight:200;line-height:1;transform:scaleX(.7)}
+.bar{width:2px;align-self:stretch;background:currentColor;margin:6px 2px}
+.defbox{position:relative;background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:var(--hard);padding:16px 18px 12px;margin-top:18px;font-size:20px;line-height:1.7}
+.defbox::before{content:"定義";position:absolute;left:14px;top:-16px;background:var(--ink);color:#fff;font-weight:800;font-size:15px;border-radius:999px;padding:2px 14px}
+.qrow{display:flex;align-items:center;gap:16px}
+.qlab{width:110px;flex:none;font-weight:800;font-size:19px}
+.qcells{display:flex;gap:26px;align-items:center}
+.qbit{width:56px;height:56px;border:3px solid var(--ink);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;font-family:Consolas,Menlo,monospace;box-shadow:3px 3px 0 var(--ink);background:#fff}
+.qarrow{margin:14px 0 14px 126px;color:var(--muted);font-weight:700}
+.qverdict{margin-top:12px;text-align:center;font-size:24px;font-weight:900;padding:6px;border-radius:12px;border:2.5px solid var(--ink)}
+.qverdict.ok{background:#d9f7e6;color:var(--green)}
+.qverdict.ng{background:#ffe0e6;color:#d61f45}
+
+/* 目次の教科書の章見出し */
+.agenda li.agroup{font-size:17px;font-weight:900;color:var(--pink);letter-spacing:.06em;margin:14px 0 -4px;border-bottom:2.5px dashed #e3dcf2;padding-bottom:4px}
+.agenda li.agroup:first-child{margin-top:0}
+
+/* 教科書の章の扉（本の章扉風） */
+.partdoor .pd-wrap{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:40px}
+.pd-src{font-size:18px;font-weight:700;color:var(--muted);letter-spacing:.08em}
+.pd-no{margin-top:14px;font-size:30px;font-weight:900;color:#fff;background:var(--c);border:3px solid var(--ink);border-radius:999px;padding:4px 26px;box-shadow:4px 4px 0 var(--ink);letter-spacing:.12em}
+.pd-title{font-size:68px;line-height:1.25;margin:22px 0 26px;background:linear-gradient(transparent 70%,#ffe58a 70%);display:inline;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.pd-secs{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:22px}
+.pd-secs span{background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:4px 18px;font-size:19px;font-weight:700;box-shadow:3px 3px 0 var(--ink)}
+.pd-secs span.add{background:var(--accent-l)}
+.pd-bg{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:center;color:var(--c);opacity:.13;font-size:84px;pointer-events:none}
+.pd-bg .eq{font-size:50px;gap:14px}
+.pd-bg .vec{border-width:5px;border-radius:40px;padding:4px 26px;line-height:1.15}
+
+/* 復習問題：カードをクリックすると答えが出る */
+.quiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:12px 16px;align-content:center}
+.qz{display:flex;flex-direction:column;background:#fff;border:2.5px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:10px 14px;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.qz:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.qz-q{display:flex;gap:10px;align-items:flex-start;font-size:17px;line-height:1.5;font-weight:600}
+.qz-no{flex:none;background:var(--blue);color:#fff;font-weight:900;font-size:14px;border:2px solid var(--ink);border-radius:999px;padding:1px 9px;margin-top:2px}
+.qz-a{margin-top:auto;padding-top:8px;min-height:40px;display:flex;align-items:center;border-top:2px dashed #e3dcf2;font-size:17px;line-height:1.5}
+.qz-hide{color:var(--muted);font-weight:800;font-size:15px}
+.qz-ans{display:none;color:#1f1a3d}
+.qz.open{background:#fffaf0}
+.qz.open .qz-no{background:var(--green)}
+.qz.open .qz-hide{display:none}
+.qz.open .qz-ans{display:inline;animation:qzIn .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes qzIn{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
+.quiz.q2{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:auto}
+.quiz.q2 .qz{grid-column:span 2}
+.quiz.q2 .qz.dia{grid-column:span 3}
+.quiz.q2 .qz.wide .qzc{max-height:200px}
+.quiz.q2 .qz-q{font-size:16px}
+.quiz.q2 .qz-a{font-size:15.5px;min-height:34px}
+.qz-q > span:last-child{min-width:0;flex:1}
+.qzc{display:block;width:100%;max-height:170px;margin:6px auto 0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif}
+.qzc .qg{fill:#f1ecff;stroke:#1f1a3d;stroke-width:2.5;stroke-dasharray:6 4}
+.qzc .g-q{font-size:26px;font-weight:900;fill:#8a5cff}
+.qzc .g-ans{display:none;font-weight:900;fill:#1f1a3d}
+.qz.open .qzc .qg{fill:#fff1c2;stroke-dasharray:none}
+.qz.open .qzc .g-q{display:none}
+.qz.open .qzc .g-ans{display:inline}
+.quiz.q3{grid-auto-rows:auto}
+.quiz.q3 .qz{min-height:118px}
+.quiz.q3 .qz:last-child{grid-column:span 2}
+.qzc.qzbloch{max-height:145px}
+.qgb{cursor:pointer}
+.qgb:hover .qg{fill:#e6dcff}
+.qgb.shown .qg{fill:#fff1c2;stroke-dasharray:none}
+.qgb.shown .g-q{display:none}
+.qgb.shown .g-ans{display:inline;animation:qzIn .35s cubic-bezier(.3,1.6,.5,1)}
+h2 .qz-all{font-size:14px;padding:4px 14px;margin-left:16px;vertical-align:middle}
+
+/* 章の扉スライド */
+.door-wrap{position:relative;display:grid;grid-template-columns:auto 1fr;gap:64px;align-items:center;height:100%;padding:0 40px}
+.door-num{width:210px;height:210px;border-radius:46px;background:var(--c);color:#fff;border:5px solid var(--ink);box-shadow:10px 10px 0 var(--ink);
+  display:flex;align-items:center;justify-content:center;font-size:140px;font-weight:900;font-family:Consolas,Menlo,monospace;transform:rotate(-6deg)}
+.slide.active .door-num{animation:doorIn .9s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes doorIn{from{opacity:0;transform:rotate(-120deg) scale(.3)}to{opacity:1;transform:rotate(-6deg)}}
+.door-label{font-size:22px;font-weight:900;letter-spacing:.14em;color:var(--c)}
+.door-label .door-book{display:block;font-size:16px;letter-spacing:.04em;color:var(--muted);margin-bottom:2px}
+.door-label .tag{font-size:15px;letter-spacing:0;vertical-align:middle;margin-left:8px}
+.door h1{font-size:80px;line-height:1.15;margin:6px 0 4px}
+.door-lead{font-size:32px;font-weight:700;color:var(--muted);margin:0 0 30px}
+.door-topics{display:flex;flex-wrap:wrap;gap:12px}
+.door-topics span{background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:4px 18px;font-size:19px;font-weight:700;box-shadow:3px 3px 0 var(--ink)}
+.door-bg{position:absolute;right:-20px;bottom:-150px;font-size:600px;font-weight:900;line-height:1;color:var(--c);opacity:.09;
+  font-family:Consolas,Menlo,monospace;pointer-events:none}
+#progress{height:6px;background:linear-gradient(90deg,var(--accent),var(--pink),var(--blue))}
+
+/* ---------- レーザーポインター（Apple Pencil） ---------- */
+#stage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* 「カーソル」モード（道具を何も選んでいないとき）：普通のカーソルで文字を選択・コピーできる */
+body.tool-none #stage{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;cursor:auto}
+body:not(.overview) #stage{touch-action:none}
+#laser{position:absolute;left:0;top:0;width:1280px;height:720px;pointer-events:none;z-index:5}
+body.overview #laser{display:none}
+/* 黒ペン（Apple Pencil で書き込み） */
+#ink{position:absolute;left:0;top:0;width:1280px;height:720px;pointer-events:none;z-index:4}
+#penbar{position:fixed;right:12px;top:14px;z-index:20;display:flex;align-items:center;gap:4px;background:#fff;border:2.5px solid var(--ink);
+  border-radius:999px;box-shadow:3px 3px 0 var(--ink);padding:4px;touch-action:manipulation;opacity:.85}
+#penbar:hover{opacity:1}
+#penbar button{height:38px;min-width:38px;border-radius:999px;border:2px solid transparent;background:none;font:inherit;font-size:14px;font-weight:800;
+  color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 10px}
+#penbar button.on{background:var(--accent-l);border-color:var(--ink)}
+#penbar .sep{width:2px;height:24px;background:#e3dcf2;border-radius:1px}
+body.overview #ink,body.overview #penbar{display:none}
+
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{overflow:visible;background:#fff}
+  #viewport{position:static}
+  #stage{position:static;transform:none!important;box-shadow:none;width:auto;height:auto;overflow:visible;background:none}
+  .slide{position:relative;width:1280px;height:720px;opacity:1;transform:none;page-break-after:always;background:var(--bg)}
+  .frag{opacity:1;transform:none}
+  #ui,#progress,.btns,.hint,#laser,#penbar{display:none}
+}
+
+/* ---------- 3.3（続き）〜 3.4.3 で追加した部品 ---------- */
+
+/* まとめ（5 項目） */
+.sumlist{display:flex;flex-direction:column;gap:12px;justify-content:center}
+.sl{display:flex;gap:14px;align-items:center;background:#fff;border:2.5px solid var(--ink);border-left:12px solid var(--c);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:10px 18px;font-size:21px;line-height:1.5}
+.sl-n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--c);color:#fff;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink)}
+.sl-s{font-size:16px;color:var(--muted);margin-left:4px}
+/* =====================================================================
+   第6章・第7章 追加スタイル
+   ===================================================================== */
+:root{--teal:#0e9aa7;--red:#d61f45;--gold:#d99a00}
+.mono{font-family:Consolas,Menlo,monospace}
+.mt6{margin-top:6px}.mt10{margin-top:10px}.mt14{margin-top:14px}.mt18{margin-top:18px}
+.col{display:flex;flex-direction:column;justify-content:center;gap:12px}
+.row{display:flex;align-items:center;gap:12px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.slide .lead{font-size:19px !important}
+.ctr{text-align:center}
+.tiny{font-size:14px;color:var(--muted);font-weight:700}
+.gchip{display:inline-block;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:0 10px;font-weight:800;font-size:.85em;box-shadow:2px 2px 0 var(--ink);white-space:nowrap}
+.gchip.y{background:var(--yellow)}.gchip.p{background:#ffd3e6}.gchip.b{background:var(--blue-l)}.gchip.g{background:#d6f3e2}
+.xtra{position:absolute;right:74px;top:86px;background:var(--teal);color:#fff;font-weight:900;font-size:16px;letter-spacing:.1em;border:2.5px solid var(--ink);border-radius:999px;padding:3px 16px;box-shadow:3px 3px 0 var(--ink);transform:rotate(4deg);z-index:3}
+.door-label .tag{background:var(--teal);color:#fff;border-radius:999px;padding:1px 10px}
+
+/* 定理ボックス（番号つき） */
+.thm6{position:relative;background:#fff;border:3px solid var(--ink);border-left:12px solid var(--pink);border-radius:16px;box-shadow:var(--hard);padding:20px 22px 12px;font-size:20px;line-height:1.7}
+.thm6 .thm-t{position:absolute;left:16px;top:-16px;background:var(--pink);color:#fff;font-weight:900;font-size:15px;border:2px solid var(--ink);border-radius:999px;padding:2px 14px}
+
+/* ---------- SVG 量子回路 ---------- */
+svg.qcs{display:block;width:100%;height:auto;overflow:visible;user-select:none;font-family:"Cambria Math","Times New Roman",serif}
+.qcs .w{stroke:var(--ink);stroke-width:2.5}
+.qcs .cw{stroke:var(--ink);stroke-width:2}
+.qcs .nm{font-size:22px;font-style:italic;fill:var(--ink)}
+.qcs .nm-s{font-size:15px;font-style:normal}
+.qcs .init{font-size:20px;fill:var(--ink)}
+.qcs .gb{stroke:var(--ink);stroke-width:2.5}
+.qcs .gt{fill:#fff;font-size:22px;font-weight:700;text-anchor:middle;dominant-baseline:central;font-family:"Cambria Math","Times New Roman",serif}
+.qcs .gt.g-sm{font-size:14px}
+.qcs .ctl{fill:var(--ink)}
+.qcs .tgt{fill:#fff;stroke:var(--ink);stroke-width:2.5}
+.qcs .vl{stroke:var(--ink);stroke-width:2.5}
+.qcs .mbox{fill:#1f1a3d;stroke:var(--ink);stroke-width:2.5}
+.qcs .mi{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round}
+.qcs .ma{stroke:#8f8aa8;stroke-width:2.2;fill:none}
+.qcs .mah{fill:#8f8aa8}
+.qcs .cbn{font-size:15px;fill:var(--ink);font-family:Consolas,Menlo,monospace}
+.qcs .bar{fill:#d9d4ea;opacity:.75}
+.qcs .barl{stroke:#6b6790;stroke-width:1.6;stroke-dasharray:5 4}
+.qcs .box{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-dasharray:4 3}
+.qcs .boxl{font-size:15px;text-anchor:middle;fill:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
+.qcs .sx{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.qcs .op{transition:opacity .4s,transform .45s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:center}
+.qcs .op.fut{opacity:.18}
+.qcs .op.hid{opacity:0}
+.qcs .op.now{filter:drop-shadow(0 0 7px rgba(255,107,26,.95)) drop-shadow(2px 2px 0 var(--accent))}
+.qcs .hl{fill:rgba(255,213,61,.35);stroke:var(--accent);stroke-width:2.5;rx:10;opacity:0;transition:opacity .35s}
+.qcs .hl.on{opacity:1}
+.qcs .pulse{fill:var(--accent);opacity:0}
+
+/* ---------- 振幅バー（2 量子ビット） ---------- */
+.amp4{display:grid;grid-template-columns:auto 1fr 1fr auto;align-items:center;gap:5px 6px;font-size:18px}
+.amp4 .k{font-family:"Cambria Math","Times New Roman",serif;font-size:21px;font-weight:700;text-align:right;padding-right:4px}
+.amp4 .neg,.amp4 .pos{position:relative;height:24px;background:#f3effc;border:2px solid var(--ink)}
+.amp4 .neg{border-radius:8px 0 0 8px;border-right:1px solid var(--ink)}
+.amp4 .pos{border-radius:0 8px 8px 0;border-left:1px solid var(--ink)}
+.amp4 .neg i,.amp4 .pos i{position:absolute;top:0;bottom:0;width:0;transition:width .5s cubic-bezier(.2,.8,.3,1)}
+.amp4 .pos i{left:0;background:var(--accent);border-radius:0 6px 6px 0}
+.amp4 .neg i{right:0;background:var(--blue);border-radius:6px 0 0 6px}
+.amp4 .v{font:800 14px Consolas,Menlo,monospace;min-width:118px;white-space:nowrap}
+.amp4 .v b{color:var(--accent-d)}
+.amp4 .hd{font-size:12px;font-weight:800;color:var(--muted);text-align:center}
+.amp4.a-sm{font-size:15px;gap:3px 5px}.amp4.a-sm .k{font-size:17px}.amp4.a-sm .neg,.amp4.a-sm .pos{height:18px}.amp4.a-sm .v{font-size:12px;min-width:92px}
+
+/* ---------- 選択ボタン ---------- */
+.pk{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pk .pk-l{font-size:14px;font-weight:900;color:var(--muted);margin-right:2px}
+.pk button{font:700 17px "Cambria Math","Times New Roman",serif;padding:3px 11px;border:2px solid var(--ink);border-radius:10px;background:#fff;cursor:pointer;box-shadow:2px 2px 0 var(--ink);color:var(--ink)}
+.pk button.on{background:var(--yellow)}
+.pk button:hover{background:#fff6cf}
+.pk.jp button{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;font-size:15px}
+
+/* ---------- 数式の行 ---------- */
+.eqrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:"Cambria Math","Times New Roman",serif;font-size:22px}
+.eqrow .vec{font-size:.92em}
+.mx .vec.m4{column-gap:10px}
+.mx .vec span{transition:background .3s,color .3s;border-radius:5px;padding:0 3px}
+.mx .vec span.hc{background:#fff1c2}
+.mx .vec span.hr{background:#dfe8ff}
+.mx .vec span.hx{background:var(--yellow);font-weight:900}
+.res{background:var(--yellow);border:2px solid var(--ink);border-radius:10px;padding:1px 10px;font-weight:700;white-space:nowrap}
+.verd{display:inline-block;font:900 17px "Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;border:2.5px solid var(--ink);border-radius:999px;padding:2px 14px;box-shadow:2px 2px 0 var(--ink)}
+.verd.ok{background:#d6f3e2;color:#0a6b3a}.verd.ng{background:#ffd6de;color:var(--red)}
+
+/* ---------- バイトオーダ ---------- */
+.bo-ket{display:flex;justify-content:center;align-items:flex-end;gap:4px;font:400 92px "Cambria Math","Times New Roman",serif;line-height:1}
+.bo-d{position:relative;display:inline-flex;flex-direction:column;align-items:center;width:76px}
+.bo-d .dg{border-radius:14px;padding:0 8px;transition:background .4s}
+.bo-d .ix{font:900 18px "Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:#fff;border:2px solid var(--ink);border-radius:999px;padding:1px 10px;margin-top:8px;transition:background .4s,transform .5s cubic-bezier(.3,1.6,.5,1);white-space:nowrap}
+.bo-arrow{text-align:center;font:900 20px "Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;margin-top:8px;transition:color .4s}
+.bo-tabs{display:flex;gap:10px;justify-content:center}
+.bo-tabs button{font:800 16px "Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;border:2.5px solid var(--ink);border-radius:12px;background:#fff;padding:6px 14px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.bo-tabs button.on{background:var(--yellow)}
+.bo-read{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.bo-read div{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:6px 10px;text-align:center;font-size:18px}
+.bo-read b{font-family:"Cambria Math","Times New Roman",serif;font-size:22px}
+
+/* ---------- 行列ウィジェット（CNOT・SWAP） ---------- */
+.gw{display:flex;flex-direction:column;gap:8px;align-items:center}
+.gw .eqrow{font-size:21px;justify-content:center}
+.gw .vec.m4{font-size:20px}
+.gw .gw-res{font-size:22px;min-height:34px}
+.inbtn{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.inbtn button{font:700 20px "Cambria Math","Times New Roman",serif;border:2.5px solid var(--ink);border-radius:12px;background:#fff;padding:3px 14px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);color:var(--ink)}
+.inbtn button.on{background:var(--yellow)}
+.maptbl{display:grid;grid-template-columns:auto auto auto;gap:4px 12px;font:400 21px "Cambria Math","Times New Roman",serif;align-items:center;justify-content:center}
+.maptbl span{padding:1px 8px;border-radius:8px;transition:background .3s}
+.maptbl span.on{background:var(--yellow)}
+.maptbl .ar{color:var(--muted)}
+.maptbl .chg{color:var(--accent-d);font-weight:700}
+
+/* ===== 8.1-8.10 で追加した共通部品 ===== */
+.agenda.ag-t li{font-size:19px;margin:7px 0;gap:12px}
+.agenda.ag-t .num{width:34px;height:34px;font-size:16px}
+.agenda.ag-t em{font-style:normal;font-size:14px;color:var(--muted);font-weight:700;margin-left:auto;white-space:nowrap}
+.nw{white-space:nowrap}
+.vec.m4{grid-template-columns:repeat(4,auto);column-gap:10px}
+.vec.m8{grid-template-columns:repeat(8,auto);column-gap:6px;font-size:15px;line-height:1.2;padding:2px 8px;border-radius:12px}
+.vec span.hc{background:#fff1c2;border-radius:4px}
+.vec span.hx{background:var(--yellow);font-weight:900;border-radius:4px}
+.vec span.hp{background:#ffd3e6;font-weight:900;border-radius:4px}
+.vec.col8{font-size:15px;line-height:1.2;padding:2px 6px;border-radius:12px}
+ul.plain{list-style:none;padding:0;margin:0}
+ul.plain li{position:relative;padding-left:30px;margin:10px 0;font-size:23px;line-height:1.55}
+ul.plain li::before{content:"";position:absolute;left:3px;top:.5em;width:13px;height:13px;border-radius:50%;background:var(--accent);border:2.5px solid var(--ink)}
+ul.plain li:nth-child(2)::before{background:var(--blue)}
+ul.plain li:nth-child(3)::before{background:var(--pink)}
+ul.plain.sm li{font-size:19px;margin:4px 0}
+.defbox ul.plain{margin-top:4px}
+.mp-lbl{font-size:16px;font-weight:800;color:var(--muted);text-align:center;margin-bottom:4px}
+/* 復習 */
+.rv8{align-items:stretch}
+.rvc8{background:#fff;border:3px solid var(--ink);border-top:12px solid var(--c);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:12px 16px;display:flex;flex-direction:column;gap:12px;font-size:19px;line-height:1.6}
+.rvc8 .rh{font-weight:900;font-size:21px;color:var(--ink)}
+.rvc8 .eqrow{font-size:22px}
+
+/* 確率のゲージ（太枠の箱 ＝ 確率 1） */
+.pg{display:grid;grid-template-columns:auto 1fr auto;gap:10px 12px;align-items:center}
+.pg .k{font:700 22px "Cambria Math","Times New Roman",serif;white-space:nowrap}
+.pg .box{height:30px;border:3px solid var(--ink);border-radius:8px;background:repeating-linear-gradient(45deg,#ece8f6 0 5px,#fff 5px 10px);position:relative;overflow:hidden}
+.pg .box i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--accent),var(--pink));transition:width .6s cubic-bezier(.2,.8,.3,1)}
+.pg .v{font:800 18px Consolas,Menlo,monospace;min-width:64px}
+.pg .row-hit .k{color:var(--accent-d)}
+/* ステップ再生 */
+.stpr{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px}
+.stpr .sb{font:900 16px inherit;width:36px;height:34px;border:2.5px solid var(--ink);border-radius:10px;background:#fff;box-shadow:2px 2px 0 var(--ink);cursor:pointer}
+.stpr .dots{display:flex;gap:6px}
+.stpr .dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);background:#fff;cursor:pointer}
+.stpr .dots i.on{background:var(--accent)}
+/* 3 量子ビットの動く回路 */
+.g3c{padding:12px 16px}
+svg.gsim{display:block;width:100%;height:auto;overflow:visible;user-select:none}
+.gsim text{font-family:"Cambria Math","Times New Roman",serif}
+.gsim .w{stroke:var(--ink);stroke-width:4;stroke-linecap:round;transition:stroke .3s}
+.gsim .w.one{stroke:var(--accent)}
+.gsim .inp{cursor:pointer}
+.gsim .inp circle{fill:#fff;stroke:var(--ink);stroke-width:3;transition:fill .3s}
+.gsim .inp.one circle{fill:var(--yellow)}
+.gsim .inp.fix{cursor:default}
+.gsim .inp.fix circle{fill:#ece8f6;stroke-dasharray:4 3}
+.gsim .inp text,.gsim .out text{font-size:21px;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.gsim .out rect{fill:#fff;stroke:var(--ink);stroke-width:3;transition:fill .3s}
+.gsim .out.one rect{fill:var(--yellow)}
+.gsim .out.chg rect{fill:#ffd3e6;stroke:var(--pink)}
+.gsim .lbl{font:800 15px "Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;fill:var(--muted)}
+.gsim .nm{font-size:21px;font-style:italic;fill:var(--ink)}
+.gsim .gl{stroke:var(--ink);stroke-width:4;fill:none}
+.gsim .gd{fill:var(--ink)}
+.gsim .gt{fill:#fff;stroke:var(--ink);stroke-width:4}
+.gsim .gate.on .gd{fill:var(--accent)}
+.gsim .gate.on .gt{fill:#ffd3e6}
+.gsim .msg{font:900 17px "Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;text-anchor:middle}
+.gsim .bx{fill:#2a2350;stroke:var(--ink);stroke-width:3}
+.gsim .bxt{fill:#fff;font-size:30px;font-style:italic;text-anchor:middle;dominant-baseline:central}
+.gsim .q{fill:var(--yellow);font:900 40px Consolas,monospace;text-anchor:middle;dominant-baseline:central}
+.maptbl.two{grid-template-columns:repeat(2,auto auto auto);column-gap:10px;font-size:20px;margin-top:4px}
+.maptbl.two span:nth-child(6n+4){margin-left:16px}
+table.tt.small td{font-family:"Cambria Math","Times New Roman",serif;font-size:19px}
+
+.vec.m2{grid-template-columns:repeat(2,auto);column-gap:12px}
+.eqtx{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:22px;line-height:1.75;text-align:center}
+.title-wrap .sub{font-size:24px;line-height:1.5}
+.sig{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:.95;margin:0 3px;font-size:1.2em}
+.sig sup,.sig sub{font-size:.5em;vertical-align:baseline;line-height:1}
+/* 強調した語句は途中で改行させない */
+b.k,b.kb{white-space:nowrap}
+/* 復習問題（3 列） */
+.quiz.q3c{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;gap:14px 16px}
+.quiz.q3c .qz{min-height:220px}
+.quiz.q3c .qz-q{font-size:20px}
+.quiz.q3c .qz-a{font-size:19px;min-height:70px}
+h2 .qz-all{font-size:14px;padding:4px 14px;margin-left:16px;vertical-align:middle}
+/* 復習の問題を自動でつくる */
+.rq{margin-top:auto;border-top:2.5px dashed #d9d4ea;padding-top:8px;font-size:17px;line-height:1.6}
+.rq-bar{display:flex;gap:8px;justify-content:center}
+.rq .b{font-size:14px;padding:4px 14px}
+.rq .b.rq-ans{border-color:var(--accent-d);color:var(--accent-d)}
+.rq-q{margin-top:6px;min-height:0}
+.rq-q:empty{display:none}
+.rq-a{margin-top:6px;background:#fff1c2;border-radius:8px;padding:4px 10px}
+.rq .eq.inline .frac{font-size:.9em}
+
+/* 第9章の図・数式・レイアウト */
+.tp-title{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:44px}
+.tp-title h1{font-size:58px}
+.tp-chapter{color:var(--accent-d);font-size:25px;font-weight:900;margin:16px 0 8px}
+.door h1{font-size:54px}
+.door-lead{font-size:24px}
+h2{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;font-size:36px}
+h2 small{font-size:16px;margin-left:0}
+.tp-cols{display:grid;grid-template-columns:var(--cols9,1fr 1fr);gap:30px;align-items:center;height:100%}
+.tp-cols > *{min-width:0}
+.tp-cols .plain li{font-size:25px;line-height:1.54;margin:13px 0}
+.tp-center{display:grid;place-items:center}
+.tp-aim{width:650px}
+.tp-svg{display:block;width:100%;height:auto;overflow:visible;fill:var(--ink);font-weight:800}
+.tp-review{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;height:100%;align-items:center}
+.tp-review .card{min-height:309px}
+.tp-review h3{margin:0 0 16px;color:var(--blue);font-size:24px}
+.tp-review p{font-size:20px;margin:13px 0 0}
+.tp-math,.tp-eq,.tp-branches{font-family:"Cambria Math","STIX Two Math", "Times New Roman",serif}
+.tp-math{white-space:nowrap}
+.tp-eq{font-size:33px;text-align:center;line-height:1.7;margin:7px 0}
+.tp-review .tp-eq{font-size:26px}
+.tp-green{color:#097340;white-space:nowrap}
+.tp-steps{display:grid;gap:8px;list-style-position:inside;padding:0}
+.tp-steps li{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:7px 13px;font-weight:750;font-size:22px;margin:0}
+.tp-steps li.is-current{background:var(--accent-l);box-shadow:3px 3px 0 var(--ink)}
+.tp-controls{justify-content:center;margin-top:12px}
+.tp-stage-marker{fill:#fff1c2;stroke:var(--accent-d);stroke-width:2;rx:8}
+.tp-branches{font-size:29px;line-height:1.65}
+.tp-branches div{white-space:nowrap}
+.tp-branches b{color:var(--blue)}
+.tp-sign{display:inline-block;width:1em;text-align:center}
+.tp-table{width:100%;border-collapse:collapse;text-align:center;font-size:23px}
+.tp-table th,.tp-table td{border:2px solid #d9d4ea;padding:11px 8px}
+.tp-table thead{background:var(--blue-l);font-size:18px}
+.tp-table tbody th{background:#f7f3fd}
+.tp-table td:nth-child(2){font-family:"Cambria Math","Times New Roman",serif}
+.tp-table td:last-child{font-weight:750}
+.tp-chain{text-align:center}
+.tp-chain > b{font-size:23px;color:var(--accent-d)}
+.tp-chain .tp-eq:last-child{background:var(--accent-l);border-radius:9px}
+.tp-code{margin:0;font:20px/1.65 "Courier New",monospace;white-space:pre}
+.tp-summary{--cols9:1.1fr 1fr}
+.tp-summary .sl{font-size:22px}
+.tp-quiz .qz{font:inherit;text-align:left;min-height:170px}
+.tp-quiz .qz-q{font-size:19px}
+.tp-quiz .qz-a{font-size:18px}
+.tp-quiz .tp-math{white-space:normal}
+@media print{
+  .tp-controls,[data-quiz-all]{display:none}
+  .tp-quiz .qz-hide{display:none}
+  .tp-quiz .qz-ans{display:inline}
+  .tp-stage-marker{display:none}
+  .slide:last-of-type{page-break-after:auto}
+}
+
+</style>
+</head>
+<body>
+<div id="ovHead"><b>スライド一覧</b><span>クリックでそのスライドへ ／ ← → で選択、Enter で開く、O / Esc で戻る</span><button id="btnOvClose">一覧を閉じる</button></div>
+<div id="viewport"><div id="stage">
+
+<section class="slide" data-id="title">
+  <div class="title-wrap tp-title">
+    <div><div class="chap">『量子コンピュータの頭の中』 ゼミ資料</div>
+    <div class="tp-chapter">第 9 章</div><h1>量子<br>テレポーテーション</h1></div>
+    <ul class="agenda ag-t">
+      <li class="agroup">章の構成</li>
+      <li><span class="num" style="background:#777099">0</span>復習<em>第4–8章</em></li>
+      <li><span class="num" style="background:var(--blue)">1</span>しくみ<em>9.1–9.2</em></li><li><span class="num" style="background:var(--pink)">2</span>量子テレポーテーションの方法<em>9.3</em></li><li><span class="num" style="background:var(--purple)">3</span>プログラミング<em>9.4</em></li><li><span class="num" style="background:var(--green)">4</span>発展：量子インターネット<em>9.5</em></li>
+      <li><span class="num" style="background:var(--ink)">✓</span>まとめ・復習問題</li>
+    </ul>
+  </div><div class="pageno"></div>
+</section>
+
+<section class="slide" data-id="review">
+  <div class="chap">第9章 量子テレポーテーション</div>
+  <h2>量子もつれ・ゲート・測定を思い出す<small>第4–8章</small></h2>
+  <div class="body "><div class="tp-review"><div class="card "><h3>① 量子もつれ</h3><div class="tp-eq"><span class="eq inline"><span class="frac"><span>1</span><span>√2</span></span></span>(|00⟩ + |11⟩)</div><p>一方を測ると、もう一方も同じ値になる。</p></div><div class="card "><h3>② X・Z・H</h3><div class="tp-eq">X|0⟩ = |1⟩<br>Z|1⟩ = −|1⟩<br>H|0⟩ = <span class="eq inline"><span class="frac"><span>1</span><span>√2</span></span></span>(|0⟩ + |1⟩)</div><p>CNOT は制御ビットが 1 のとき標的を反転する。</p></div><div class="card "><h3>③ 一部だけ測定</h3><div class="tp-eq"><span class="eq inline"><span class="frac"><span>1</span><span>√2</span></span></span>(|00⟩ + |11⟩)<br>→ |11⟩</div><p>最初のビットで 1 が出たら、対応する項だけを残し、正規化する。</p></div></div></div>
+  <div class="pageno"></div>
+</section>
+
+<section class="slide partdoor" style="--c:var(--blue)">
+  <div class="pd-wrap"><div class="pd-src pop">『量子コンピュータの頭の中』</div>
+  <div class="pd-no pop">第 9 章</div><h1 class="pd-title pop">量子テレポーテーション</h1>
+  <div class="pd-secs pop"><span>9.1–9.2　しくみ</span><span>9.3　量子テレポーテーションの方法</span><span>9.4　プログラミング</span><span>9.5　発展：量子インターネット</span></div></div><div class="pageno"></div>
+</section>
+
+<section class="slide door" style="--c:var(--blue)">
+  <div class="door-bg">1</div><div class="door-wrap">
+  <div class="door-num">1</div><div>
+  <div class="door-label pop"><span class="door-book">第9章 量子テレポーテーション</span>SECTION 1</div>
+  <h1 class="pop">しくみ</h1><p class="door-lead pop">9.1–9.2（pp. 224–226）</p>
+  <div class="door-topics pop"><span>この章で学ぶこと</span><span>移動に必要なもの</span></div>
+  </div></div><div class="pageno"></div>
+</section>
+
+<section class="slide" data-id="aim">
+  <div class="chap">第9章 量子テレポーテーション ／ 9.1 この章で学ぶこと</div>
+  <h2>量子もつれと古典2ビットで量子状態を移す<small>9.1–9.2（pp. 224–225）・図9.1</small></h2>
+  <div class="body tp-center"><div class="card tp-aim"><svg class="tp-svg" viewBox="0 0 560 280" role="img" aria-label="アリスとボブが量子もつれを共有し、アリスが古典ビットをボブに送る"><rect x="18" y="18" width="152" height="48" rx="14" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="3"/><text x="94.0" y="49.26" text-anchor="middle" font-size="22">アリス</text><rect x="390" y="18" width="152" height="48" rx="14" fill="#e3f7e9" stroke="var(--ink)" stroke-width="3"/><text x="466.0" y="49.26" text-anchor="middle" font-size="22">ボブ</text><rect x="18" y="84" width="152" height="48" rx="14" fill="var(--accent-l)" stroke="var(--ink)" stroke-width="3"/><text x="94.0" y="115.26" text-anchor="middle" font-size="22">|φ⟩₀</text><line x1="187" y1="108" x2="373" y2="108" stroke="var(--accent-d)" stroke-width="4" stroke-dasharray=""/><path d="M362 101l11 7l-11 7" fill="none" stroke="var(--accent-d)" stroke-width="4"/><rect x="390" y="84" width="152" height="48" rx="14" fill="var(--accent-l)" stroke="var(--ink)" stroke-width="3"/><text x="466.0" y="115.26" text-anchor="middle" font-size="22">|φ⟩₂</text><rect x="18" y="155" width="152" height="46" rx="14" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="3"/><text x="94.0" y="185.26" text-anchor="middle" font-size="22">q₁</text><line x1="170" y1="178" x2="390" y2="178" stroke="var(--blue)" stroke-width="4" stroke-dasharray="8 6"/><text x="280" y="168" text-anchor="middle" font-size="20">量子もつれ</text><rect x="390" y="155" width="152" height="46" rx="14" fill="#e3f7e9" stroke="var(--ink)" stroke-width="3"/><text x="466.0" y="185.26" text-anchor="middle" font-size="22">q₂</text><line x1="70" y1="254" x2="490" y2="254" stroke="var(--ink)" stroke-width="4" stroke-dasharray=""/><path d="M479 247l11 7l-11 7" fill="none" stroke="var(--ink)" stroke-width="4"/><text x="280" y="244" text-anchor="middle" font-size="20">測定結果 m₀m₁（古典2ビット）</text></svg></div></div>
+  <div class="pageno"></div>
+</section>
+
+<section class="slide" data-id="limits">
+  <div class="chap">第9章 量子テレポーテーション ／ 9.2 量子テレポーテーションとは？</div>
+  <h2>ボブは測定結果が届いてから補正する<small>9.2（pp. 225–226）</small></h2>
+  <div class="body "><div class="tp-cols" style="--cols9:1.2fr 1fr"><div class="card "><svg class="tp-svg" viewBox="0 0 560 280" role="img" aria-label="アリスとボブが量子もつれを共有し、アリスが古典ビットをボブに送る"><rect x="18" y="18" width="152" height="48" rx="14" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="3"/><text x="94.0" y="49.26" text-anchor="middle" font-size="22">アリス</text><rect x="390" y="18" width="152" height="48" rx="14" fill="#e3f7e9" stroke="var(--ink)" stroke-width="3"/><text x="466.0" y="49.26" text-anchor="middle" font-size="22">ボブ</text><rect x="18" y="84" width="152" height="48" rx="14" fill="var(--accent-l)" stroke="var(--ink)" stroke-width="3"/><text x="94.0" y="115.26" text-anchor="middle" font-size="22">|φ⟩₀</text><line x1="187" y1="108" x2="373" y2="108" stroke="var(--accent-d)" stroke-width="4" stroke-dasharray=""/><path d="M362 101l11 7l-11 7" fill="none" stroke="var(--accent-d)" stroke-width="4"/><rect x="390" y="84" width="152" height="48" rx="14" fill="var(--accent-l)" stroke="var(--ink)" stroke-width="3"/><text x="466.0" y="115.26" text-anchor="middle" font-size="22">|φ⟩₂</text><rect x="18" y="155" width="152" height="46" rx="14" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="3"/><text x="94.0" y="185.26" text-anchor="middle" font-size="22">q₁</text><line x1="170" y1="178" x2="390" y2="178" stroke="var(--blue)" stroke-width="4" stroke-dasharray="8 6"/><text x="280" y="168" text-anchor="middle" font-size="20">量子もつれ</text><rect x="390" y="155" width="152" height="46" rx="14" fill="#e3f7e9" stroke="var(--ink)" stroke-width="3"/><text x="466.0" y="185.26" text-anchor="middle" font-size="22">q₂</text><line x1="70" y1="254" x2="490" y2="254" stroke="var(--ink)" stroke-width="4" stroke-dasharray=""/><path d="M479 247l11 7l-11 7" fill="none" stroke="var(--ink)" stroke-width="4"/><text x="280" y="244" text-anchor="middle" font-size="20">測定結果 m₀m₁（古典2ビット）</text></svg></div><div><ul class="plain"><li>古典2ビットの到着を待つため、光速を超える通信はできない。</li><li>アリスの入力は測定され、元の状態のコピーは残らない。</li><li>ボブの粒子が、入力と同じ<b class="k">量子状態</b>になる。</li></ul></div></div></div>
+  <div class="pageno"></div>
+</section>
+
+<section class="slide door" style="--c:var(--pink)">
+  <div class="door-bg">2</div><div class="door-wrap">
+  <div class="door-num">2</div><div>
+  <div class="door-label pop"><span class="door-book">第9章 量子テレポーテーション</span>SECTION 2</div>
+  <h1 class="pop">量子テレポーテーションの方法</h1><p class="door-lead pop">9.3（pp. 226–233）</p>
+  <div class="door-topics pop"><span>量子もつれ</span><span>測定</span><span>X と Z</span></div>
+  </div></div><div class="pageno"></div>
+</section>
+
+<section class="slide" data-id="steps">
+  <div class="chap">第9章 量子テレポーテーション ／ 9.3 量子テレポーテーションの方法</div>
+  <h2>量子状態を移す5つのステップ<small>9.3（p. 226）・図9.2</small></h2>
+  <div class="body "><div class="tp-cols" style="--cols9:1.5fr 1fr"><div class="card "><div id="tp-protocol"></div><div id="tp-controls" class="tp-controls"></div></div><div><ol class="tp-steps"><li>q₁ と q₂ の量子もつれを共有</li><li>移したい状態 |φ⟩₀ を準備</li><li>アリスが CNOT → H</li><li>q₀・q₁ を測定し、結果を送信</li><li>ボブが q₂ を補正</li></ol></div></div></div>
+  <div class="pageno"></div>
+</section>
+
+<section class="slide" data-id="bell">
+  <div class="chap">第9章 量子テレポーテーション ／ 9.3 量子テレポーテーションの方法</div>
+  <h2>ステップ1　もつれたペアを共有する<small>9.3.1（p. 227）</small></h2>
+  <div class="body "><div class="tp-cols" style="--cols9:1.2fr 1fr"><div class="card "><div id="tp-bell"></div><div class="tp-eq"><span class="eq inline"><span class="frac"><span>1</span><span>√2</span></span></span>(|00⟩₁₂ + |11⟩₁₂)</div></div><div><ul class="plain"><li>q₁ に H をかけ、q₁ を制御、q₂ を標的にして CNOT をかける。</li><li><b class="kb">q₁</b> はアリス、<b class="tp-green">q₂</b> はボブが持つ。</li></ul></div></div></div>
+  <div class="pageno"></div>
+</section>
+
+<section class="slide" data-id="input">
+  <div class="chap">第9章 量子テレポーテーション ／ 9.3 量子テレポーテーションの方法</div>
+  <h2>ステップ2　移したい状態を用意する<small>9.3.2（p. 227）</small></h2>
+  <div class="body "><div class="tp-cols" style="--cols9:1.2fr 1fr"><div class="card "><div class="tp-eq">|φ⟩₀ = a|0⟩₀ + b|1⟩₀</div><div class="tp-eq">⊗</div><div class="tp-eq"><span class="eq inline"><span class="frac"><span>1</span><span>√2</span></span></span>(|00⟩₁₂ + |11⟩₁₂)</div></div><div><ul class="plain"><li>アリスが持つ入力は <b class="k">q₀</b>。</li><li>係数 a・b は未知。<span class="tp-math">|a|² + |b|² = 1</span>。</li><li>入力と共有ペアを合わせると、3量子ビットの状態になる。</li></ul></div></div></div>
+  <div class="pageno"></div>
+</section>
+
+<section class="slide" data-id="gates">
+  <div class="chap">第9章 量子テレポーテーション ／ 9.3 量子テレポーテーションの方法</div>
+  <h2>ステップ3　アリスが CNOT と H をかける<small>9.3.3（pp. 227–228）</small></h2>
+  <div class="body "><div class="tp-cols" style="--cols9:1.2fr 1fr"><div class="card "><div id="tp-alice"></div><div class="tp-eq">CNOT₀,₁ → H₀</div></div><div><ul class="plain"><li>q₀ が 1 の項では、CNOT が q₁ を反転する。</li><li>H が q₀ の |0⟩ と |1⟩ をそれぞれ重ね合わせにする。</li><li>q₀・q₁ が同じ項をまとめると、次の4行になる。</li></ul></div></div></div>
+  <div class="pageno"></div>
+</section>
+
+<section class="slide" data-id="branches">
+  <div class="chap">第9章 量子テレポーテーション ／ 9.3 量子テレポーテーションの方法</div>
+  <h2>測る前の状態を q₀・q₁ ごとにまとめる<small>9.3.3（p. 228）</small></h2>
+  <div class="body "><div class="tp-cols" style="--cols9:1.65fr 1fr"><div class="card "><div class="tp-branches"><div><span class="tp-sign">&nbsp;</span> <span class="eq inline"><span class="frac"><span>1</span><span>2</span></span></span> <b>|00⟩₀₁</b> (a|0⟩₂ + b|1⟩₂)</div><div><span class="tp-sign">+</span> <span class="eq inline"><span class="frac"><span>1</span><span>2</span></span></span> <b>|01⟩₀₁</b> (a|1⟩₂ + b|0⟩₂)</div><div><span class="tp-sign">+</span> <span class="eq inline"><span class="frac"><span>1</span><span>2</span></span></span> <b>|10⟩₀₁</b> (a|0⟩₂ − b|1⟩₂)</div><div><span class="tp-sign">+</span> <span class="eq inline"><span class="frac"><span>1</span><span>2</span></span></span> <b>|11⟩₀₁</b> (a|1⟩₂ − b|0⟩₂)</div></div></div><div><ul class="plain"><li>左図の青い部分は q₀・q₁ の組。</li><li>カッコの中は、それぞれに対応する q₂ の状態。</li></ul></div></div></div>
+  <div class="pageno"></div>
+</section>
+
+<section class="slide" data-id="measure">
+  <div class="chap">第9章 量子テレポーテーション ／ 9.3 量子テレポーテーションの方法</div>
+  <h2>測定でボブの状態が4通りに分かれる<small>9.3.4（pp. 228–229）</small></h2>
+  <div class="body "><div class="tp-cols" style="--cols9:1.45fr 1fr"><div class="card "><table class="tp-table"><thead><tr><th scope="col">結果 m₀m₁</th><th scope="col">測定後のボブ q₂</th></tr></thead><tbody><tr><th scope="row">00</th><td>a|0⟩₂ + b|1⟩₂</td></tr><tr><th scope="row">01</th><td>a|1⟩₂ + b|0⟩₂</td></tr><tr><th scope="row">10</th><td>a|0⟩₂ − b|1⟩₂</td></tr><tr><th scope="row">11</th><td>a|1⟩₂ − b|0⟩₂</td></tr></tbody></table></div><div><ul class="plain"><li><b class="kb">q₀ と q₁</b> を測り、m₀、m₁ の順に読む。</li><li>測定結果が決まると、対応する行だけが残る。</li><li>どの行の確率も <span class="tp-math">( |a|² + |b|² ) / 4 = 1/4</span>。</li></ul></div></div></div>
+  <div class="pageno"></div>
+</section>
+
+<section class="slide" data-id="correct">
+  <div class="chap">第9章 量子テレポーテーション ／ 9.3 量子テレポーテーションの方法</div>
+  <h2>受け取ったビットで X と Z を選ぶ<small>9.3.5（pp. 229–232）</small></h2>
+  <div class="body "><div class="tp-cols" style="--cols9:1.45fr 1fr"><div class="card "><table class="tp-table"><thead><tr><th scope="col">結果 m₀m₁</th><th scope="col">測定後のボブ q₂</th><th scope="col">補正の順番</th></tr></thead><tbody><tr><th scope="row">00</th><td>a|0⟩₂ + b|1⟩₂</td><td>そのまま</td></tr><tr><th scope="row">01</th><td>a|1⟩₂ + b|0⟩₂</td><td>X</td></tr><tr><th scope="row">10</th><td>a|0⟩₂ − b|1⟩₂</td><td>Z</td></tr><tr><th scope="row">11</th><td>a|1⟩₂ − b|0⟩₂</td><td>X → Z</td></tr></tbody></table></div><div><ul class="plain"><li>m₁ = 1 なら <b class="k">X</b> で |0⟩ と |1⟩ を入れ替える。</li><li>次に m₀ = 1 なら <b class="kb">Z</b> で |1⟩ の符号を反転する。</li><li>結果はいつも <span class="tp-math">a|0⟩₂ + b|1⟩₂</span>。</li></ul></div></div></div>
+  <div class="pageno"></div>
+</section>
+
+<section class="slide" data-id="case11">
+  <div class="chap">第9章 量子テレポーテーション ／ 9.3 量子テレポーテーションの方法</div>
+  <h2>「11」なら X → Z で元の状態に戻る<small>9.3.5（p. 231）</small></h2>
+  <div class="body "><div class="tp-cols" style="--cols9:1.2fr 1fr"><div class="card "><div class="tp-chain"><div class="tp-eq">a|1⟩₂ − b|0⟩₂</div><b>↓ X</b><div class="tp-eq">a|0⟩₂ − b|1⟩₂</div><b>↓ Z</b><div class="tp-eq">a|0⟩₂ + b|1⟩₂</div></div></div><div><ul class="plain"><li>X で a と −b が乗っている基底を入れ替える。</li><li>Z で |1⟩₂ の係数が −b から b に戻る。</li></ul></div></div></div>
+  <div class="pageno"></div>
+</section>
+
+<section class="slide" data-id="circuit">
+  <div class="chap">第9章 量子テレポーテーション ／ 9.3 量子テレポーテーションの方法</div>
+  <h2>1つの回路に5つのステップを並べる<small>9.3.6（pp. 232–233）・図9.3</small></h2>
+  <div class="body "><div class="tp-cols" style="--cols9:1.6fr 1fr"><div class="card "><div id="tp-circuit"></div><div class="tp-eq">q₂ の出力　|φ⟩₂</div></div><div><ul class="plain"><li>q₀ と q₁ の測定結果を、それぞれ m₀ と m₁ に記録する。</li><li>m₁ が X、m₀ が Z の実行条件。</li><li>2ビットは補正手順を伝える。未知の係数 a・b は送らない。</li></ul></div></div></div>
+  <div class="pageno"></div>
+</section>
+
+<section class="slide door" style="--c:var(--purple)">
+  <div class="door-bg">3</div><div class="door-wrap">
+  <div class="door-num">3</div><div>
+  <div class="door-label pop"><span class="door-book">第9章 量子テレポーテーション</span>SECTION 3</div>
+  <h1 class="pop">プログラミング</h1><p class="door-lead pop">9.4（pp. 234–238）</p>
+  <div class="door-topics pop"><span>Qiskit</span><span>条件つきゲート</span></div>
+  </div></div><div class="pageno"></div>
+</section>
+
+<section class="slide" data-id="codea">
+  <div class="chap">第9章 量子テレポーテーション ／ 9.4 量子テレポーテーションのプログラミング</div>
+  <h2>Qiskit で準備と測定を書く<small>9.4（pp. 234–236）・リスト9.1</small></h2>
+  <div class="body "><div class="tp-cols" style="--cols9:1.7fr 1fr"><div class="card "><pre class="tp-code"><code>from qiskit import QuantumCircuit, transpile
+from qiskit_aer import AerSimulator
+
+qc = QuantumCircuit(3, 3)
+qc.h(1)
+qc.cx(1, 2)          # 共有ペアを作る
+# qc.x(0)            # 入力を |1⟩ にする場合
+qc.cx(0, 1)
+qc.h(0)
+qc.measure([0, 1], [0, 1])</code></pre></div><div><ul class="plain"><li>教科書の手順を現行の Qiskit と Qiskit Aer で書く。</li><li>初期状態のままなら q₀ は |0⟩。</li><li>測定結果を q₀ → c[0]、q₁ → c[1] に入れる。</li></ul></div></div></div>
+  <div class="pageno"></div>
+</section>
+
+<section class="slide" data-id="codeb">
+  <div class="chap">第9章 量子テレポーテーション ／ 9.4 量子テレポーテーションのプログラミング</div>
+  <h2>測定結果を if_test に渡す<small>9.4（pp. 235–237）・リスト9.1</small></h2>
+  <div class="body "><div class="tp-cols" style="--cols9:1.7fr 1fr"><div class="card "><pre class="tp-code"><code>with qc.if_test((qc.clbits[1], 1)):
+    qc.x(2)
+with qc.if_test((qc.clbits[0], 1)):
+    qc.z(2)
+
+qc.measure(2, 2)     # ボブの出力を確認
+sim = AerSimulator()
+job = sim.run(transpile(qc, sim), shots=1024)
+print(job.result().get_counts())</code></pre></div><div><ul class="plain"><li>教科書の <code>c_if</code> に相当する処理を <code>if_test</code> で書く。</li><li>c[1] で X、c[0] で Z を制御する。</li><li>q₂ の測定値を c[2] に記録する。</li></ul></div></div></div>
+  <div class="pageno"></div>
+</section>
+
+<section class="slide" data-id="readout">
+  <div class="chap">第9章 量子テレポーテーション ／ 9.4 量子テレポーテーションのプログラミング</div>
+  <h2>古典ビット列の左端でボブの出力を読む<small>9.4（pp. 237–238）・リスト9.2</small></h2>
+  <div class="body "><div class="tp-cols" style="--cols9:1.2fr 1fr"><div class="card "><table class="tp-table"><thead><tr><th>表示<br>c[2] c[1] c[0]</th><th>ボブ<br>c[2]</th><th>アリス<br>m₀m₁</th></tr></thead><tbody><tr><td>000</td><td>0</td><td>00</td></tr><tr><td>001</td><td>0</td><td>10</td></tr><tr><td>010</td><td>0</td><td>01</td></tr><tr><td>011</td><td>0</td><td>11</td></tr></tbody></table></div><div><ul class="plain"><li>入力を |0⟩ にすると、左端は常に 0。</li><li>アリスの測定結果は試行ごとに変わる。</li><li>入力を |1⟩ にすると、左端は常に 1。</li></ul></div></div></div>
+  <div class="pageno"></div>
+</section>
+
+<section class="slide door" style="--c:var(--green)">
+  <div class="door-bg">4</div><div class="door-wrap">
+  <div class="door-num">4</div><div>
+  <div class="door-label pop"><span class="door-book">第9章 量子テレポーテーション</span>SECTION 4</div>
+  <h1 class="pop">発展：量子インターネット</h1><p class="door-lead pop">9.5（pp. 239–242）</p>
+  <div class="door-topics pop"><span>分散量子計算</span><span>量子リピータ</span></div>
+  </div></div><div class="pageno"></div>
+</section>
+
+<section class="slide" data-id="distributed">
+  <div class="chap">第9章 量子テレポーテーション ／ 9.5 発展：量子インターネット</div>
+  <h2>離れた量子コンピュータをつなぐ<small>9.5（pp. 239–241）・図9.4〜9.6</small></h2>
+  <div class="body "><div class="tp-cols" style="--cols9:1.2fr 1fr"><div class="card "><svg class="tp-svg" viewBox="0 0 570 270" role="img" aria-label="独立に処理する3台と、量子もつれでつなぐ3台を比較"><text x="285" y="27" text-anchor="middle" font-size="23">問題を分けて別々に処理</text><rect x="30" y="49" width="146" height="54" rx="14" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="3"/><text x="103.0" y="82.6" text-anchor="middle" font-size="20">n 量子ビット</text><rect x="212" y="49" width="146" height="54" rx="14" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="3"/><text x="285.0" y="82.6" text-anchor="middle" font-size="20">n 量子ビット</text><rect x="394" y="49" width="146" height="54" rx="14" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="3"/><text x="467.0" y="82.6" text-anchor="middle" font-size="20">n 量子ビット</text><text x="285" y="164" text-anchor="middle" font-size="23">1台のように協調して処理</text><line x1="104" y1="214" x2="468" y2="214" stroke="var(--blue)" stroke-width="4" stroke-dasharray="6 5"/><rect x="30" y="187" width="146" height="54" rx="14" fill="#e3f7e9" stroke="var(--ink)" stroke-width="3"/><text x="103.0" y="220.6" text-anchor="middle" font-size="20">n 量子ビット</text><rect x="212" y="187" width="146" height="54" rx="14" fill="#e3f7e9" stroke="var(--ink)" stroke-width="3"/><text x="285.0" y="220.6" text-anchor="middle" font-size="20">n 量子ビット</text><rect x="394" y="187" width="146" height="54" rx="14" fill="#e3f7e9" stroke="var(--ink)" stroke-width="3"/><text x="467.0" y="220.6" text-anchor="middle" font-size="20">n 量子ビット</text></svg></div><div><ul class="plain"><li>3台が独立に処理する場合、各装置の状態ベクトルは 2<sup>n</sup> 次元。</li><li>3台の合計 3n 量子ビットを一体として扱うと、全体の状態空間は 2<sup>3n</sup> 次元。</li></ul></div></div></div>
+  <div class="pageno"></div>
+</section>
+
+<section class="slide" data-id="repeater">
+  <div class="chap">第9章 量子テレポーテーション ／ 9.5 発展：量子インターネット</div>
+  <h2>量子もつれ交換で離れた2台をつなぐ<small>9.5（pp. 241–242）・図9.7</small></h2>
+  <div class="body "><div class="tp-cols" style="--cols9:1.2fr 1fr"><div class="card "><svg class="tp-svg" viewBox="0 0 560 260" role="img" aria-label="短距離のもつれを交換し、端の装置どうしに長距離のもつれを作る"><text x="280" y="26" text-anchor="middle" font-size="22">① 短距離の量子もつれを2組共有</text><line x1="124" y1="71" x2="203" y2="71" stroke="var(--blue)" stroke-width="4" stroke-dasharray="7 5"/><line x1="357" y1="71" x2="436" y2="71" stroke="var(--blue)" stroke-width="4" stroke-dasharray="7 5"/><rect x="13" y="46" width="111" height="50" rx="14" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="3"/><text x="68.5" y="78.26" text-anchor="middle" font-size="22">装置A</text><rect x="203" y="46" width="154" height="50" rx="14" fill="var(--accent-l)" stroke="var(--ink)" stroke-width="3"/><text x="280.0" y="77.27" text-anchor="middle" font-size="19">リピータ</text><rect x="436" y="46" width="111" height="50" rx="14" fill="#e3f7e9" stroke="var(--ink)" stroke-width="3"/><text x="491.5" y="78.26" text-anchor="middle" font-size="22">装置B</text><text x="280" y="141" text-anchor="middle" font-size="20">↓ 量子もつれ交換</text><rect x="13" y="169" width="111" height="50" rx="14" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="3"/><text x="68.5" y="201.26" text-anchor="middle" font-size="22">装置A</text><rect x="203" y="169" width="154" height="50" rx="14" fill="var(--accent-l)" stroke="var(--ink)" stroke-width="3"/><text x="280.0" y="200.27" text-anchor="middle" font-size="19">リピータ</text><rect x="436" y="169" width="111" height="50" rx="14" fill="#e3f7e9" stroke="var(--ink)" stroke-width="3"/><text x="491.5" y="201.26" text-anchor="middle" font-size="22">装置B</text><path d="M68 219v20H491v-20" fill="none" stroke="var(--blue)" stroke-width="4" stroke-dasharray="7 5"/><text x="280" y="259" text-anchor="middle" font-size="20">② 端の装置どうしが量子もつれを共有</text></svg></div><div><ul class="plain"><li>光を遠くまで送ると、光ファイバーでの損失が増える。</li><li>途中の量子リピータで、短距離のもつれ2組を長距離のもつれ1組につなぎ替える。</li><li>共有したもつれと古典通信で量子状態を移せる。</li></ul></div></div></div>
+  <div class="pageno"></div>
+</section>
+
+<section class="slide" data-id="summary">
+  <div class="chap">第9章 量子テレポーテーション</div>
+  <h2>まとめ<small>9.1–9.5（pp. 224–242）</small></h2>
+  <div class="body "><div class="tp-cols tp-summary"><div class="sumlist"><div class="sl" style="--c:var(--blue)"><span class="sl-n">1</span>量子もつれと古典2ビットで量子状態を移す</div><div class="sl" style="--c:var(--pink)"><span class="sl-n">2</span>測定でボブの状態が4通りに分かれる</div><div class="sl" style="--c:var(--purple)"><span class="sl-n">3</span>受け取ったビットで X と Z を選ぶ</div><div class="sl" style="--c:var(--green)"><span class="sl-n">4</span>量子もつれ交換で離れた2台をつなぐ</div></div><div class="card "><svg class="tp-svg" viewBox="0 0 560 280" role="img" aria-label="アリスとボブが量子もつれを共有し、アリスが古典ビットをボブに送る"><rect x="18" y="18" width="152" height="48" rx="14" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="3"/><text x="94.0" y="49.26" text-anchor="middle" font-size="22">アリス</text><rect x="390" y="18" width="152" height="48" rx="14" fill="#e3f7e9" stroke="var(--ink)" stroke-width="3"/><text x="466.0" y="49.26" text-anchor="middle" font-size="22">ボブ</text><rect x="18" y="84" width="152" height="48" rx="14" fill="var(--accent-l)" stroke="var(--ink)" stroke-width="3"/><text x="94.0" y="115.26" text-anchor="middle" font-size="22">|φ⟩₀</text><line x1="187" y1="108" x2="373" y2="108" stroke="var(--accent-d)" stroke-width="4" stroke-dasharray=""/><path d="M362 101l11 7l-11 7" fill="none" stroke="var(--accent-d)" stroke-width="4"/><rect x="390" y="84" width="152" height="48" rx="14" fill="var(--accent-l)" stroke="var(--ink)" stroke-width="3"/><text x="466.0" y="115.26" text-anchor="middle" font-size="22">|φ⟩₂</text><rect x="18" y="155" width="152" height="46" rx="14" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="3"/><text x="94.0" y="185.26" text-anchor="middle" font-size="22">q₁</text><line x1="170" y1="178" x2="390" y2="178" stroke="var(--blue)" stroke-width="4" stroke-dasharray="8 6"/><text x="280" y="168" text-anchor="middle" font-size="20">量子もつれ</text><rect x="390" y="155" width="152" height="46" rx="14" fill="#e3f7e9" stroke="var(--ink)" stroke-width="3"/><text x="466.0" y="185.26" text-anchor="middle" font-size="22">q₂</text><line x1="70" y1="254" x2="490" y2="254" stroke="var(--ink)" stroke-width="4" stroke-dasharray=""/><path d="M479 247l11 7l-11 7" fill="none" stroke="var(--ink)" stroke-width="4"/><text x="280" y="244" text-anchor="middle" font-size="20">測定結果 m₀m₁（古典2ビット）</text></svg></div></div></div>
+  <div class="pageno"></div>
+</section>
+
+<section class="slide" data-id="quiz">
+  <div class="chap">第9章 量子テレポーテーション</div>
+  <h2>復習問題<small>9.1–9.5</small><button class="b qz-all" data-quiz-all>答えをぜんぶ表示</button></h2>
+  <div class="body quiz q3c tp-quiz"><button type="button" class="qz"><span class="qz-q"><span class="qz-no">1</span><span>q₀・q₁ の結果が「01」。ボブは何をする？</span></span><span class="qz-a"><span class="qz-hide">クリックで答え</span><span class="qz-ans"><b>X</b>。m₁ = 1、m₀ = 0 なので。</span></span></button><button type="button" class="qz"><span class="qz-q"><span class="qz-no">2</span><span>結果が「10」。ボブの補正前が <span class="tp-math">(2|0⟩ − i|1⟩)/√5</span> なら補正後は？</span></span><span class="qz-a"><span class="qz-hide">クリックで答え</span><span class="qz-ans"><span class="tp-math">(2|0⟩ + i|1⟩)/√5</span>。Z が |1⟩ の符号を反転するので。</span></span></button><button type="button" class="qz"><span class="qz-q"><span class="qz-no">3</span><span>入力が <span class="tp-math">(2|0⟩ + |1⟩)/√5</span>。結果「01」の確率は？</span></span><span class="qz-a"><span class="qz-hide">クリックで答え</span><span class="qz-ans"><b>1/4</b>。振幅の二乗を足すと (4/5 + 1/5) / 4 なので。</span></span></button><button type="button" class="qz"><span class="qz-q"><span class="qz-no">4</span><span>プログラムの表示が「101」。ボブの値と m₀m₁ は？</span></span><span class="qz-a"><span class="qz-hide">クリックで答え</span><span class="qz-ans">ボブは <b>1</b>、m₀m₁ は <b>10</b>。表示は c[2] c[1] c[0] の順なので。</span></span></button><button type="button" class="qz"><span class="qz-q"><span class="qz-no">5</span><span>もつれを共有した時点で、ボブは入力を復元できる？</span></span><span class="qz-a"><span class="qz-hide">クリックで答え</span><span class="qz-ans">まだできない。補正を選ぶには古典2ビットの到着が必要なので。</span></span></button><button type="button" class="qz"><span class="qz-q"><span class="qz-no">6</span><span>リピータをはさんだ2組のもつれを1組につなぐ技術は？</span></span><span class="qz-a"><span class="qz-hide">クリックで答え</span><span class="qz-ans"><b>量子もつれ交換</b>。中継点で操作し、端の装置どうしをもつれさせるので。</span></span></button></div>
+  <div class="pageno"></div>
+</section>
+
+</div></div>
+<div id="ui">
+  <button id="btnPrev">◀</button><span id="counter"></span><button id="btnNext">▶</button>
+  <button id="btnFs">全画面 (F)</button>
+  <button id="btnOv">一覧 (O)</button>
+  <span>← → / Space でページ送り</span>
+</div>
+<div id="progress"></div>
+<div id="penbar" aria-label="ペンの道具">
+  <button data-tool="none" class="on" title="普通のカーソル（文字の選択・コピーができる）">🖱️ カーソル</button>
+  <button data-tool="laser" title="レーザーポインター（書き込みは残らない）">🔴 レーザー</button>
+  <button data-tool="pen" title="黒ペンで書き込む (P)">✏️ 黒ペン</button>
+  <button data-tool="eraser" title="消しゴム（なぞった線を消す）">🧽 消す</button>
+  <button data-tool="lasso" title="投げ縄：書き込みを囲んで選択・移動・複製 (L)">➰ 投げ縄</button>
+  <button id="inkPaste" title="コピーした書き込みを貼り付け (V)" disabled>📌 貼り付け</button>
+  <span class="sep"></span>
+  <button id="inkUndo" title="元に戻す (Z)">↩️</button>
+  <button id="inkClear" title="このスライドの書き込みを全部消す">🗑️</button>
+</div>
+<script>
+/* 共通部品（前半）：SVG・ボタン・数式・量子回路・ステップ再生・動く回路。スライド固有のスクリプトより前に置く */
+const NS = 'http://www.w3.org/2000/svg';
+const $ = s => (typeof s === 'string' ? document.querySelector(s) : s);
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+// "q_{0}" 形式の下付き文字に対応した SVG テキスト
+function rich(t, str) {
+  t.textContent = '';
+  str.split(/(_\{[^}]*\})/).forEach(part => {
+    if (!part) return;
+    const m = part.match(/^_\{([^}]*)\}$/);
+    if (m) { el('tspan', { dy: 6, 'font-size': '68%' }, t).textContent = m[1]; el('tspan', { dy: -6 }, t).textContent = '​'; }
+    else el('tspan', {}, t).textContent = part;
+  });
+  return t;
+}
+const text = (parent, x, y, str, attrs = {}) => rich(el('text', { x, y, ...attrs }, parent), str);
+const stoppers = [];
+window.onEnter = window.onEnter || {};
+
+/* ---------- 共通：ボタン・タイマー ---------- */
+function looper(btn, step, interval) {
+  btn = $(btn);
+  let t = null;
+  const stop = () => { clearInterval(t); t = null; btn.textContent = '▶ 自動再生'; btn.classList.remove('playing'); };
+  btn.addEventListener('click', () => {
+    btn.blur();
+    if (t) return stop();
+    btn.textContent = '■ 停止'; btn.classList.add('playing');
+    step(); t = setInterval(step, interval);
+  });
+  stoppers.push(stop);
+  return stop;
+}
+function timerBag() {
+  let ts = [];
+  const bag = { later(f, ms) { ts.push(setTimeout(f, ms)); }, clear() { ts.forEach(clearTimeout); ts = []; } };
+  stoppers.push(bag.clear);
+  return bag;
+}
+function picker(root, items, onPick) {
+  root = $(root);
+  const lab = root.dataset.label;
+  root.innerHTML = (lab ? `<span class="pk-l">${lab}</span>` : '') +
+    items.map((it, i) => `<button data-i="${i}">${it.label}</button>`).join('');
+  const bs = [...root.querySelectorAll('button')];
+  let cur = -1;
+  const set = (i, user = false) => { cur = i; bs.forEach((b, j) => b.classList.toggle('on', i === j)); onPick(items[i], i, user); };
+  bs.forEach((b, i) => b.addEventListener('click', e => { e.currentTarget.blur(); set(i, true); }));
+  set.cur = () => cur;
+  return set;
+}
+// タブ（data-m を持つボタン）
+function tabs(root, onPick) {
+  root = $(root);
+  const bs = [...root.querySelectorAll('button')];
+  let cur = 0;
+  const set = (m, user) => { cur = m; bs.forEach(b => b.classList.toggle('on', +b.dataset.m === m)); onPick(m, user); };
+  bs.forEach(b => b.addEventListener('click', e => { e.currentTarget.blur(); set(+b.dataset.m, true); }));
+  set.cur = () => cur;
+  return set;
+}
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+const replay = (e, cls) => { e.classList.remove(cls); void e.offsetWidth; e.classList.add(cls); };
+
+/* ---------- 共通：数・ベクトル・行列 ---------- */
+const s2 = Math.SQRT1_2;
+const near = (a, b) => Math.abs(a - b) < 1e-6;
+const FR = (n, d) => `<span class="frac"><span>${n}</span><span>${d}</span></span>`;
+const R2 = `<span class="eq inline">${FR(1, '√2')}</span>`;
+function fmtN(x) {
+  if (near(x, 1)) return '1'; if (near(x, 0)) return '0'; if (near(x, .5)) return '½';
+  if (near(x, s2)) return FR(1, '√2');
+  if (Number.isInteger(x)) return '' + x;
+  return x.toFixed(2);
+}
+const sgn = x => (Math.abs(x) < 1e-9 ? '0' : x < 0 ? '−' + fmtN(-x) : fmtN(x));
+const fmtS = x => (Math.abs(x) < 5e-3 ? '0' : (x < 0 ? '−' : '+') + Math.abs(x).toFixed(2));
+const vecN = (...xs) => `<span class="vec">${xs.map(x => `<span>${x}</span>`).join('')}</span>`;
+const matN = (m, cls = '', cell = () => '') => `<span class="vec ${m.length === 4 ? 'm4' : 'm2'} ${cls}">${m.map((r, i) => r.map((v, j) => `<span class="${cell(i, j)}">${v}</span>`).join('')).join('')}</span>`;
+const KETS = ['|00⟩', '|01⟩', '|10⟩', '|11⟩'];
+const coefH = a => (near(a, s2) ? R2 : near(a, .5) ? '½' : a.toFixed(2));
+// 係数がそろっていれば  1/√2(|00⟩ + |11⟩)  のようにくくり出す
+function ketF(v, kets = KETS, dec = false) {
+  const t = v.map((c, i) => [c, i]).filter(([c]) => Math.abs(c) > 1e-9);
+  if (!t.length) return '0';
+  const co = a => (dec ? a.toFixed(2) : coefH(a));
+  const m = Math.abs(t[0][0]);
+  if (!dec && t.length > 1 && !near(m, 1) && t.every(([c]) => near(Math.abs(c), m)))
+    return `${co(m)}(${t.map(([c, i], j) => (j ? (c < 0 ? ' − ' : ' + ') : (c < 0 ? '−' : '')) + kets[i]).join('')})`;
+  return t.map(([c, i], j) => { const a = Math.abs(c); return (c < 0 ? (j ? ' − ' : '−') : (j ? ' + ' : '')) + (near(a, 1) ? '' : co(a)) + kets[i]; }).join('');
+}
+const kron = (A, B) => [0, 1, 2, 3].map(r => [0, 1, 2, 3].map(c => A[r >> 1][c >> 1] * B[r & 1][c & 1]));
+const kv = (a, b) => [a[0] * b[0], a[0] * b[1], a[1] * b[0], a[1] * b[1]];
+const mv = (M, v) => M.map(r => r.reduce((s, x, j) => s + x * v[j], 0));
+const G1 = { I: [[1, 0], [0, 1]], X: [[0, 1], [1, 0]], Z: [[1, 0], [0, -1]], H: [[s2, s2], [s2, -s2]] };
+const ST1 = { '|0⟩': [1, 0], '|1⟩': [0, 1], '|+⟩': [s2, s2], '|−⟩': [s2, -s2] };
+const CNOT01 = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]];
+const CNOT10 = [[1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0], [0, 1, 0, 0]];
+const SWAPM = [[1, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, 0], [0, 0, 0, 1]];
+const BELL = [s2, 0, 0, s2];
+const sample4 = v => { let r = Math.random(), i = 0; for (; i < 3; i++) { r -= v[i] * v[i]; if (r < 0) break; } return i; };
+const binom = (n, p) => { let k = 0; for (let i = 0; i < n; i++) if (Math.random() < p) k++; return k; };
+const name1 = v => Object.keys(ST1).find(k => near(ST1[k][0], v[0]) && near(ST1[k][1], v[1])) || null;
+const vec2H = v => vecN(sgn(v[0]), sgn(v[1]));
+const vec4H = v => vecN(...v.map(sgn));
+
+/* ---------- 共通：SVG の量子回路 ----------
+   ops: {g:'H'|'X'|'Z'|'I'|'SX'|'RZ', q, col} / {g:'CX', c(配列可), t, col} / {g:'SW', a, b, c?, col}
+        {g:'M', q, cb, col} / {g:'BAR', col} / {g:'BOX', c0, c1, label, init?, toC?}
+   k を指定すると set(k) で「済み・実行中・これから」を切り替えられる（省略時は col） */
+const GC = { H: 'var(--blue)', X: 'var(--accent)', Z: 'var(--green)', I: '#9a93bd', SX: 'var(--purple)', RZ: 'var(--teal)' };
+function drawQC(root, o) {
+  root = $(root);
+  root.innerHTML = '';
+  const n = o.n, nc = o.nc || 0, cw = o.colW || 62, rh = o.rowH || 56, top = o.top ?? 30, latex = o.style === 'latex';
+  const ops = o.ops;
+  const ncol = o.cols ?? Math.max(1, ...ops.map(p => (p.c1 ?? p.col ?? 0) + 1));
+  const L0 = (o.noNames ? 12 : 48) + (o.init ? 42 : 0);
+  const X = c => L0 + 18 + c * cw + cw / 2;
+  const Y = q => top + q * rh;
+  const cy = Y(n - 1) + rh * .92;
+  const W = o.W || X(ncol - 1) + cw / 2 + 22;
+  const H = (nc ? cy + 28 : Y(n - 1) + 30) + (o.bottom || 0);
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'qcs' }, root);
+  if (o.maxW) svg.style.maxWidth = o.maxW;
+  if (o.maxW) svg.style.margin = '0 auto';
+  const gHl = el('g', {}, svg);
+  const items = [];
+  const grp = k => { const g = el('g', { class: 'op' }, svg); g._k = k; items.push(g); return g; };
+  const base = grp(-Infinity);
+  for (let q = 0; q < n; q++) {
+    if (!o.noNames) text(base, 6, Y(q) + 7, (o.names || [])[q] ?? `q_{${q}}`, { class: 'nm' });
+    if (o.init) text(base, L0 - 40, Y(q) + 7, '|0⟩', { class: 'init' });
+    el('line', { x1: L0, y1: Y(q), x2: W - 6, y2: Y(q), class: 'w' }, base);
+  }
+  if (nc) {
+    const g = grp(o.cK ?? -Infinity);
+    el('line', { x1: L0, y1: cy - 2.5, x2: W - 6, y2: cy - 2.5, class: 'cw' }, g);
+    el('line', { x1: L0, y1: cy + 2.5, x2: W - 6, y2: cy + 2.5, class: 'cw' }, g);
+    if (!o.noNames) text(g, 6, cy + 7, o.cname || 'c', { class: 'nm', 'font-style': o.cname ? 'normal' : 'italic', 'font-size': o.cname ? 17 : 22 });
+    el('line', { x1: L0 + 10, y1: cy + 9, x2: L0 + 22, y2: cy - 9, class: 'cw' }, g);
+    text(g, L0 + 16, cy - 12, '' + nc, { class: 'cbn', 'text-anchor': 'middle', 'font-size': 13 });
+  }
+  const gate = (g, x, y, p) => {
+    const fill = latex ? '#fff' : (GC[p.g] || '#9a93bd');
+    el('rect', { x: x - 20, y: y - 20, width: 40, height: 40, rx: latex ? 2 : 6, class: 'gb', style: `fill:${fill}` }, g);
+    const tc = latex ? 'fill:#1f1a3d;font-style:italic' : '';
+    if (p.g === 'RZ') {
+      text(g, x, y - 5, 'R_{Z}', { class: 'gt', style: tc + ';font-size:16px' });
+      text(g, x, y + 12, p.arg || 'π/2', { class: 'gt g-sm', style: tc + ';font-size:10px' });
+    } else text(g, x, y + 1, p.label || (p.g === 'SX' ? '√X' : p.g), { class: 'gt' + (p.g === 'SX' ? ' g-sm' : ''), style: tc + (p.g === 'SX' ? ';font-size:16px' : '') });
+  };
+  for (const p of ops) {
+    const g = grp(p.k ?? p.col ?? 0), x = X(p.col ?? 0);
+    if (G1[p.g] || GC[p.g]) gate(g, x, Y(p.q), p);
+    else if (p.g === 'CX') {
+      const cs = [].concat(p.c), all = [...cs, p.t].map(Y);
+      el('line', { x1: x, y1: Math.min(...all), x2: x, y2: Math.max(...all), class: 'vl' }, g);
+      cs.forEach(c => el('circle', { cx: x, cy: Y(c), r: 7, class: 'ctl' }, g));
+      const ty = Y(p.t);
+      el('circle', { cx: x, cy: ty, r: 14, class: 'tgt' }, g);
+      el('line', { x1: x - 14, y1: ty, x2: x + 14, y2: ty, class: 'vl' }, g);
+      el('line', { x1: x, y1: ty - 14, x2: x, y2: ty + 14, class: 'vl' }, g);
+    } else if (p.g === 'SW') {
+      const ys = [p.a, p.b, ...(p.c !== undefined ? [p.c] : [])].map(Y);
+      el('line', { x1: x, y1: Math.min(...ys), x2: x, y2: Math.max(...ys), class: 'vl' }, g);
+      [p.a, p.b].forEach(q => { const y = Y(q); el('path', { d: `M${x - 9},${y - 9}L${x + 9},${y + 9}M${x + 9},${y - 9}L${x - 9},${y + 9}`, class: 'sx' }, g); });
+      if (p.c !== undefined) el('circle', { cx: x, cy: Y(p.c), r: 7, class: 'ctl' }, g);
+    } else if (p.g === 'M') {
+      const y = Y(p.q);
+      if (nc && p.cb !== undefined) {
+        el('line', { x1: x - 2.5, y1: y + 20, x2: x - 2.5, y2: cy - 9, class: 'ma' }, g);
+        el('line', { x1: x + 2.5, y1: y + 20, x2: x + 2.5, y2: cy - 9, class: 'ma' }, g);
+        el('path', { d: `M${x - 8},${cy - 11}L${x + 8},${cy - 11}L${x},${cy - 1}Z`, class: 'mah' }, g);
+        text(g, x + 9, cy + 20, '' + p.cb, { class: 'cbn' });
+      }
+      el('rect', { x: x - 20, y: y - 20, width: 40, height: 40, rx: latex ? 2 : 6, class: 'mbox', style: latex ? 'fill:#fff' : '' }, g);
+      el('path', { d: `M${x - 13},${y + 9}A13,13 0 0 1 ${x + 13},${y + 9}M${x},${y + 9}L${x + 9},${y - 8}`, class: 'mi', style: latex ? 'stroke:#1f1a3d' : '' }, g);
+    } else if (p.g === 'BAR') {
+      el('rect', { x: x - 9, y: Y(0) - 24, width: 18, height: Y(n - 1) - Y(0) + 48, class: 'bar' }, g);
+      el('line', { x1: x, y1: Y(0) - 24, x2: x, y2: Y(n - 1) + 24, class: 'barl' }, g);
+    } else if (p.g === 'BOX') {
+      const x0 = p.init ? L0 - 44 : X(p.c0) - cw / 2 + 3, x1 = p.init ? L0 + 4 : X(p.c1) + cw / 2 - 3;
+      const y0 = Y(p.q0 ?? 0) - 25, y1 = p.toC ? cy + 6 : Y(p.q1 ?? n - 1) + 25;
+      el('rect', { x: x0, y: y0, width: x1 - x0, height: y1 - y0, rx: 4, class: 'box' }, g);
+      if (p.label) text(g, (x0 + x1) / 2, y0 - 6, p.label, { class: 'boxl' });
+    }
+  }
+  return {
+    svg, X, Y, cy, W, H, L0, cw, rh,
+    set(k, hide = false) {
+      items.forEach(g => {
+        const kk = g._k;
+        g.classList.toggle('now', kk === k);
+        g.classList.toggle(hide ? 'hid' : 'fut', kk > k);
+        g.classList.remove(hide ? 'fut' : 'hid');
+      });
+    },
+    hl(x, y, w, h) { return el('rect', { x, y, width: w, height: h, class: 'hl' }, gHl); },
+  };
+}
+
+window.onEnter = window.onEnter || {};
+const FI = (n, d) => `<span class="eq inline">${FR(n, d)}</span>`;
+const MINUS = x => String(x).replace('-', '−');
+
+/* ---------- 共通：ステップ再生（▶ 自動再生・◀・●●●・▶）。図の下に説明文は付けない ---------- */
+function stepper(root, n, show, ms = 1700) {
+  root = $(root);
+  root.classList.add('stpr');
+  root.innerHTML = `<button class="b" data-autoplay>▶ 自動再生</button><button class="sb">◀</button><span class="dots">${'<i></i>'.repeat(n)}</span><button class="sb">▶</button>`;
+  const [play, pv, nx] = root.querySelectorAll('button'), dots = [...root.querySelectorAll('.dots i')];
+  let k = 0, t = null;
+  const set = i => { k = (i + n) % n; dots.forEach((d, j) => d.classList.toggle('on', j <= k)); show(k); };
+  const stop = () => { clearInterval(t); t = null; play.textContent = '▶ 自動再生'; play.classList.remove('playing'); };
+  play.addEventListener('click', () => {
+    play.blur();
+    if (t) return stop();
+    play.textContent = '■ 停止'; play.classList.add('playing');
+    set(0); t = setInterval(() => set(k + 1), ms);
+  });
+  pv.addEventListener('click', () => { pv.blur(); stop(); set(k - 1); });
+  nx.addEventListener('click', () => { nx.blur(); stop(); set(k + 1); });
+  dots.forEach((d, j) => d.addEventListener('click', () => { stop(); set(j); }));
+  stoppers.push(stop);
+  set(n - 1);
+  return { set, stop };
+}
+
+/* ---------- 共通：行列・ベクトル ---------- */
+const kronM = (A, B) => A.flatMap(ra => B.map(rb => ra.flatMap(a => rb.map(b => a * b))));
+const matH = (M, cls, mark = () => '') => `<span class="vec ${cls}">${M.map((r, i) => r.map((v, j) => `<span class="${mark(i, j, v)}">${MINUS(v)}</span>`).join('')).join('')}</span>`;
+const colH = (v, mark = () => '') => `<span class="vec col8">${v.map((x, i) => `<span class="${mark(i, x)}">${MINUS(x)}</span>`).join('')}</span>`;
+const bits = (i, n) => i.toString(2).padStart(n, '0');
+
+/* ---------- 8.7・8.9 動く回路（入力の丸をクリックで 0 / 1） ---------- */
+function gsim(o) {
+  const svg = $(o.svg), n = o.n, Y = o.Y, XI = 74, XG = o.XG || 270, XO = 450, W = 560, H = Y[n - 1] + (o.bottom || 40);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const tb = timerBag();
+  el('text', { x: XI, y: 18, class: 'lbl', 'text-anchor': 'middle' }, svg).textContent = '入力';
+  el('text', { x: XO + 24, y: 18, class: 'lbl', 'text-anchor': 'middle' }, svg).textContent = '出力';
+  const w1 = [], w2 = [];
+  for (let q = 0; q < n; q++) {
+    text(svg, 6, Y[q] + 7, o.names ? o.names[q] : `q_{${q}}`, { class: 'nm' });
+    w1.push(el('line', { x1: XI, y1: Y[q], x2: XG, y2: Y[q], class: 'w' }, svg));
+    w2.push(el('line', { x1: XG, y1: Y[q], x2: XO, y2: Y[q], class: 'w' }, svg));
+    if (o.inLab && o.inLab[q]) el('text', { x: XI + 34, y: Y[q] - 12, class: 'lbl' }, svg).textContent = o.inLab[q];
+    if (o.outLab && o.outLab[q]) el('text', { x: XO + 58, y: Y[q] + 6, class: 'lbl', style: 'font-size:18px;fill:var(--ink)' }, svg).textContent = o.outLab[q];
+  }
+  const gate = el('g', { class: 'gate' }, svg);
+  o.draw(gate, XG, Y);
+  let v = o.cases[o.start || 0].slice();
+  const inp = Y.map((y, q) => {
+    const fix = o.fixed && o.fixed[q] !== undefined;
+    const g = el('g', { class: 'inp' + (fix ? ' fix' : '') }, svg);
+    el('circle', { cx: XI, cy: y, r: 22 }, g);
+    const t = el('text', { x: XI, y: y + 1 }, g);
+    if (!fix) g.addEventListener('click', () => { v[q] ^= 1; run(); });
+    return { g, t };
+  });
+  const out = Y.map(y => { const g = el('g', { class: 'out' }, svg); el('rect', { x: XO - 2, y: y - 20, width: 52, height: 40, rx: 10 }, g); return { g, t: el('text', { x: XO + 24, y: y + 1 }, g) }; });
+  const msg = o.msg ? el('text', { x: (XI + XO) / 2 + 20, y: H - 8, class: 'msg' }, svg) : null;
+  const tbl = $(o.tbl);
+  tbl.innerHTML = o.table(o.cases, o.f);
+  const idx = () => o.cases.findIndex(c => c.every((x, i) => x === v[i]));
+  const run = () => {
+    tb.clear();
+    const w = o.f(v), on = o.active(v);
+    inp.forEach((p, q) => { p.g.classList.toggle('one', v[q] === 1); p.t.textContent = `|${v[q]}⟩`; w1[q].classList.toggle('one', v[q] === 1); w2[q].classList.remove('one'); });
+    out.forEach(p => { p.g.classList.remove('one', 'chg'); p.t.textContent = ''; });
+    gate.classList.remove('on');
+    if (msg) msg.textContent = '';
+    const i = idx();
+    tbl.querySelectorAll('[data-i]').forEach(s => s.classList.toggle(s.tagName === 'TR' ? 'cur' : 'on', +s.dataset.i === i));
+    tb.later(() => gate.classList.toggle('on', on), 200);
+    tb.later(() => {
+      out.forEach((p, q) => { p.t.textContent = `|${w[q]}⟩`; p.g.classList.toggle('one', w[q] === 1); p.g.classList.toggle('chg', w[q] !== v[q]); w2[q].classList.toggle('one', w[q] === 1); });
+      if (msg) { const [s, c] = o.msg(v, w); msg.textContent = s; msg.setAttribute('fill', c); }
+    }, 550);
+  };
+  run();
+  let ci = o.start || 0;
+  looper(o.auto, () => { ci = (ci + 1) % o.cases.length; v = o.cases[ci].slice(); run(); }, 1900);
+}
+const ket = a => `|${a.join('')}⟩`;
+const pairTbl = name => (cs, f) => [0, 1, 2, 3].flatMap(r => [r, r + 4]).map(i => { const a = cs[i], b = f(a), ch = a.some((x, j) => x !== b[j]); return `<span data-i="${i}">${name}${ket(a)}</span><span class="ar">=</span><span data-i="${i}" class="${ch ? 'chg' : ''}">${ket(b)}</span>`; }).join('');
+const drawCtl = (g, x, y) => el('circle', { cx: x, cy: y, r: 9, class: 'gd' }, g);
+const drawTgt = (g, x, y) => { el('circle', { cx: x, cy: y, r: 20, class: 'gt' }, g); el('path', { d: `M${x - 20},${y}H${x + 20}M${x},${y - 20}V${y + 20}`, class: 'gl' }, g); };
+const drawSw = (g, x, y) => el('path', { d: `M${x - 12},${y - 12}L${x + 12},${y + 12}M${x + 12},${y - 12}L${x - 12},${y + 12}`, class: 'gl', style: 'stroke-width:5;stroke-linecap:round' }, g);
+
+
+/* ---------- 共通：復習の問題を自動でつくる（🎲 問題をつくる → 答えを見る） ----------
+   HTML: <div class="rq" id="rq1"><div class="rq-bar"><button class="b rq-new">🎲 問題をつくる</button><button class="b rq-ans" style="display:none">答えを見る</button></div><div class="rq-q"></div><div class="rq-a" style="display:none"></div></div>
+   rqSetup('#rq1', RQ.q1) は、スライドを開き直したときに問題を消す関数を返す */
+function rqSetup(id, gen) {
+  const r = $(id), q = r.querySelector('.rq-q'), a = r.querySelector('.rq-a'), bA = r.querySelector('.rq-ans');
+  r.querySelector('.rq-new').addEventListener('click', e => { e.currentTarget.blur(); const [qq, aa] = gen(); q.innerHTML = qq; a.innerHTML = aa; a.style.display = 'none'; bA.style.display = ''; });
+  bA.addEventListener('click', e => { e.currentTarget.blur(); a.style.display = ''; bA.style.display = 'none'; });
+  return () => { q.innerHTML = ''; a.style.display = 'none'; bA.style.display = 'none'; };
+}
+/* 問題のつくり方：q1 1 量子ビットの測定確率 ／ q2 1 量子ビットゲートの作用 ／ q3 2 量子ビットの測定確率 ／ q4 CNOT・SWAP の作用 */
+const RQ = (() => {
+  const Fq = (n, d) => `<span class="eq inline">${FR(n, d)}</span>`;
+  const AMP = { '1/2': [Fq('1', '2'), '1/4'], '1/√2': [Fq('1', '√2'), '1/2'], '√3/2': [Fq('√3', '2'), '3/4'], '3/5': [Fq('3', '5'), '9/25'],
+    '4/5': [Fq('4', '5'), '16/25'], '1/√3': [Fq('1', '√3'), '1/3'], '√2/√3': [Fq('√2', '√3'), '2/3'] };
+  const PAIRS = [['1/√2', '1/√2'], ['√3/2', '1/2'], ['1/2', '√3/2'], ['3/5', '4/5'], ['4/5', '3/5'], ['1/√3', '√2/√3'], ['√2/√3', '1/√3']];
+  const PH = [['+', ''], ['−', ''], ['+', 'i'], ['−', 'i']];
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const term = (k, [s, im], ket, first) => `${first ? (s === '−' ? '−' : '') : ` ${s} `}${im}${AMP[k][0]}${ket}`;
+  const absq = (k, [s, im]) => `|${s === '−' ? '−' : ''}${im}${AMP[k][0]}|² = <b>${AMP[k][1]}</b>`;
+  const q1 = () => {
+    const [a, b] = pick(PAIRS), pa = pick([PH[0], PH[0], PH[1]]), pb = pick(PH), t = Math.random() < .5 ? 0 : 1;
+    const st = term(a, pa, '|0⟩', true) + term(b, pb, '|1⟩');
+    return [`<span class="math">|φ⟩ = ${st}</span> を測定したとき、<b>|${t}⟩</b> を得る確率は？`, `確率は係数の絶対値の 2 乗：${t ? absq(b, pb) : absq(a, pa)}`];
+  };
+  const ST = { z0: '|0⟩', z1: '|1⟩', p: `${R2}(|0⟩ + |1⟩)`, m: `${R2}(|0⟩ − |1⟩)` };
+  const TBL = { X: { z0: '|1⟩', z1: '|0⟩', p: ST.p, m: `−${ST.m}` }, Z: { z0: '|0⟩', z1: '−|1⟩', p: ST.m, m: ST.p }, H: { z0: ST.p, z1: ST.m, p: '|0⟩', m: '|1⟩' } };
+  const q2 = () => {
+    if (Math.random() < .55) {
+      const g = pick(['X', 'Z', 'H']), s = pick(['z0', 'z1', 'p', 'm']), arg = s.startsWith('z') ? ST[s] : `{${ST[s]}}`;
+      return [`<span class="math">${ST[s]}</span> に <b>${g}</b> ゲートを作用させた状態は？`, `<span class="math">${g}${arg} = <b>${TBL[g][s]}</b></span>`];
+    }
+    const [a, b] = pick(PAIRS), pb = pick(PH), g = pick(['X', 'Z']);
+    const st = term(a, PH[0], '|0⟩', true) + term(b, pb, '|1⟩');
+    const res = g === 'X' ? term(b, pb, '|0⟩', true) + term(a, PH[0], '|1⟩') : term(a, PH[0], '|0⟩', true) + term(b, [pb[0] === '+' ? '−' : '+', pb[1]], '|1⟩');
+    return [`<span class="math">${st}</span> に <b>${g}</b> ゲートを作用させた状態は？`, `<span class="math"><b>${res}</b></span>（${g === 'X' ? 'X は |0⟩ と |1⟩ を入れ替える' : 'Z は |1⟩ の係数の符号を反転する'}）`];
+  };
+  const TEMPL = [['1/2', '1/2', '1/2', '1/2'], ['1/√2', '1/√2', '0', '0'], ['1/√2', '1/2', '1/2', '0'], ['1/√3', '1/√3', '1/√3', '0'], ['3/5', '4/5', '0', '0'], ['√3/2', '1/2', '0', '0'], ['1/2', '1/2', '1/√2', '0']];
+  const q3 = () => {
+    const mags = pick(TEMPL).slice().sort(() => Math.random() - .5), phs = mags.map(() => pick([PH[0], PH[0], PH[1], PH[2], PH[3]]));
+    let st = '', first = true;
+    mags.forEach((m, i) => { if (m === '0') return; st += term(m, phs[i], KETS[i], first); first = false; });
+    const nz = mags.map((m, i) => i).filter(i => mags[i] !== '0'), z = mags.map((m, i) => i).filter(i => mags[i] === '0');
+    const t = z.length && Math.random() < .15 ? pick(z) : pick(nz);
+    return [`<span class="math">|φ⟩ = ${st}</span> を測定したとき、<b>${KETS[t]}</b> を得る確率は？`,
+      mags[t] === '0' ? `${KETS[t]} の項がない（係数 0）ので確率は <b>0</b>` : `確率は係数の絶対値の 2 乗：${absq(mags[t], phs[t])}`];
+  };
+  const MAP = { CNOT: [0, 1, 3, 2], SWAP: [0, 2, 1, 3] };
+  const q4 = () => {
+    const g = pick(['CNOT', 'SWAP']), why = g === 'CNOT' ? '制御ビット（左）が |1⟩ の項だけ、右のビットを反転' : '左右の量子ビットを入れ替える';
+    if (Math.random() < .5) { const i = pick([0, 1, 2, 3]); return [`<span class="math">${g}${KETS[i]}</span> は？`, `<span class="math"><b>${KETS[MAP[g][i]]}</b></span>（${why}）`]; }
+    let i = pick([0, 1, 2, 3]), j;
+    do { j = pick([0, 1, 2, 3]); } while (j === i);
+    if (i > j) [i, j] = [j, i];
+    const [a, b] = pick(PAIRS), pb = pick([PH[0], PH[1]]);
+    const st = term(a, PH[0], KETS[i], true) + term(b, pb, KETS[j]);
+    const ts = [[MAP[g][i], a, PH[0]], [MAP[g][j], b, pb]].sort((x, y) => x[0] - y[0]);
+    return [`<span class="math">${g}(${st})</span> は？`, `<span class="math"><b>${term(ts[0][1], ts[0][2], KETS[ts[0][0]], true)}${term(ts[1][1], ts[1][2], KETS[ts[1][0]])}</b></span>（${why}。項ごとに作用させる）`];
+  };
+  return { q1, q2, q3, q4 };
+})();
+
+/* 第9章の回路。q₀・q₁ はアリス、q₂ はボブの手元にある。 */
+const sharedPair = [
+  { g: 'H', q: 1, col: 0, k: 0 },
+  { g: 'CX', c: 1, t: 2, col: 1, k: 0 },
+];
+const aliceGates = [
+  { g: 'CX', c: 0, t: 1, col: 3, k: 2 },
+  { g: 'H', q: 0, col: 4, k: 2 },
+];
+const protocolOps = [
+  ...sharedPair,
+  { g: 'I', label: 'φ', q: 0, col: 2, k: 1 },
+  ...aliceGates,
+  { g: 'M', q: 0, cb: 0, col: 5, k: 3 },
+  { g: 'M', q: 1, cb: 1, col: 6, k: 3 },
+  { g: 'X', q: 2, col: 7, k: 4 },
+  { g: 'Z', q: 2, col: 8, k: 4 },
+];
+const accessibleCircuit = (id, options, label) => {
+  const circuit = drawQC(id, options);
+  circuit.svg.setAttribute('role', 'img');
+  circuit.svg.setAttribute('aria-label', label);
+  return circuit;
+};
+accessibleCircuit('#tp-bell', {
+  n: 2, names: ['q_{1}', 'q_{2}'], init: true, colW: 94,
+  ops: [ { g: 'H', q: 0, col: 0 }, { g: 'CX', c: 0, t: 1, col: 1 } ],
+}, 'q₁ に H、その後 q₁ を制御、q₂ を標的にして CNOT');
+accessibleCircuit('#tp-alice', {
+  n: 2, colW: 94,
+  ops: aliceGates.map(op => ({ ...op, col: op.col - 3 })),
+}, 'q₀ を制御、q₁ を標的にして CNOT、その後 q₀ に H');
+function teleportationCircuit(id) {
+  const circuit = accessibleCircuit(id, {
+    n: 3, nc: 2, init: true, colW: 66, rowH: 62, bottom: 18, ops: protocolOps,
+  }, '量子もつれを共有し、q₀ を用意。アリスが CNOT、H、測定。ボブは m₁ で X、m₀ で Z を実行。');
+  const { svg, X, Y, cy } = circuit;
+  const corrections = [...svg.querySelectorAll('.op')].slice(-2);
+  [1, 0].forEach((condition, i) => {
+    const group = corrections[i];
+    const x = X(7 + i);
+    el('line', { x1: x - 2, y1: Y(2) + 20, x2: x - 2, y2: cy, class: 'ma' }, group);
+    el('line', { x1: x + 2, y1: Y(2) + 20, x2: x + 2, y2: cy, class: 'ma' }, group);
+    el('circle', { cx: x, cy, r: 5, class: 'ctl' }, group);
+    text(group, x, cy + 22, `m_{${condition}}=1`, { class: 'cbn', 'text-anchor': 'middle' });
+  });
+  return circuit;
+}
+
+teleportationCircuit('#tp-circuit');
+const protocol = teleportationCircuit('#tp-protocol');
+const stepColumns = [[0, 1], [2, 2], [3, 4], [5, 6], [7, 8]];
+const stepLabels = [...document.querySelectorAll('.tp-steps li')];
+const marker = protocol.hl(0, 3, 0, protocol.H - 8);
+marker.setAttribute('class', 'tp-stage-marker');
+const protocolStepper = stepper('#tp-controls', stepColumns.length, step => {
+  const [first, last] = stepColumns[step];
+  marker.setAttribute('x', protocol.X(first) - 28);
+  marker.setAttribute('width', protocol.X(last) - protocol.X(first) + 56);
+  protocol.set(step);
+  stepLabels.forEach((label, i) => label.classList.toggle('is-current', i === step));
+}, 1900);
+const stepButtons = document.querySelectorAll('#tp-controls .sb');
+stepButtons[0].setAttribute('aria-label', '前のステップ');
+stepButtons[1].setAttribute('aria-label', '次のステップ');
+addEventListener('beforeprint', () => {
+  protocolStepper.stop();
+  protocolStepper.set(stepColumns.length - 1);
+});
+
+/* 共通部品（後半）：復習問題・スライド制御・一覧・黒ペン・レーザー。スライド固有のスクリプトより後に置く */
+/* ---------- 復習問題：カードをクリックすると答えが出る（もう一度押すと隠れる） ---------- */
+{
+  document.querySelectorAll('.qz').forEach(q => q.addEventListener('click', () => {
+    const open = q.classList.toggle('open');
+    q.querySelectorAll('.qgb').forEach(g => g.classList.toggle('shown', open));
+  }));
+  // 図の ? は 1 つずつクリックで開ける。全部開いたら答えの文も出す
+  document.querySelectorAll('.qgb').forEach(g => g.addEventListener('click', e => {
+    e.stopPropagation();
+    g.classList.toggle('shown');
+    const q = g.closest('.qz'), all = [...q.querySelectorAll('.qgb')];
+    q.classList.toggle('open', all.every(x => x.classList.contains('shown')));
+  }));
+  document.querySelectorAll('[data-quiz-all]').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation(); b.blur();
+    const qs = [...b.closest('.slide').querySelectorAll('.qz')], open = !qs.every(q => q.classList.contains('open'));
+    qs.forEach(q => { q.classList.toggle('open', open); q.querySelectorAll('.qgb').forEach(g => g.classList.toggle('shown', open)); });
+    b.textContent = open ? '答えをぜんぶ隠す' : '答えをぜんぶ表示';
+  }));
+  // スライドを開くたびに答えを隠した状態に戻す
+  const reset = id => () => {
+    const sl = document.querySelector(`.slide[data-id="${id}"]`);
+    sl.querySelectorAll('.qz').forEach(q => q.classList.remove('open'));
+    sl.querySelectorAll('.qgb').forEach(g => g.classList.remove('shown'));
+    sl.querySelector('[data-quiz-all]').textContent = '答えをぜんぶ表示';
+  };
+  window.onEnter = window.onEnter || {};
+  // 「答えをぜんぶ表示」ボタンのあるスライドは、開くたびに答えを隠す
+  document.querySelectorAll('.slide[data-id]').forEach(sl => {
+    if (!sl.querySelector('[data-quiz-all]')) return;
+    const id = sl.dataset.id, prev = onEnter[id], r = reset(id);
+    onEnter[id] = () => { r(); if (prev) prev(); };
+  });
+  // 印刷（配布資料）では答えも見えるようにする
+  addEventListener('beforeprint', () => document.querySelectorAll('.qz, .qgb').forEach(q => q.classList.add(q.classList.contains('qz') ? 'open' : 'shown')));
+}
+
+/* ---------- スライド制御 ---------- */
+const stage = $('#stage');
+function fit() {
+  // 右上の道具に見出しが重なる画面では、ステージを縮めて道具の下へずらす
+  let s = Math.min(innerWidth / 1280, innerHeight / 720);
+  stage.style.top = '50%';
+  stage.style.transformOrigin = '';
+  stage.style.transform = `translate(-50%,-50%) scale(${s})`;
+  const pb = document.getElementById('penbar');
+  if (!pb || document.body.classList.contains('overview')) return;
+  const r = pb.getBoundingClientRect(), top = (innerHeight - 720 * s) / 2, right = innerWidth / 2 + 640 * s;
+  if (r.left < right && r.bottom > top + 40 * s) {
+    s = Math.min(innerWidth / 1280, (innerHeight - r.bottom) / 680);
+    stage.style.top = (r.bottom - 40 * s) + 'px';
+    stage.style.transformOrigin = 'top center';
+    stage.style.transform = `translate(-50%,0) scale(${s})`;
+  }
+}
+addEventListener('resize', fit); fit();
+
+const slides = [...document.querySelectorAll('.slide')];
+slides.forEach((s, i) => { const p = s.querySelector('.pageno'); if (p) p.textContent = `${i + 1} / ${slides.length}`; });
+let cur = 0;
+const frags = s => [...s.querySelectorAll('.frag')];
+function showFrag(f, on) {
+  f.classList.toggle('vis', on);
+  if (f.dataset.slideClass) f.closest('.slide').classList.toggle(f.dataset.slideClass, on);
+}
+function go(n, showAll = false) {
+  if (n < 0 || n >= slides.length) return;
+  stoppers.forEach(f => f());
+  cur = n;
+  slides.forEach((s, i) => { s.classList.toggle('active', i === n); s.classList.toggle('past', i < n); });
+  frags(slides[n]).forEach(f => showFrag(f, showAll));
+  $('#counter').textContent = `${n + 1} / ${slides.length}`;
+  $('#progress').style.width = `${(n + 1) / slides.length * 100}%`;
+  history.replaceState(null, '', '#' + (n + 1));
+  const id = slides[n].dataset.id;
+  if (window.onEnter && onEnter[id]) onEnter[id]();
+  // 自動再生ボタンのあるスライドは、開いた時点で再生を始める（ボタンで停止できる）
+  slides[n].querySelectorAll('[data-autoplay]').forEach(b => b.click());
+  ink.render();
+}
+function next() {
+  const f = frags(slides[cur]).find(x => !x.classList.contains('vis'));
+  if (f) showFrag(f, true); else go(cur + 1);
+}
+function prev() {
+  const v = frags(slides[cur]).filter(x => x.classList.contains('vis'));
+  if (v.length) showFrag(v[v.length - 1], false); else go(cur - 1, true);
+}
+function fullscreen() {
+  if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();
+}
+let overview = false;
+function layoutOverview() {
+  const cols = innerWidth < 900 ? 2 : innerWidth < 1400 ? 3 : 4;
+  const w = (document.body.clientWidth - 48 - 22 * (cols - 1)) / cols;
+  stage.style.setProperty('--cols', cols);
+  stage.style.setProperty('--z', w / 1280);
+  stage.style.setProperty('--ow', `${w}px`);
+  stage.style.setProperty('--oh', `${w * 720 / 1280}px`);
+}
+function markCurrent() { slides.forEach((s, i) => s.classList.toggle('current', i === cur)); }
+function toggleOverview(on = !overview) {
+  overview = on;
+  document.body.classList.toggle('overview', on);
+  if (on) {
+    stoppers.forEach(f => f());
+    layoutOverview(); markCurrent();
+    slides[cur].scrollIntoView({ block: 'center' });
+  } else {
+    document.body.scrollTop = 0;
+    go(cur);
+  }
+}
+slides.forEach((s, i) => s.addEventListener('click', () => {
+  if (!overview) return;
+  cur = i; toggleOverview(false);
+}));
+addEventListener('resize', () => { if (overview) layoutOverview(); });
+addEventListener('keydown', e => {
+  // 動画を操作しているときの Space・矢印キーは動画に任せる
+  if (e.target.tagName === 'VIDEO' && [' ', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+  if (overview) {
+    if (['o', 'O', 'Escape'].includes(e.key)) toggleOverview(false);
+    else if (e.key === 'Enter') { e.preventDefault(); toggleOverview(false); }
+    else if (['ArrowRight', 'ArrowLeft'].includes(e.key)) {
+      e.preventDefault();
+      cur = Math.max(0, Math.min(slides.length - 1, cur + (e.key === 'ArrowRight' ? 1 : -1)));
+      markCurrent(); slides[cur].scrollIntoView({ block: 'nearest' });
+    }
+    return;
+  }
+  if (['SUMMARY','INPUT','SELECT','TEXTAREA','BUTTON'].includes(e.target.tagName)) return;
+  if (e.key === 'p' || e.key === 'P') return ink.setTool(ink.tool() === 'pen' ? 'none' : 'pen');
+  if (e.key === 'z' || e.key === 'Z') return ink.undo();
+  if (e.key === 'o' || e.key === 'O') return toggleOverview(true);
+  if (['ArrowRight', 'PageDown', ' ', 'Enter', 'ArrowDown'].includes(e.key)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft', 'PageUp', 'Backspace', 'ArrowUp'].includes(e.key)) { e.preventDefault(); prev(); }
+  else if (e.key === 'Home') go(0);
+  else if (e.key === 'End') go(slides.length - 1);
+  else if (e.key === 'f' || e.key === 'F') fullscreen();
+});
+let tx = null;
+// スライダー操作や Apple Pencil のタッチはスワイプのページ送りに使わない
+addEventListener('touchstart', e => tx = laser.blocksSwipe(e.touches[0]) || e.target.closest('input,select,textarea') ? null : e.touches[0].clientX, { passive: true });
+addEventListener('touchend', e => {
+  if (tx === null || overview) return;
+  const dx = e.changedTouches[0].clientX - tx; tx = null;
+  if (Math.abs(dx) > 60) dx < 0 ? next() : prev();
+});
+// Apple Pencil のタッチは、Safari のスクリブル（手書き入力）・スクロール・拡大鏡などの判定に使わせない。
+// これらが働くと、速く書いたときにペンの動きが一瞬ページに届かなくなり、固まって見えるため。
+// タッチの既定の動作を止めるとクリックも起きなくなるので、ペンで軽くタップしたときはこちらでクリックを送る
+let penTap = null;
+const findPen = e => penTap && [...e.changedTouches].find(t => t.identifier === penTap.id);
+stage.addEventListener('touchstart', e => {
+  const t = e.changedTouches[0];
+  if (t.touchType !== 'stylus' || overview || e.target.closest('input')) return;
+  e.preventDefault();
+  penTap = { id: t.identifier, x: t.clientX, y: t.clientY, target: e.target, moved: 0 };
+}, { passive: false });
+stage.addEventListener('touchmove', e => {
+  const t = findPen(e);
+  if (!t) return;
+  e.preventDefault();
+  penTap.moved = Math.max(penTap.moved, Math.hypot(t.clientX - penTap.x, t.clientY - penTap.y));
+}, { passive: false });
+stage.addEventListener('touchend', e => {
+  const t = findPen(e);
+  if (!t) return;
+  const { target, moved } = penTap;
+  penTap = null;
+  // ほとんど動かさなかったときはタップとみなしてクリックを送る（ボタン・回路の入力・復習問題のカードなど）
+  if (moved < 8) {
+    if (typeof target.click === 'function') target.click();
+    else target.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX: t.clientX, clientY: t.clientY }));
+  }
+});
+stage.addEventListener('touchcancel', () => { penTap = null; });
+$('#btnNext').onclick = e => { e.currentTarget.blur(); next(); };
+$('#btnPrev').onclick = e => { e.currentTarget.blur(); prev(); };
+$('#btnFs').onclick = e => { e.currentTarget.blur(); fullscreen(); };
+$('#btnOv').onclick = e => { e.currentTarget.blur(); toggleOverview(true); };
+$('#btnOvClose').onclick = e => { e.currentTarget.blur(); toggleOverview(false); };
+addEventListener('beforeprint', () => slides.forEach(s => frags(s).forEach(f => showFrag(f, true))));
+/* ---------- 黒ペン・消しゴム・投げ縄 ----------
+   右上の道具で「黒ペン」を選ぶと、Apple Pencil（パソコンではマウス）でスライドに書き込める。指では書かない（指はスワイプやタップに使う）。
+   ペン先で軽くタップしただけのときは線を残さず、ボタンや入力の丸のクリックとして扱う。
+   書き込みはスライドごとに保持し、ページを戻ると再表示される（再読み込みで消える）。
+   「投げ縄」で書き込みを囲むと選択できる。選択した線はドラッグで移動、枠のボタンで複製・コピー・削除。
+   コピーした線は別のスライドに移ってから「貼り付け」で貼れる（ページをまたいだ複製）。 */
+const ink = (() => {
+  const W = 1280, H = 720, COLOR = '#111', SEL = '#3b6cff', PAD = 12;
+  const canvas = document.createElement('canvas');
+  canvas.id = 'ink';
+  stage.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+  const bar = $('#penbar');
+  const pages = slides.map(() => ({ strokes: [], undo: [] }));
+  let tool = 'none', active = null;
+  document.body.classList.add('tool-none');
+  // 投げ縄の選択（sel.items は選択中の線そのもの）とクリップボード（ページをまたいで使う）
+  let sel = null, clip = null, lassoPts = null;
+
+  // 選択中の線の操作ボタン（スライドの中に置くので、スライドと一緒に拡大縮小される）
+  const lbar = document.createElement('div');
+  lbar.id = 'lassoBar';
+  lbar.innerHTML = '<button data-act="dup" title="複製 (D)">⧉ 複製</button><button data-act="copy" title="コピー：別のスライドで貼り付けできる (C)">📋 コピー</button><button data-act="del" title="削除 (Delete)">🗑️ 削除</button>';
+  stage.appendChild(lbar);
+  const st = document.createElement('style');
+  st.textContent = `
+#lassoBar{position:absolute;z-index:6;display:none;gap:4px;background:#fff;border:2.5px solid #1f1a3d;border-radius:999px;box-shadow:3px 3px 0 #1f1a3d;padding:3px}
+#lassoBar button{border:0;background:none;font:800 14px "Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;color:#1f1a3d;border-radius:999px;padding:5px 10px;cursor:pointer;white-space:nowrap}
+#lassoBar button:hover{background:#dfe8ff}
+#penbar button:disabled{opacity:.35;cursor:default}
+#inkToast{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);z-index:7;background:#1f1a3d;color:#fff;font:800 15px sans-serif;border-radius:999px;padding:6px 16px;opacity:0;transition:opacity .3s;pointer-events:none}
+#inkToast.on{opacity:.92}
+body.overview #lassoBar,body.overview #inkToast{display:none!important}`;
+  document.head.appendChild(st);
+  const toastEl = document.createElement('div');
+  toastEl.id = 'inkToast';
+  stage.appendChild(toastEl);
+  let toastT = 0;
+  const toast = msg => { toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 1600); };
+
+  function resize() {
+    const k = Math.min(4096 / W, stage.getBoundingClientRect().width / W * (devicePixelRatio || 1));
+    canvas.width = Math.round(W * k); canvas.height = Math.round(H * k);
+    render();
+  }
+  // 筆圧で太さを変え、点の中点を結ぶ曲線でなめらかにする。i 番目の区間は p[i-1]・p[i]・p[i+1] で決まる
+  const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  function drawSeg(p, i) {
+    const m0 = i === 1 ? p[0] : mid(p[i - 1], p[i]);
+    const m1 = i === p.length - 1 ? p[i] : mid(p[i], p[i + 1]);
+    ctx.lineWidth = 4 * (.4 + p[i][2] * 1.2);
+    ctx.beginPath(); ctx.moveTo(m0[0], m0[1]); ctx.quadraticCurveTo(p[i][0], p[i][1], m1[0], m1[1]); ctx.stroke();
+  }
+  function drawStroke(p) { for (let i = 1; i < p.length; i++) drawSeg(p, i); }
+  const bbox = items => {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    items.forEach(s => s.forEach(([x, y]) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }));
+    return [x0 - PAD, y0 - PAD, x1 + PAD, y1 + PAD];
+  };
+  // スライド全体の描き直し（元に戻す・消しゴム・スライド切り替え・投げ縄の操作など）
+  function render() {
+    if (sel && (sel.page !== cur || !sel.items.every(s => pages[cur].strokes.includes(s)))) setSel(null, false);
+    const k = canvas.width / W;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(k, 0, 0, k, 0, 0);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    // 選択中の線は青く縁取る
+    if (sel) {
+      ctx.strokeStyle = 'rgba(59,108,255,.35)'; ctx.lineWidth = 12;
+      sel.items.forEach(s => { ctx.beginPath(); s.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); if (s.length === 1) ctx.lineTo(s[0][0] + .1, s[0][1]); ctx.stroke(); });
+    }
+    ctx.strokeStyle = COLOR;
+    pages[cur].strokes.forEach(drawStroke);
+    if (active && active.pts) { drawStroke(active.pts); active.drawn = active.pts.length - 2; }
+    if (sel) {
+      const [x0, y0, x1, y1] = bbox(sel.items);
+      ctx.save(); ctx.strokeStyle = SEL; ctx.lineWidth = 2; ctx.setLineDash([7, 5]);
+      ctx.strokeRect(x0, y0, x1 - x0, y1 - y0); ctx.restore();
+      placeBar([x0, y0, x1, y1]);
+    }
+    if (lassoPts && lassoPts.length > 1) {
+      ctx.save(); ctx.strokeStyle = SEL; ctx.fillStyle = 'rgba(59,108,255,.08)'; ctx.lineWidth = 2.5; ctx.setLineDash([6, 6]);
+      ctx.beginPath(); lassoPts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+    }
+  }
+  function placeBar([x0, y0, x1, y1]) {
+    lbar.style.display = 'flex';
+    const w = lbar.offsetWidth || 230, h = lbar.offsetHeight || 36;
+    let left = Math.max(8, Math.min(W - w - 8, x1 - w)), top = y0 - h - 8;
+    if (top < 70) top = Math.min(H - h - 8, y1 + 8);
+    lbar.style.left = left + 'px'; lbar.style.top = top + 'px';
+  }
+  function setSel(items, draw = true) {
+    sel = items && items.length ? { page: cur, items } : null;
+    if (!sel) lbar.style.display = 'none';
+    if (draw) render();
+  }
+  // 書いている途中は、まだ描いていない区間だけを描き足す（毎回全部を描き直すと速く書いたときに固まるため）。
+  // 最後の区間は次の点が来ないと形が決まらないので、ペンを離したときに描く
+  function drawNew(final) {
+    const p = active.pts, upto = final ? p.length - 1 : p.length - 2;
+    for (let i = Math.max(1, active.drawn + 1); i <= upto; i++) drawSeg(p, i);
+    active.drawn = Math.max(active.drawn, upto);
+  }
+  // ペンの点はたくさん届くので、画面の書き換え 1 回につき 1 回だけまとめて描く
+  let queued = false;
+  function flush() {
+    queued = false;
+    if (!active) return;
+    if (active.mode === 'lasso' || active.mode === 'move') render();
+    else if (active.pts) drawNew(false);
+    else if (active.erase.length) { const qs = active.erase; active.erase = []; if (qs.map(eraseAt).some(Boolean)) render(); }
+  }
+  const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(flush); } };
+  function toStage(e) {
+    const r = stage.getBoundingClientRect();
+    // マウスは筆圧が取れないので 0.5 として扱う
+    const pr = e.pointerType === 'pen' && e.pressure > 0 ? e.pressure : .5;
+    return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H, pr];
+  }
+  function snapshot() { const pg = pages[cur]; pg.undo.push(pg.strokes.slice()); if (pg.undo.length > 100) pg.undo.shift(); }
+  function segDist(q, a, b) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy;
+    const t = L ? Math.max(0, Math.min(1, ((q[0] - a[0]) * dx + (q[1] - a[1]) * dy) / L)) : 0;
+    return Math.hypot(q[0] - a[0] - t * dx, q[1] - a[1] - t * dy);
+  }
+  // q の近くを通る線を消す。消したら true（描き直しは呼び出し側でまとめて行う）
+  function eraseAt(q) {
+    const pg = pages[cur];
+    const keep = pg.strokes.filter(st => !st.some((pt, i) => segDist(q, st[Math.max(0, i - 1)], pt) < 14));
+    if (keep.length === pg.strokes.length) return false;
+    if (!active.erased) { snapshot(); active.erased = true; }
+    pg.strokes = keep;
+    return true;
+  }
+  // 点が多角形の内側か（投げ縄の判定）
+  function inPoly(p, poly) {
+    let c = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const [xi, yi] = poly[i], [xj, yj] = poly[j];
+      if ((yi > p[1]) !== (yj > p[1]) && p[0] < (xj - xi) * (p[1] - yi) / (yj - yi) + xi) c = !c;
+    }
+    return c;
+  }
+  const inBox = (q, [x0, y0, x1, y1]) => q[0] >= x0 && q[0] <= x1 && q[1] >= y0 && q[1] <= y1;
+  const clone = items => items.map(s => s.map(p => p.slice()));
+  const shift = (items, dx, dy) => items.forEach(s => s.forEach(p => { p[0] += dx; p[1] += dy; }));
+
+  // ---- 投げ縄の操作 ----
+  function duplicate() {
+    if (!sel) return;
+    snapshot();
+    const items = clone(sel.items); shift(items, 24, 24);
+    pages[cur].strokes.push(...items);
+    setSel(items); toast('複製しました');
+  }
+  function copy() {
+    if (!sel) return;
+    clip = { items: clone(sel.items), from: cur, n: 0 };
+    $('#inkPaste').disabled = false;
+    toast('コピーしました。別のスライドで「貼り付け」できます');
+  }
+  function paste() {
+    if (!clip) return;
+    snapshot();
+    const items = clone(clip.items);
+    // 同じスライドに貼るときは重ならないように少しずらす
+    if (clip.from === cur) { clip.n++; shift(items, 24 * clip.n, 24 * clip.n); }
+    pages[cur].strokes.push(...items);
+    setTool('lasso'); setSel(items); toast('貼り付けました（ドラッグで移動できます）');
+  }
+  function del() {
+    if (!sel) return;
+    snapshot();
+    pages[cur].strokes = pages[cur].strokes.filter(s => !sel.items.includes(s));
+    setSel(null);
+  }
+  lbar.addEventListener('pointerdown', e => e.stopPropagation());
+  lbar.querySelectorAll('button').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation(); b.blur();
+    ({ dup: duplicate, copy, del })[b.dataset.act]();
+  }));
+
+  stage.addEventListener('pointerdown', e => {
+    if (overview || active || tool === 'laser' || tool === 'none' || e.target.closest('input') || e.target.closest('#lassoBar')) return;
+    if (!(e.pointerType === 'pen' || (e.pointerType === 'mouse' && e.button === 0))) return;
+    e.preventDefault();
+    const q = toStage(e);
+    if (tool === 'lasso') {
+      // 選択枠の中をつかんだら移動、外なら新しく囲む
+      if (sel && inBox(q, bbox(sel.items))) active = { id: e.pointerId, mode: 'move', start: q, last: q, moved: 0 };
+      else { setSel(null, false); lassoPts = [q]; active = { id: e.pointerId, mode: 'lasso', start: q, moved: 0 }; render(); }
+      return;
+    }
+    // ペンの消しゴム側（対応ペンのみ）は消しゴムとして扱う
+    const erase = tool === 'eraser' || e.button === 5;
+    active = { id: e.pointerId, start: q, moved: 0, pts: erase ? null : [q], drawn: 0, erase: [] };
+    if (erase) { if (eraseAt(q)) render(); }
+  });
+  addEventListener('pointermove', e => {
+    if (!active || e.pointerId !== active.id) return;
+    e.preventDefault();
+    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+    for (const ev of evs.length ? evs : [e]) {
+      const q = toStage(ev);
+      active.moved = Math.max(active.moved, Math.hypot(q[0] - active.start[0], q[1] - active.start[1]));
+      if (active.mode === 'lasso') {
+        const last = lassoPts[lassoPts.length - 1];
+        if (Math.hypot(q[0] - last[0], q[1] - last[1]) >= 3) lassoPts.push(q);
+      } else if (active.mode === 'move') {
+        if (!active.began && active.moved >= 3) {
+          // 元に戻せるよう、動かす前の状態を残し、選択中の線は複製に差し替えてから動かす
+          active.began = true; snapshot();
+          const pg = pages[cur], copies = clone(sel.items);
+          pg.strokes = pg.strokes.map(s => { const i = sel.items.indexOf(s); return i < 0 ? s : copies[i]; });
+          sel.items = copies;
+        }
+        if (active.began) { shift(sel.items, q[0] - active.last[0], q[1] - active.last[1]); active.last = q; }
+      } else if (active.pts) {
+        // ほとんど動いていない点は間引く（見た目は変わらず、描く量が減る）
+        const last = active.pts[active.pts.length - 1];
+        if (Math.hypot(q[0] - last[0], q[1] - last[1]) >= 1.2) active.pts.push(q); else last[2] = Math.max(last[2], q[2]);
+      } else active.erase.push(q);
+    }
+    schedule();
+  }, { passive: false });
+  function end(e) {
+    if (!active || e.pointerId !== active.id) return;
+    if (active.mode === 'lasso') {
+      const poly = lassoPts; lassoPts = null;
+      // 点の半分以上が投げ縄の内側にある線を選ぶ
+      const items = active.moved >= 6 ? pages[cur].strokes.filter(s => s.filter(p => inPoly(p, poly)).length * 2 >= s.length) : [];
+      active = null; setSel(items);
+      return;
+    }
+    if (active.mode === 'move') { active = null; render(); return; }
+    flush();
+    // ほとんど動かさなかったペン先はタップ（クリック）として扱い、線は残さない
+    if (active.pts && active.moved >= 4) {
+      drawNew(true); snapshot(); pages[cur].strokes.push(active.pts); active = null;
+    } else { active = null; render(); }
+  }
+  addEventListener('pointerup', end);
+  addEventListener('pointercancel', end);
+
+  function setTool(t) {
+    tool = t;
+    document.body.classList.toggle('tool-none', t === 'none');
+    if (t !== 'none') { const s = getSelection(); if (s) s.removeAllRanges(); }
+    if (t !== 'lasso') setSel(null);
+    bar.querySelectorAll('[data-tool]').forEach(b => b.classList.toggle('on', b.dataset.tool === t));
+  }
+  function undo() { const pg = pages[cur]; if (pg.undo.length) { pg.strokes = pg.undo.pop(); setSel(null, false); render(); } }
+  bar.querySelectorAll('[data-tool]').forEach(b => b.onclick = () => { b.blur(); setTool(tool === b.dataset.tool ? 'none' : b.dataset.tool); });
+  $('#inkUndo').onclick = e => { e.currentTarget.blur(); undo(); };
+  $('#inkPaste').onclick = e => { e.currentTarget.blur(); paste(); };
+  $('#inkClear').onclick = e => {
+    e.currentTarget.blur();
+    if (pages[cur].strokes.length) { snapshot(); pages[cur].strokes = []; setSel(null, false); render(); }
+  };
+  // 投げ縄の選択中のキー操作（ページ送りより先に受け取る）
+  addEventListener('keydown', e => {
+    if (overview || e.target.tagName === 'INPUT') return;
+    const k = e.key.toLowerCase(), mod = e.ctrlKey || e.metaKey;
+    if (mod && String(getSelection())) return;
+    let f = null;
+    if (k === 'l' && !mod) f = () => setTool(tool === 'lasso' ? 'none' : 'lasso');
+    else if (sel && (k === 'delete' || k === 'backspace')) f = del;
+    else if (sel && k === 'escape') f = () => setSel(null);
+    else if (sel && k === 'd') f = duplicate;
+    else if (sel && k === 'c') f = copy;
+    else if (clip && k === 'v') f = paste;
+    if (!f) return;
+    e.preventDefault(); e.stopImmediatePropagation(); f();
+  }, true);
+  addEventListener('resize', resize);
+  resize();
+  return { render, undo, setTool, tool: () => tool, drawing: () => !!active };
+})();
+
+/* ---------- レーザーポインター ----------
+   Apple Pencil：ペン先を画面に当てている間だけ赤く光る点を表示し、なぞった軌跡を光らせる（書き込みは残らない）。
+   パソコン（マウス）：「レーザー」を選んでいる間、マウスの位置に赤い点が出る（3 秒止めると消える）。
+   ボタンを押したままドラッグすると軌跡が光る。ボタン・回路の入力など、クリックできる場所の上では軌跡を描かずクリックを優先する。
+   軌跡は離してから約1秒で消える。消えきる前にもう一度当てると、それまでの軌跡は消えずに残り続ける。 */
+const laser = (() => {
+  const W = 1280, H = 720, LIFE = 1000, IDLE = 3000;
+  const canvas = document.createElement('canvas');
+  canvas.id = 'laser';
+  stage.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+  // trail は線ごとの点の配列。fadeFrom は離した時刻（当てている間は null）。hover はマウスの位置
+  let trail = [], down = null, raf = 0, fadeFrom = null, hover = null, idleT = 0;
+
+  function resize() {
+    const k = Math.min(4096 / W, stage.getBoundingClientRect().width / W * (devicePixelRatio || 1));
+    canvas.width = Math.round(W * k); canvas.height = Math.round(H * k);
+    kick();
+  }
+  function toStage(e) {
+    const r = stage.getBoundingClientRect();
+    return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H];
+  }
+  const level = () => fadeFrom === null ? 1 : Math.max(0, 1 - (performance.now() - fadeFrom) / LIFE);
+  const hoverLevel = () => {
+    if (!hover || down || ink.tool() !== 'laser' || overview) return 0;
+    const t = performance.now() - hover.t;
+    return t < IDLE ? 1 : Math.max(0, 1 - (t - IDLE) / 400);
+  };
+  function dot([x, y], a = 1) {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, 13);
+    g.addColorStop(0, `rgba(255,255,255,${a})`); g.addColorStop(.35, `rgba(255,90,110,${a})`); g.addColorStop(1, 'rgba(255,30,60,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, 13, 0, Math.PI * 2); ctx.fill();
+  }
+  function frame() {
+    raf = 0;
+    const k = canvas.width / W, f = level(), hl = hoverLevel();
+    if (!f) trail = [];
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(k, 0, 0, k, 0, 0);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    // 影のぼかし（shadowBlur）は重いので使わず、太い半透明の線の上に細い線を重ねて光って見せる
+    const path = new Path2D();
+    trail.forEach(line => { if (!line.length) return; path.moveTo(line[0][0], line[0][1]); line.forEach(q => path.lineTo(q[0], q[1])); });
+    ctx.strokeStyle = `rgba(255,40,70,${.18 * f})`; ctx.lineWidth = 6 + 14 * f; ctx.stroke(path);
+    ctx.strokeStyle = `rgba(255,40,70,${.8 * f})`; ctx.lineWidth = 2 + 5 * f; ctx.stroke(path);
+    if (down) dot(down.pos);
+    else if (hl > 0) dot(hover.pos, hl);
+    if ((fadeFrom !== null && trail.length) || (hl > 0 && hl < 1)) kick();
+    else if (hl === 1) { clearTimeout(idleT); idleT = setTimeout(kick, IDLE + 20 - (performance.now() - hover.t)); }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function add(q) {
+    const line = trail[trail.length - 1], last = line[line.length - 1];
+    // ほとんど動いていない点は間引く
+    if (!last || Math.hypot(q[0] - last[0], q[1] - last[1]) >= 1.5) line.push(q);
+    down.pos = q;
+  }
+  // クリックできる場所（ボタン・入力の丸・カードなど）の上ではマウスの軌跡を描かない
+  const clickable = t => !!t.closest('button,input,select,textarea,a,label,summary,#lassoBar') || ['pointer', 'grab', 'grabbing'].includes(getComputedStyle(t).cursor);
+
+  stage.addEventListener('pointerdown', e => {
+    if (overview || down || e.target.closest('input')) return;
+    if (!(ink.tool() === 'laser' || (ink.tool() === 'none' && e.pointerType === 'pen'))) return;
+    const mouse = e.pointerType === 'mouse';
+    if (!(e.pointerType === 'pen' || (mouse && e.button === 0 && !clickable(e.target)))) return;
+    e.preventDefault();
+    // 前の軌跡が消えきっていなければ残したまま続ける
+    if (!level()) trail = [];
+    fadeFrom = null; down = { id: e.pointerId, pos: null };
+    trail.push([]); add(toStage(e)); kick();
+  });
+  addEventListener('pointermove', e => {
+    if (down && e.pointerId === down.id) {
+      e.preventDefault();
+      const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+      (evs.length ? evs : [e]).forEach(ev => add(toStage(ev)));
+      kick();
+      return;
+    }
+    if (e.pointerType === 'mouse' && ink.tool() === 'laser' && !overview && stage.contains(e.target)) {
+      hover = { pos: toStage(e), t: performance.now() }; kick();
+    }
+    else if (e.pointerType === 'mouse' && hover && ink.tool() !== 'laser') { hover = null; kick(); }
+  }, { passive: false });
+  stage.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hover = null; kick(); } });
+  const up = e => { if (down && e.pointerId === down.id) { down = null; fadeFrom = performance.now(); if (e.pointerType === 'mouse') hover = { pos: toStage(e), t: performance.now() }; kick(); } };
+  addEventListener('pointerup', up);
+  addEventListener('pointercancel', up);
+  addEventListener('resize', resize);
+  resize();
+
+  // Apple Pencil のタッチはスワイプのページ送りに使わない
+  return { blocksSwipe: t => t.touchType === 'stylus' || !!down, refresh: kick };
+})();
+
+go(Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1)));
+
+</script>
+</body>
+</html>
