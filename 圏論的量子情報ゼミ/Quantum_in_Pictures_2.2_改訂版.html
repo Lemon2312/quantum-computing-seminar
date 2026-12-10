@@ -966,6 +966,41 @@ svg.zx{display:block;width:100%;height:auto;user-select:none;-webkit-user-select
   <div class="pageno"></div>
 </section>
 
+<section class="slide" data-id="exercise" data-section="4">
+  <div class="chap">問題 ／ CNOT</div>
+  <h2>同じ CNOT を 2 回通すと、出力はどうなる？</h2>
+  <svg class="supp-figure atlas" viewBox="0 0 1100 470" role="img" aria-label="制御ビットと標的ビットの入力はどちらも1。下から上へ、1回目と2回目のCNOTを通った後の値を考える。">
+    <g stroke="#282c37" stroke-width="5" fill="none" stroke-linecap="round">
+      <path d="M300 65V389 M530 65V389 M300 155H530 M300 320H530"/>
+    </g>
+    <g stroke="#282c37" stroke-width="3">
+      <circle cx="300" cy="155" r="22" fill="#17935f"/><circle cx="530" cy="155" r="22" fill="#c43c4c"/>
+      <circle cx="300" cy="320" r="22" fill="#17935f"/><circle cx="530" cy="320" r="22" fill="#c43c4c"/>
+    </g>
+    <g fill="#fffdf6" stroke="#686578" stroke-width="2">
+      <rect x="264" y="12" width="72" height="52" rx="8"/><rect x="494" y="12" width="72" height="52" rx="8"/>
+      <rect x="264" y="213" width="72" height="52" rx="8"/><rect x="494" y="213" width="72" height="52" rx="8"/>
+    </g>
+    <g fill="#282c37" text-anchor="middle" dominant-baseline="central" font-weight="700">
+      <g font-size="24">
+        <text x="156" y="39">2 回目の出力</text><text x="156" y="239">1 回目の出力</text>
+        <text x="156" y="408">入力 ↑</text>
+        <text x="300" y="450">制御ビット</text><text x="530" y="450">標的ビット</text>
+      </g>
+      <g font-size="34"><text x="300" y="408">1</text><text x="530" y="408">1</text></g>
+      <g class="frag" font-size="34">
+        <text x="300" y="239">1</text><text x="530" y="239">0</text>
+        <text x="633" y="239" text-anchor="start" font-size="26">標的ビットは 1 ⊕ 1 ＝ 0</text>
+      </g>
+      <g class="frag" font-size="34">
+        <text x="300" y="39">1</text><text x="530" y="39">1</text>
+        <text x="633" y="39" text-anchor="start" font-size="26">標的ビットは 0 ⊕ 1 ＝ 1</text>
+      </g>
+    </g>
+  </svg>
+  <div class="pageno"></div>
+</section>
+
 </div></div>
 <div id="ui">
   <button id="btnPrev">◀</button><span id="counter"></span><button id="btnNext">▶</button>
