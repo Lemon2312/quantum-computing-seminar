@@ -581,7 +581,7 @@ svg.zx{display:block;width:100%;height:auto;user-select:none;-webkit-user-select
 .zt.hd{font:900 24px var(--serif);fill:var(--ink)}
 .zsep{stroke:#c9c5da;stroke-width:2.5;stroke-dasharray:10 8}
 /* まとめ：項目と文章は左、1・2 ページと同じビットの辞書の図を右 */
-.body.sumfig{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:26px;align-items:center}
+.body.sumfig{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center}
 .sumfig .card{padding:12px 18px}
 .sumfig svg.zx{height:470px;width:auto}
 /* 補足・教科書外 */
@@ -759,53 +759,6 @@ svg.zx{display:block;width:100%;height:auto;user-select:none;-webkit-user-select
 </g></svg>
 <div class="pageno"></div></section>
 
-<section class="slide" data-id="cnotIntro" aria-label="補足：CNOTゲート"><div class="chap">補足 ／ Controlled NOT</div><h2>CNOT は制御ビットが 1 のときだけ標的ビットを反転</h2><svg class="supp-figure atlas" viewBox="0 0 1100 385" role="img" aria-label="CNOTの全4通り。下が入力、上が出力。00から00、01から01、10から11、11から10。">
-<g text-anchor="middle" dominant-baseline="central" font-weight="700" fill="#202832">
-  <text x="64" y="103" font-size="25">出力 ↑</text>
-  <text x="64" y="300" font-size="25">入力</text>
-  <g transform="translate(210 0)" role="img" aria-label="入力 00、出力 00">
-    <rect x="-79" y="12" width="226" height="360" rx="14" fill="#fffdf6" stroke="#c7c9bc"/>
-    <text x="-14" y="55" font-size="16">制御ビット</text><text x="83" y="55" font-size="16">標的ビット</text>
-    <text x="-14" y="102" font-size="25">0</text><text x="83" y="102" font-size="25">0</text>
-    <path d="M-14 117V269 M83 117V269 M-14 192H83" fill="none" stroke="#282c37" stroke-width="4"/>
-    <circle cx="-14" cy="192" r="9" fill="#282c37"/>
-    <circle cx="83" cy="192" r="19" fill="#fffdf6" stroke="#282c37" stroke-width="4"/>
-    <path d="M66 192H100 M83 175V209" stroke="#282c37" stroke-width="4"/>
-    <text x="-14" y="300" font-size="25">0</text><text x="83" y="300" font-size="25">0</text><text x="34" y="344" font-size="29">00 → 00</text>
-  </g>
-  <g transform="translate(450 0)" role="img" aria-label="入力 01、出力 01">
-    <rect x="-79" y="12" width="226" height="360" rx="14" fill="#fffdf6" stroke="#c7c9bc"/>
-    <text x="-14" y="55" font-size="16">制御ビット</text><text x="83" y="55" font-size="16">標的ビット</text>
-    <text x="-14" y="102" font-size="25">0</text><text x="83" y="102" font-size="25">1</text>
-    <path d="M-14 117V269 M83 117V269 M-14 192H83" fill="none" stroke="#282c37" stroke-width="4"/>
-    <circle cx="-14" cy="192" r="9" fill="#282c37"/>
-    <circle cx="83" cy="192" r="19" fill="#fffdf6" stroke="#282c37" stroke-width="4"/>
-    <path d="M66 192H100 M83 175V209" stroke="#282c37" stroke-width="4"/>
-    <text x="-14" y="300" font-size="25">0</text><text x="83" y="300" font-size="25">1</text><text x="34" y="344" font-size="29">01 → 01</text>
-  </g>
-  <g transform="translate(690 0)" role="img" aria-label="入力 10、出力 11">
-    <rect x="-79" y="12" width="226" height="360" rx="14" fill="#fffdf6" stroke="#c7c9bc"/>
-    <text x="-14" y="55" font-size="16">制御ビット</text><text x="83" y="55" font-size="16">標的ビット</text>
-    <text x="-14" y="102" font-size="25">1</text><text x="83" y="102" font-size="25">1</text>
-    <path d="M-14 117V269 M83 117V269 M-14 192H83" fill="none" stroke="#282c37" stroke-width="4"/>
-    <circle cx="-14" cy="192" r="9" fill="#282c37"/>
-    <circle cx="83" cy="192" r="19" fill="#fffdf6" stroke="#282c37" stroke-width="4"/>
-    <path d="M66 192H100 M83 175V209" stroke="#282c37" stroke-width="4"/>
-    <text x="-14" y="300" font-size="25">1</text><text x="83" y="300" font-size="25">0</text><text x="34" y="344" font-size="29">10 → 11</text>
-  </g>
-  <g transform="translate(930 0)" role="img" aria-label="入力 11、出力 10">
-    <rect x="-79" y="12" width="226" height="360" rx="14" fill="#fffdf6" stroke="#c7c9bc"/>
-    <text x="-14" y="55" font-size="16">制御ビット</text><text x="83" y="55" font-size="16">標的ビット</text>
-    <text x="-14" y="102" font-size="25">1</text><text x="83" y="102" font-size="25">0</text>
-    <path d="M-14 117V269 M83 117V269 M-14 192H83" fill="none" stroke="#282c37" stroke-width="4"/>
-    <circle cx="-14" cy="192" r="9" fill="#282c37"/>
-    <circle cx="83" cy="192" r="19" fill="#fffdf6" stroke="#282c37" stroke-width="4"/>
-    <path d="M66 192H100 M83 175V209" stroke="#282c37" stroke-width="4"/>
-    <text x="-14" y="300" font-size="25">1</text><text x="83" y="300" font-size="25">1</text><text x="34" y="344" font-size="29">11 → 10</text>
-  </g>
-</g>
-</svg><div class="pageno"></div></section>
-
 <!-- 扉 1 -->
 <section class="slide door" style="--c:var(--ink)">
   <div class="door-wrap">
@@ -920,6 +873,53 @@ svg.zx{display:block;width:100%;height:auto;user-select:none;-webkit-user-select
   <div class="pageno"></div>
 </section>
 
+<section class="slide" data-id="cnotIntro" data-section="4" aria-label="補足：CNOTゲート"><div class="chap">補足 ／ Controlled NOT</div><h2>CNOT は制御ビットが 1 のときだけ標的ビットを反転</h2><svg class="supp-figure atlas" viewBox="0 0 1100 385" role="img" aria-label="CNOTの全4通り。下が入力、上が出力。00から00、01から01、10から11、11から10。">
+<g text-anchor="middle" dominant-baseline="central" font-weight="700" fill="#202832">
+  <text x="64" y="103" font-size="25">出力 ↑</text>
+  <text x="64" y="300" font-size="25">入力</text>
+  <g transform="translate(210 0)" role="img" aria-label="入力 00、出力 00">
+    <rect x="-79" y="12" width="226" height="360" rx="14" fill="#fffdf6" stroke="#c7c9bc"/>
+    <text x="-14" y="55" font-size="16">制御ビット</text><text x="83" y="55" font-size="16">標的ビット</text>
+    <text x="-14" y="102" font-size="25">0</text><text x="83" y="102" font-size="25">0</text>
+    <path d="M-14 117V269 M83 117V269 M-14 192H83" fill="none" stroke="#282c37" stroke-width="4"/>
+    <circle cx="-14" cy="192" r="9" fill="#282c37"/>
+    <circle cx="83" cy="192" r="19" fill="#fffdf6" stroke="#282c37" stroke-width="4"/>
+    <path d="M66 192H100 M83 175V209" stroke="#282c37" stroke-width="4"/>
+    <text x="-14" y="300" font-size="25">0</text><text x="83" y="300" font-size="25">0</text><text x="34" y="344" font-size="29">00 → 00</text>
+  </g>
+  <g transform="translate(450 0)" role="img" aria-label="入力 01、出力 01">
+    <rect x="-79" y="12" width="226" height="360" rx="14" fill="#fffdf6" stroke="#c7c9bc"/>
+    <text x="-14" y="55" font-size="16">制御ビット</text><text x="83" y="55" font-size="16">標的ビット</text>
+    <text x="-14" y="102" font-size="25">0</text><text x="83" y="102" font-size="25">1</text>
+    <path d="M-14 117V269 M83 117V269 M-14 192H83" fill="none" stroke="#282c37" stroke-width="4"/>
+    <circle cx="-14" cy="192" r="9" fill="#282c37"/>
+    <circle cx="83" cy="192" r="19" fill="#fffdf6" stroke="#282c37" stroke-width="4"/>
+    <path d="M66 192H100 M83 175V209" stroke="#282c37" stroke-width="4"/>
+    <text x="-14" y="300" font-size="25">0</text><text x="83" y="300" font-size="25">1</text><text x="34" y="344" font-size="29">01 → 01</text>
+  </g>
+  <g transform="translate(690 0)" role="img" aria-label="入力 10、出力 11">
+    <rect x="-79" y="12" width="226" height="360" rx="14" fill="#fffdf6" stroke="#c7c9bc"/>
+    <text x="-14" y="55" font-size="16">制御ビット</text><text x="83" y="55" font-size="16">標的ビット</text>
+    <text x="-14" y="102" font-size="25">1</text><text x="83" y="102" font-size="25">1</text>
+    <path d="M-14 117V269 M83 117V269 M-14 192H83" fill="none" stroke="#282c37" stroke-width="4"/>
+    <circle cx="-14" cy="192" r="9" fill="#282c37"/>
+    <circle cx="83" cy="192" r="19" fill="#fffdf6" stroke="#282c37" stroke-width="4"/>
+    <path d="M66 192H100 M83 175V209" stroke="#282c37" stroke-width="4"/>
+    <text x="-14" y="300" font-size="25">1</text><text x="83" y="300" font-size="25">0</text><text x="34" y="344" font-size="29">10 → 11</text>
+  </g>
+  <g transform="translate(930 0)" role="img" aria-label="入力 11、出力 10">
+    <rect x="-79" y="12" width="226" height="360" rx="14" fill="#fffdf6" stroke="#c7c9bc"/>
+    <text x="-14" y="55" font-size="16">制御ビット</text><text x="83" y="55" font-size="16">標的ビット</text>
+    <text x="-14" y="102" font-size="25">1</text><text x="83" y="102" font-size="25">0</text>
+    <path d="M-14 117V269 M83 117V269 M-14 192H83" fill="none" stroke="#282c37" stroke-width="4"/>
+    <circle cx="-14" cy="192" r="9" fill="#282c37"/>
+    <circle cx="83" cy="192" r="19" fill="#fffdf6" stroke="#282c37" stroke-width="4"/>
+    <path d="M66 192H100 M83 175V209" stroke="#282c37" stroke-width="4"/>
+    <text x="-14" y="300" font-size="25">1</text><text x="83" y="300" font-size="25">1</text><text x="34" y="344" font-size="29">11 → 10</text>
+  </g>
+</g>
+</svg><div class="pageno"></div></section>
+
 <!-- CNOT の形 -->
 <section class="slide" data-id="cnot" data-section="4">
   <div class="chap">SECTION 4 ／ CNOT</div>
@@ -943,7 +943,7 @@ svg.zx{display:block;width:100%;height:auto;user-select:none;-webkit-user-select
 <!-- CNOT の中で起きること -->
 <section class="slide" data-id="cnotstep" data-section="4" aria-label="CNOT：制御ビットのコピーと標的ビットへの加算">
 <div class="chap">SECTION 4 ／ CNOT の中で何が起きている？</div>
-  <h2>制御ビットが 1 のとき標的ビットに NOT</h2>
+  <h2>制御ビットが 1 のとき標的ビットは NOTになる</h2>
 <div class="picture"><svg id="zCs" class="zx" viewBox="57 -49.19184112548828 683.04736328125 543.1918334960938" role="img" aria-label="CNOT：制御ビットのコピーと標的ビットへの加算">
       <g class="static-frame"><g><g><path class="zw" d="M150,160 C150,91 150,91 150,22"></path><path class="zw" d="M270,160 C270,91 270,91 270,22"></path><path class="zw" d="M150,160 C210,160 210,160 270,160"></path><path class="zw" d="M150,160 C150,209 150,209 150,258"></path><path class="zw" d="M270,160 C270,231 270,231 270,302"></path></g><g><g transform="translate(150,160)" class="zn g"><circle r="26"></circle><text style="font-size: 14px;"></text></g><g transform="translate(270,160)" class="zn r"><circle r="26"></circle><text style="font-size: 14px;"></text></g><g transform="translate(150,258)" class="zn r"><circle r="21"></circle><text style="font-size: 12.5px;"></text></g><text x="104" y="262" class="zt big b">0</text></g></g><g transform="translate(350,0)"><g><path class="zw" d="M150,160 C150,91 150,91 150,22"></path><path class="zw" d="M270,160 C270,91 270,91 270,22"></path><path class="zw" d="M150,160 C210,160 210,160 270,160"></path><path class="zw" d="M150,160 C150,209 150,209 150,258"></path><path class="zw" d="M270,160 C270,231 270,231 270,302"></path></g><g><g transform="translate(150,160)" class="zn g"><circle r="26"></circle><text style="font-size: 14px;"></text></g><g transform="translate(270,160)" class="zn r"><circle r="26"></circle><text style="font-size: 14px;"></text></g><g transform="translate(150,258)" class="zn r"><circle r="21"></circle><text style="font-size: 12.5px;">180°</text></g><text x="104" y="262" class="zt big b">1</text></g></g><text x="210" y="-18" class="zt hd">制御ビットが 0</text><text x="560" y="-18" class="zt hd">制御ビットが 1</text><line x1="385" y1="-24" x2="385" y2="472" class="zsep"></line><g transform="translate(50,325)"><g><path class="zw" d="M40,65 C40,36.5 40,36.5 40,8"></path><path class="zw" d="M115,65 C115,36.5 115,36.5 115,8"></path><path class="zw" d="M40,65 C77.5,65 77.5,65 115,65"></path><path class="zw" d="M40,65 C40,96.5 40,96.5 40,128"></path><path class="zw" d="M115,65 C115,107.5 115,107.5 115,150"></path><path class="zw" d="M228,92 C228,60 228,60 228,28"></path><path class="zw" d="M290,8 L290,150"></path></g><g><g transform="translate(40,65)" class="zn g"><circle r="19"></circle><text style="font-size: 12.5px;"></text></g><g transform="translate(115,65)" class="zn r"><circle r="19"></circle><text style="font-size: 12.5px;"></text></g><g transform="translate(40,128)" class="zn r"><circle r="15"></circle><text style="font-size: 10px;"></text></g><text x="172" y="80" class="zt eqs">=</text><text x="172" y="50" class="zt sm">融合</text><g transform="translate(228,92)" class="zn r"><circle r="15"></circle><text style="font-size: 10px;"></text></g></g></g><g transform="translate(400,325)"><g><path class="zw" d="M40,65 C40,36.5 40,36.5 40,8"></path><path class="zw" d="M115,65 C115,36.5 115,36.5 115,8"></path><path class="zw" d="M40,65 C77.5,65 77.5,65 115,65"></path><path class="zw" d="M40,65 C40,96.5 40,96.5 40,128"></path><path class="zw" d="M115,65 C115,107.5 115,107.5 115,150"></path><path class="zw" d="M228,92 C228,60 228,60 228,28"></path><path class="zw" d="M290,80 C290,44 290,44 290,8"></path><path class="zw" d="M290,80 C290,115 290,115 290,150"></path></g><g><g transform="translate(40,65)" class="zn g"><circle r="19"></circle><text style="font-size: 12.5px;"></text></g><g transform="translate(115,65)" class="zn r"><circle r="19"></circle><text style="font-size: 12.5px;"></text></g><g transform="translate(40,128)" class="zn r"><circle r="15"></circle><text style="font-size: 10px;">180°</text></g><text x="172" y="80" class="zt eqs">=</text><text x="172" y="50" class="zt sm">融合</text><g transform="translate(228,92)" class="zn r"><circle r="15"></circle><text style="font-size: 10px;">180°</text></g><g transform="translate(290,80)" class="zn r"><circle r="17"></circle><text style="font-size: 12.5px;">180°</text></g></g></g></g>
     </svg></div><div class="pageno"></div></section>
@@ -956,12 +956,12 @@ svg.zx{display:block;width:100%;height:auto;user-select:none;-webkit-user-select
   <div class="chap">Summary ／ 2.2</div>
   <h2>2.2 のまとめ</h2>
   <div class="body sumfig">
-    <svg class="route" viewBox="0 0 1100 485" role="img" aria-label="0 と 1 の表現から COPY と ADD に分かれ、CNOT ＝ COPY ＋ ADD で合流する">
-      <use href="#cnot-route"/>
-    </svg>
     <div class="card pop" style="--d:.2s"><svg class="zx" id="zSum" viewBox="74 13 351 456.2342224121094">
       <g class="static-frame"><g><path class="zw" d="M120,90 C120,57.5 120,57.5 120,25"></path><path class="zw" d="M360,90 C360,57.5 360,57.5 360,25"></path><path class="zw" d="M120,215 C120,188.5 86,188.5 86,162"></path><path class="zw" d="M120,215 C120,188.5 154,188.5 154,162"></path><path class="zw" d="M120,215 C120,238.5 120,238.5 120,262"></path><path class="zw" d="M360,208 C360,185 360,185 360,162"></path><path class="zw" d="M360,208 C360,235 326,235 326,262"></path><path class="zw" d="M360,208 C360,235 394,235 394,262"></path><path class="zw" d="M120,365 C120,341.5 120,341.5 120,318"></path><path class="zw" d="M120,365 C120,388.5 120,388.5 120,412"></path><path class="zw" d="M326,365 C326,341.5 326,341.5 326,318"></path><path class="zw" d="M326,365 C326,388.5 326,388.5 326,412"></path><path class="zw" d="M394,365 C394,341.5 394,341.5 394,318"></path><path class="zw" d="M394,365 C394,388.5 394,388.5 394,412"></path><path class="zw" d="M326,365 C360,365 360,365 394,365"></path></g><g><g transform="translate(120,90)" class="zn r"><circle r="22"></circle><text style="font-size: 12.5px;"></text></g><text x="120" y="135" class="zt dl">0</text><g transform="translate(360,90)" class="zn r"><circle r="22"></circle><text style="font-size: 12.5px;">180°</text></g><text x="360" y="135" class="zt dl">1</text><g transform="translate(120,215)" class="zn g"><circle r="22"></circle><text style="font-size: 12.5px;"></text></g><text x="120" y="290" class="zt dl">COPY</text><g transform="translate(360,208)" class="zn r"><circle r="22"></circle><text style="font-size: 12.5px;"></text></g><text x="360" y="290" class="zt dl">ADD</text><g transform="translate(120,365)" class="zn r"><circle r="22"></circle><text style="font-size: 12.5px;">180°</text></g><text x="120" y="440" class="zt dl">NOT</text><g transform="translate(326,365)" class="zn g"><circle r="19"></circle><text style="font-size: 12.5px;"></text></g><g transform="translate(394,365)" class="zn r"><circle r="19"></circle><text style="font-size: 12.5px;"></text></g><text x="360" y="440" class="zt dl">CNOT</text></g></g>
     </svg></div>
+    <svg class="route" viewBox="0 0 1100 485" role="img" aria-label="0 と 1 の表現から COPY と ADD に分かれ、CNOT ＝ COPY ＋ ADD で合流する">
+      <use href="#cnot-route"/>
+    </svg>
   </div>
   <div class="pageno"></div>
 </section>
