@@ -153,11 +153,7 @@ button.b.playing { background:var(--blue); color:white }
 .frac { display:inline-flex; flex-direction:column; vertical-align:middle; line-height:1.15; text-align:center; margin:0 .16em; font-size:.87em }
 .frac span:first-child { border-bottom:1.7px solid; padding:0 .15em .08em }
 .frac span:last-child { padding-top:.06em }
-.tp-review { display:grid; grid-template-columns:repeat(3,1fr); align-content:center; gap:18px; height:100% }
-.tp-review .card { display:grid; grid-template-rows:auto 186px 1fr; border-top:4px solid var(--blue) }
-.tp-review h3,.tp-compare h3 { font-size:25px; color:var(--blue) }
-.tp-review p { border-top:1px solid #c7d9f1; padding-top:15px; font-size:21px; line-height:1.6 }
-.tp-review .tp-eq { font-size:28px; align-self:center }
+.tp-compare h3 { font-size:25px; color:var(--blue) }
 .tp-svg,.qcs { display:block; width:100%; height:auto; fill:var(--ink) }
 .tp-svg { overflow:visible; font-weight:700 }
 .tp-svg rect { rx:5px; stroke-width:2 }
@@ -327,18 +323,10 @@ body.overview #ink,body.overview #penbar{display:none}
     </div>
     <ul class="agenda ag-t">
       <li class="agroup">章の構成</li>
-      <li><span class="num">0</span>復習<em>第4–8章</em></li>
       <li><span class="num">1</span>しくみ<em>9.1–9.2</em></li><li><span class="num">2</span>量子テレポーテーションの方法<em>9.3</em></li><li><span class="num">3</span>プログラミング<em>9.4</em></li><li><span class="num">4</span>発展：量子インターネット<em>9.5</em></li>
       <li><span class="num">✓</span>まとめ・復習問題</li>
     </ul>
   </div><div class="pageno"></div>
-</section>
-
-<section class="slide" data-id="review">
-  <div class="chap">第9章 量子テレポーテーション</div>
-  <h2>量子もつれ・ゲート・測定を思い出す<small>第4–8章</small></h2>
-  <div class="body"><div class="tp-review"><div class="card"><h3>① 量子もつれ</h3><div class="tp-eq"><span class="eq inline"><span class="frac"><span>1</span><span>√2</span></span></span>(|00⟩ + |11⟩)</div><p>一方を測ると、もう一方も同じ値になる。</p></div><div class="card"><h3>② X・Z・H</h3><div class="tp-eq">X|0⟩ = |1⟩<br>Z|1⟩ = −|1⟩<br>H|0⟩ = <span class="eq inline"><span class="frac"><span>1</span><span>√2</span></span></span>(|0⟩ + |1⟩)</div><p>CNOT は制御ビットが 1 のとき標的ビットを反転する。</p></div><div class="card"><h3>③ 一部だけ測定</h3><div class="tp-eq"><span class="eq inline"><span class="frac"><span>1</span><span>√2</span></span></span>(|00⟩ + |11⟩)<br>→ |11⟩</div><p>最初のビットで 1 が出たら、対応する項だけを残し、正規化する。</p></div></div></div>
-  <div class="pageno"></div>
 </section>
 
 <section class="slide partdoor">
