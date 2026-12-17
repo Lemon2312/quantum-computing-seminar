@@ -671,6 +671,18 @@ h2 small{font-size:16px;margin-left:0}
   .slide:last-of-type{page-break-after:auto}
 }
 
+/* 入力の役割と、教科書・現行 Qiskit の書き方の比較 */
+.tp-cnot-role{font-family:inherit;font-size:18px;font-weight:800}
+.tp-cnot-role[data-wire="0"]{fill:var(--blue)}
+.tp-cnot-role[data-wire="1"]{fill:#097340}
+[data-id="steps"] .tp-eq{font-size:25px;margin:3px 0}
+.tp-code-comparison{display:flex;justify-content:center;flex-direction:column;gap:10px}
+.tp-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.tp-compare .card{border-top:8px solid var(--blue)}
+.tp-compare .card:first-child{border-top-color:var(--accent)}
+.tp-compare h3{font-size:24px;margin:0 0 12px}
+.tp-compare .tp-code{font-size:21px}
+
 </style>
 </head>
 <body>
@@ -693,7 +705,7 @@ h2 small{font-size:16px;margin-left:0}
 <section class="slide" data-id="review">
   <div class="chap">第9章 量子テレポーテーション</div>
   <h2>量子もつれ・ゲート・測定を思い出す<small>第4–8章</small></h2>
-  <div class="body "><div class="tp-review"><div class="card "><h3>① 量子もつれ</h3><div class="tp-eq"><span class="eq inline"><span class="frac"><span>1</span><span>√2</span></span></span>(|00⟩ + |11⟩)</div><p>一方を測ると、もう一方も同じ値になる。</p></div><div class="card "><h3>② X・Z・H</h3><div class="tp-eq">X|0⟩ = |1⟩<br>Z|1⟩ = −|1⟩<br>H|0⟩ = <span class="eq inline"><span class="frac"><span>1</span><span>√2</span></span></span>(|0⟩ + |1⟩)</div><p>CNOT は制御ビットが 1 のとき標的を反転する。</p></div><div class="card "><h3>③ 一部だけ測定</h3><div class="tp-eq"><span class="eq inline"><span class="frac"><span>1</span><span>√2</span></span></span>(|00⟩ + |11⟩)<br>→ |11⟩</div><p>最初のビットで 1 が出たら、対応する項だけを残し、正規化する。</p></div></div></div>
+  <div class="body "><div class="tp-review"><div class="card "><h3>① 量子もつれ</h3><div class="tp-eq"><span class="eq inline"><span class="frac"><span>1</span><span>√2</span></span></span>(|00⟩ + |11⟩)</div><p>一方を測ると、もう一方も同じ値になる。</p></div><div class="card "><h3>② X・Z・H</h3><div class="tp-eq">X|0⟩ = |1⟩<br>Z|1⟩ = −|1⟩<br>H|0⟩ = <span class="eq inline"><span class="frac"><span>1</span><span>√2</span></span></span>(|0⟩ + |1⟩)</div><p>CNOT は制御ビットが 1 のとき標的ビットを反転する。</p></div><div class="card "><h3>③ 一部だけ測定</h3><div class="tp-eq"><span class="eq inline"><span class="frac"><span>1</span><span>√2</span></span></span>(|00⟩ + |11⟩)<br>→ |11⟩</div><p>最初のビットで 1 が出たら、対応する項だけを残し、正規化する。</p></div></div></div>
   <div class="pageno"></div>
 </section>
 
@@ -715,14 +727,14 @@ h2 small{font-size:16px;margin-left:0}
 <section class="slide" data-id="aim">
   <div class="chap">第9章 量子テレポーテーション ／ 9.1 この章で学ぶこと</div>
   <h2>量子もつれと古典2ビットで量子状態を移す<small>9.1–9.2（pp. 224–225）・図9.1</small></h2>
-  <div class="body tp-center"><div class="card tp-aim"><svg class="tp-svg" viewBox="0 0 560 280" role="img" aria-label="アリスとボブが量子もつれを共有し、アリスが古典ビットをボブに送る"><rect x="18" y="18" width="152" height="48" rx="14" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="3"/><text x="94.0" y="49.26" text-anchor="middle" font-size="22">アリス</text><rect x="390" y="18" width="152" height="48" rx="14" fill="#e3f7e9" stroke="var(--ink)" stroke-width="3"/><text x="466.0" y="49.26" text-anchor="middle" font-size="22">ボブ</text><rect x="18" y="84" width="152" height="48" rx="14" fill="var(--accent-l)" stroke="var(--ink)" stroke-width="3"/><text x="94.0" y="115.26" text-anchor="middle" font-size="22">|φ⟩₀</text><line x1="187" y1="108" x2="373" y2="108" stroke="var(--accent-d)" stroke-width="4" stroke-dasharray=""/><path d="M362 101l11 7l-11 7" fill="none" stroke="var(--accent-d)" stroke-width="4"/><rect x="390" y="84" width="152" height="48" rx="14" fill="var(--accent-l)" stroke="var(--ink)" stroke-width="3"/><text x="466.0" y="115.26" text-anchor="middle" font-size="22">|φ⟩₂</text><rect x="18" y="155" width="152" height="46" rx="14" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="3"/><text x="94.0" y="185.26" text-anchor="middle" font-size="22">q₁</text><line x1="170" y1="178" x2="390" y2="178" stroke="var(--blue)" stroke-width="4" stroke-dasharray="8 6"/><text x="280" y="168" text-anchor="middle" font-size="20">量子もつれ</text><rect x="390" y="155" width="152" height="46" rx="14" fill="#e3f7e9" stroke="var(--ink)" stroke-width="3"/><text x="466.0" y="185.26" text-anchor="middle" font-size="22">q₂</text><line x1="70" y1="254" x2="490" y2="254" stroke="var(--ink)" stroke-width="4" stroke-dasharray=""/><path d="M479 247l11 7l-11 7" fill="none" stroke="var(--ink)" stroke-width="4"/><text x="280" y="244" text-anchor="middle" font-size="20">測定結果 m₀m₁（古典2ビット）</text></svg></div></div>
+  <div class="body tp-center"><div class="card tp-aim"><svg class="tp-svg" viewBox="0 0 560 280" role="img" aria-label="アリスとボブが量子もつれを共有し、アリスが古典ビットをボブに送る"><rect x="18" y="18" width="152" height="48" rx="14" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="3"/><text x="94.0" y="49.26" text-anchor="middle" font-size="22">アリス</text><rect x="390" y="18" width="152" height="48" rx="14" fill="#e3f7e9" stroke="var(--ink)" stroke-width="3"/><text x="466.0" y="49.26" text-anchor="middle" font-size="22">ボブ</text><rect x="18" y="84" width="152" height="48" rx="14" fill="var(--accent-l)" stroke="var(--ink)" stroke-width="3"/><text x="94.0" y="115.26" text-anchor="middle" font-size="22">|φ⟩₀</text><line x1="187" y1="108" x2="373" y2="108" stroke="var(--accent-d)" stroke-width="4" stroke-dasharray=""/><path d="M362 101l11 7l-11 7" fill="none" stroke="var(--accent-d)" stroke-width="4"/><text x="280" y="96" text-anchor="middle" font-size="19">状態が移る</text><rect x="390" y="84" width="152" height="48" rx="14" fill="var(--accent-l)" stroke="var(--ink)" stroke-width="3"/><text x="466.0" y="115.26" text-anchor="middle" font-size="22">|φ⟩₂</text><rect x="18" y="155" width="152" height="46" rx="14" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="3"/><text x="94.0" y="185.26" text-anchor="middle" font-size="22">q₁</text><line x1="170" y1="178" x2="390" y2="178" stroke="var(--blue)" stroke-width="4" stroke-dasharray="8 6"/><text x="280" y="168" text-anchor="middle" font-size="20">量子もつれ</text><rect x="390" y="155" width="152" height="46" rx="14" fill="#e3f7e9" stroke="var(--ink)" stroke-width="3"/><text x="466.0" y="185.26" text-anchor="middle" font-size="22">q₂</text><line x1="70" y1="254" x2="490" y2="254" stroke="var(--ink)" stroke-width="4" stroke-dasharray=""/><path d="M479 247l11 7l-11 7" fill="none" stroke="var(--ink)" stroke-width="4"/><text x="280" y="244" text-anchor="middle" font-size="20">測定結果 m₀m₁（古典2ビット）</text></svg></div></div>
   <div class="pageno"></div>
 </section>
 
 <section class="slide" data-id="limits">
   <div class="chap">第9章 量子テレポーテーション ／ 9.2 量子テレポーテーションとは？</div>
   <h2>ボブは測定結果が届いてから補正する<small>9.2（pp. 225–226）</small></h2>
-  <div class="body "><div class="tp-cols" style="--cols9:1.2fr 1fr"><div class="card "><svg class="tp-svg" viewBox="0 0 560 280" role="img" aria-label="アリスとボブが量子もつれを共有し、アリスが古典ビットをボブに送る"><rect x="18" y="18" width="152" height="48" rx="14" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="3"/><text x="94.0" y="49.26" text-anchor="middle" font-size="22">アリス</text><rect x="390" y="18" width="152" height="48" rx="14" fill="#e3f7e9" stroke="var(--ink)" stroke-width="3"/><text x="466.0" y="49.26" text-anchor="middle" font-size="22">ボブ</text><rect x="18" y="84" width="152" height="48" rx="14" fill="var(--accent-l)" stroke="var(--ink)" stroke-width="3"/><text x="94.0" y="115.26" text-anchor="middle" font-size="22">|φ⟩₀</text><line x1="187" y1="108" x2="373" y2="108" stroke="var(--accent-d)" stroke-width="4" stroke-dasharray=""/><path d="M362 101l11 7l-11 7" fill="none" stroke="var(--accent-d)" stroke-width="4"/><rect x="390" y="84" width="152" height="48" rx="14" fill="var(--accent-l)" stroke="var(--ink)" stroke-width="3"/><text x="466.0" y="115.26" text-anchor="middle" font-size="22">|φ⟩₂</text><rect x="18" y="155" width="152" height="46" rx="14" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="3"/><text x="94.0" y="185.26" text-anchor="middle" font-size="22">q₁</text><line x1="170" y1="178" x2="390" y2="178" stroke="var(--blue)" stroke-width="4" stroke-dasharray="8 6"/><text x="280" y="168" text-anchor="middle" font-size="20">量子もつれ</text><rect x="390" y="155" width="152" height="46" rx="14" fill="#e3f7e9" stroke="var(--ink)" stroke-width="3"/><text x="466.0" y="185.26" text-anchor="middle" font-size="22">q₂</text><line x1="70" y1="254" x2="490" y2="254" stroke="var(--ink)" stroke-width="4" stroke-dasharray=""/><path d="M479 247l11 7l-11 7" fill="none" stroke="var(--ink)" stroke-width="4"/><text x="280" y="244" text-anchor="middle" font-size="20">測定結果 m₀m₁（古典2ビット）</text></svg></div><div><ul class="plain"><li>古典2ビットの到着を待つため、光速を超える通信はできない。</li><li>アリスの入力は測定され、元の状態のコピーは残らない。</li><li>ボブの粒子が、入力と同じ<b class="k">量子状態</b>になる。</li></ul></div></div></div>
+  <div class="body "><div class="tp-cols" style="--cols9:1.2fr 1fr"><div class="card "><svg class="tp-svg" viewBox="0 0 560 280" role="img" aria-label="アリスとボブが量子もつれを共有し、アリスが古典ビットをボブに送る"><rect x="18" y="18" width="152" height="48" rx="14" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="3"/><text x="94.0" y="49.26" text-anchor="middle" font-size="22">アリス</text><rect x="390" y="18" width="152" height="48" rx="14" fill="#e3f7e9" stroke="var(--ink)" stroke-width="3"/><text x="466.0" y="49.26" text-anchor="middle" font-size="22">ボブ</text><rect x="18" y="84" width="152" height="48" rx="14" fill="var(--accent-l)" stroke="var(--ink)" stroke-width="3"/><text x="94.0" y="115.26" text-anchor="middle" font-size="22">|φ⟩₀</text><line x1="187" y1="108" x2="373" y2="108" stroke="var(--accent-d)" stroke-width="4" stroke-dasharray=""/><path d="M362 101l11 7l-11 7" fill="none" stroke="var(--accent-d)" stroke-width="4"/><text x="280" y="96" text-anchor="middle" font-size="19">状態が移る</text><rect x="390" y="84" width="152" height="48" rx="14" fill="var(--accent-l)" stroke="var(--ink)" stroke-width="3"/><text x="466.0" y="115.26" text-anchor="middle" font-size="22">|φ⟩₂</text><rect x="18" y="155" width="152" height="46" rx="14" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="3"/><text x="94.0" y="185.26" text-anchor="middle" font-size="22">q₁</text><line x1="170" y1="178" x2="390" y2="178" stroke="var(--blue)" stroke-width="4" stroke-dasharray="8 6"/><text x="280" y="168" text-anchor="middle" font-size="20">量子もつれ</text><rect x="390" y="155" width="152" height="46" rx="14" fill="#e3f7e9" stroke="var(--ink)" stroke-width="3"/><text x="466.0" y="185.26" text-anchor="middle" font-size="22">q₂</text><line x1="70" y1="254" x2="490" y2="254" stroke="var(--ink)" stroke-width="4" stroke-dasharray=""/><path d="M479 247l11 7l-11 7" fill="none" stroke="var(--ink)" stroke-width="4"/><text x="280" y="244" text-anchor="middle" font-size="20">測定結果 m₀m₁（古典2ビット）</text></svg></div><div><ul class="plain"><li>古典2ビットの到着を待つため、光速を超える通信はできない。</li><li>アリスの入力は測定され、元の状態のコピーは残らない。</li><li>ボブの粒子が、入力と同じ<b class="k">量子状態</b>になる。</li></ul></div></div></div>
   <div class="pageno"></div>
 </section>
 
@@ -738,14 +750,14 @@ h2 small{font-size:16px;margin-left:0}
 <section class="slide" data-id="steps">
   <div class="chap">第9章 量子テレポーテーション ／ 9.3 量子テレポーテーションの方法</div>
   <h2>量子状態を移す5つのステップ<small>9.3（p. 226）・図9.2</small></h2>
-  <div class="body "><div class="tp-cols" style="--cols9:1.5fr 1fr"><div class="card "><div id="tp-protocol"></div><div id="tp-controls" class="tp-controls"></div></div><div><ol class="tp-steps"><li>q₁ と q₂ の量子もつれを共有</li><li>移したい状態 |φ⟩₀ を準備</li><li>アリスが CNOT → H</li><li>q₀・q₁ を測定し、結果を送信</li><li>ボブが q₂ を補正</li></ol></div></div></div>
+  <div class="body "><div class="tp-cols" style="--cols9:1.5fr 1fr"><div class="card "><div id="tp-protocol"></div><div class="tp-eq">補正後の q₂　|φ⟩₂ = a|0⟩₂ + b|1⟩₂</div><div id="tp-controls" class="tp-controls"></div></div><div><ol class="tp-steps"><li>q₁ と q₂ の量子もつれを共有</li><li>移したい状態 |φ⟩₀ を準備</li><li>アリスが CNOT → H</li><li>q₀・q₁ を測定し、結果を送信</li><li>ボブが q₂ を補正</li></ol></div></div></div>
   <div class="pageno"></div>
 </section>
 
 <section class="slide" data-id="bell">
   <div class="chap">第9章 量子テレポーテーション ／ 9.3 量子テレポーテーションの方法</div>
   <h2>ステップ1　もつれたペアを共有する<small>9.3.1（p. 227）</small></h2>
-  <div class="body "><div class="tp-cols" style="--cols9:1.2fr 1fr"><div class="card "><div id="tp-bell"></div><div class="tp-eq"><span class="eq inline"><span class="frac"><span>1</span><span>√2</span></span></span>(|00⟩₁₂ + |11⟩₁₂)</div></div><div><ul class="plain"><li>q₁ に H をかけ、q₁ を制御、q₂ を標的にして CNOT をかける。</li><li><b class="kb">q₁</b> はアリス、<b class="tp-green">q₂</b> はボブが持つ。</li></ul></div></div></div>
+  <div class="body "><div class="tp-cols" style="--cols9:1.2fr 1fr"><div class="card "><div id="tp-bell"></div><div class="tp-eq"><span class="eq inline"><span class="frac"><span>1</span><span>√2</span></span></span>(|00⟩₁₂ + |11⟩₁₂)</div></div><div><ul class="plain"><li>q₁ に H をかけてから、q₁ を<b class="kb">制御ビット</b>、q₂ を<b class="tp-green">標的ビット</b>にして CNOT をかける。</li><li><b class="kb">q₁</b> はアリス、<b class="tp-green">q₂</b> はボブが持つ。</li></ul></div></div></div>
   <div class="pageno"></div>
 </section>
 
@@ -759,7 +771,7 @@ h2 small{font-size:16px;margin-left:0}
 <section class="slide" data-id="gates">
   <div class="chap">第9章 量子テレポーテーション ／ 9.3 量子テレポーテーションの方法</div>
   <h2>ステップ3　アリスが CNOT と H をかける<small>9.3.3（pp. 227–228）</small></h2>
-  <div class="body "><div class="tp-cols" style="--cols9:1.2fr 1fr"><div class="card "><div id="tp-alice"></div><div class="tp-eq">CNOT₀,₁ → H₀</div></div><div><ul class="plain"><li>q₀ が 1 の項では、CNOT が q₁ を反転する。</li><li>H が q₀ の |0⟩ と |1⟩ をそれぞれ重ね合わせにする。</li><li>q₀・q₁ が同じ項をまとめると、次の4行になる。</li></ul></div></div></div>
+  <div class="body "><div class="tp-cols" style="--cols9:1.2fr 1fr"><div class="card "><div id="tp-alice"></div><div class="tp-eq">CNOT₀,₁ → H₀</div></div><div><ul class="plain"><li>CNOT は<b class="kb">制御ビット</b> q₀ が 1 のとき、<b class="tp-green">標的ビット</b> q₁ を反転する。</li><li>H が q₀ の |0⟩ と |1⟩ をそれぞれ重ね合わせにする。</li><li>q₀・q₁ が同じ項をまとめると、次の4行になる。</li></ul></div></div></div>
   <div class="pageno"></div>
 </section>
 
@@ -794,7 +806,7 @@ h2 small{font-size:16px;margin-left:0}
 <section class="slide" data-id="circuit">
   <div class="chap">第9章 量子テレポーテーション ／ 9.3 量子テレポーテーションの方法</div>
   <h2>1つの回路に5つのステップを並べる<small>9.3.6（pp. 232–233）・図9.3</small></h2>
-  <div class="body "><div class="tp-cols" style="--cols9:1.6fr 1fr"><div class="card "><div id="tp-circuit"></div><div class="tp-eq">q₂ の出力　|φ⟩₂</div></div><div><ul class="plain"><li>q₀ と q₁ の測定結果を、それぞれ m₀ と m₁ に記録する。</li><li>m₁ が X、m₀ が Z の実行条件。</li><li>2ビットは補正手順を伝える。未知の係数 a・b は送らない。</li></ul></div></div></div>
+  <div class="body "><div class="tp-cols" style="--cols9:1.6fr 1fr"><div class="card "><div id="tp-circuit"></div><div class="tp-eq">q₂ の出力　|φ⟩₂</div></div><div><ul class="plain"><li>q₀ と q₁ の測定結果を、それぞれ m₀ と m₁ に記録する。</li><li>m₁ が X、m₀ が Z の実行条件。</li><li>2ビットが伝えるのは、ボブが行う補正の手順。</li></ul></div></div></div>
   <div class="pageno"></div>
 </section>
 
@@ -823,9 +835,20 @@ qc.measure([0, 1], [0, 1])</code></pre></div><div><ul class="plain"><li>教科�
   <div class="pageno"></div>
 </section>
 
+<section class="slide" data-id="syntax">
+  <div class="chap">第9章 量子テレポーテーション ／ 9.4 量子テレポーテーションのプログラミング</div>
+  <h2>教科書と現行 Qiskit の条件指定を比べる<small>9.4（pp. 235–237）・リスト9.1</small></h2>
+  <div class="body tp-code-comparison"><div class="tp-compare"><div class="card "><h3>教科書の <code>c_if</code></h3><pre class="tp-code"><code>circuit.x(2).c_if(cr1, 1)
+circuit.z(2).c_if(cr0, 1)</code></pre></div><div class="card "><h3>現行 Qiskit の <code>if_test</code></h3><pre class="tp-code"><code>with qc.if_test((qc.clbits[1], 1)):
+    qc.x(2)
+with qc.if_test((qc.clbits[0], 1)):
+    qc.z(2)</code></pre></div></div><div class="point blue">m₁ が 1 なら X、m₀ が 1 なら Z を q₂ にかける。</div></div>
+  <div class="pageno"></div>
+</section>
+
 <section class="slide" data-id="codeb">
   <div class="chap">第9章 量子テレポーテーション ／ 9.4 量子テレポーテーションのプログラミング</div>
-  <h2>測定結果を if_test に渡す<small>9.4（pp. 235–237）・リスト9.1</small></h2>
+  <h2>ボブが補正した出力を測定する<small>9.4（pp. 235–237）・リスト9.1</small></h2>
   <div class="body "><div class="tp-cols" style="--cols9:1.7fr 1fr"><div class="card "><pre class="tp-code"><code>with qc.if_test((qc.clbits[1], 1)):
     qc.x(2)
 with qc.if_test((qc.clbits[0], 1)):
@@ -834,7 +857,7 @@ with qc.if_test((qc.clbits[0], 1)):
 qc.measure(2, 2)     # ボブの出力を確認
 sim = AerSimulator()
 job = sim.run(transpile(qc, sim), shots=1024)
-print(job.result().get_counts())</code></pre></div><div><ul class="plain"><li>教科書の <code>c_if</code> に相当する処理を <code>if_test</code> で書く。</li><li>c[1] で X、c[0] で Z を制御する。</li><li>q₂ の測定値を c[2] に記録する。</li></ul></div></div></div>
+print(job.result().get_counts())</code></pre></div><div><ul class="plain"><li>c[1] で X、c[0] で Z を制御する。</li><li>補正後の q₂ を測り、c[2] に記録する。</li><li>シミュレータで回路を 1024 回実行し、測定結果を数える。</li></ul></div></div></div>
   <div class="pageno"></div>
 </section>
 
@@ -871,7 +894,7 @@ print(job.result().get_counts())</code></pre></div><div><ul class="plain"><li>�
 <section class="slide" data-id="summary">
   <div class="chap">第9章 量子テレポーテーション</div>
   <h2>まとめ<small>9.1–9.5（pp. 224–242）</small></h2>
-  <div class="body "><div class="tp-cols tp-summary"><div class="sumlist"><div class="sl" style="--c:var(--blue)"><span class="sl-n">1</span>量子もつれと古典2ビットで量子状態を移す</div><div class="sl" style="--c:var(--pink)"><span class="sl-n">2</span>測定でボブの状態が4通りに分かれる</div><div class="sl" style="--c:var(--purple)"><span class="sl-n">3</span>受け取ったビットで X と Z を選ぶ</div><div class="sl" style="--c:var(--green)"><span class="sl-n">4</span>量子もつれ交換で離れた2台をつなぐ</div></div><div class="card "><svg class="tp-svg" viewBox="0 0 560 280" role="img" aria-label="アリスとボブが量子もつれを共有し、アリスが古典ビットをボブに送る"><rect x="18" y="18" width="152" height="48" rx="14" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="3"/><text x="94.0" y="49.26" text-anchor="middle" font-size="22">アリス</text><rect x="390" y="18" width="152" height="48" rx="14" fill="#e3f7e9" stroke="var(--ink)" stroke-width="3"/><text x="466.0" y="49.26" text-anchor="middle" font-size="22">ボブ</text><rect x="18" y="84" width="152" height="48" rx="14" fill="var(--accent-l)" stroke="var(--ink)" stroke-width="3"/><text x="94.0" y="115.26" text-anchor="middle" font-size="22">|φ⟩₀</text><line x1="187" y1="108" x2="373" y2="108" stroke="var(--accent-d)" stroke-width="4" stroke-dasharray=""/><path d="M362 101l11 7l-11 7" fill="none" stroke="var(--accent-d)" stroke-width="4"/><rect x="390" y="84" width="152" height="48" rx="14" fill="var(--accent-l)" stroke="var(--ink)" stroke-width="3"/><text x="466.0" y="115.26" text-anchor="middle" font-size="22">|φ⟩₂</text><rect x="18" y="155" width="152" height="46" rx="14" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="3"/><text x="94.0" y="185.26" text-anchor="middle" font-size="22">q₁</text><line x1="170" y1="178" x2="390" y2="178" stroke="var(--blue)" stroke-width="4" stroke-dasharray="8 6"/><text x="280" y="168" text-anchor="middle" font-size="20">量子もつれ</text><rect x="390" y="155" width="152" height="46" rx="14" fill="#e3f7e9" stroke="var(--ink)" stroke-width="3"/><text x="466.0" y="185.26" text-anchor="middle" font-size="22">q₂</text><line x1="70" y1="254" x2="490" y2="254" stroke="var(--ink)" stroke-width="4" stroke-dasharray=""/><path d="M479 247l11 7l-11 7" fill="none" stroke="var(--ink)" stroke-width="4"/><text x="280" y="244" text-anchor="middle" font-size="20">測定結果 m₀m₁（古典2ビット）</text></svg></div></div></div>
+  <div class="body "><div class="tp-cols tp-summary"><div class="sumlist"><div class="sl" style="--c:var(--blue)"><span class="sl-n">1</span>量子もつれと古典2ビットで量子状態を移す</div><div class="sl" style="--c:var(--pink)"><span class="sl-n">2</span>測定でボブの状態が4通りに分かれる</div><div class="sl" style="--c:var(--purple)"><span class="sl-n">3</span>受け取ったビットで X と Z を選ぶ</div><div class="sl" style="--c:var(--green)"><span class="sl-n">4</span>量子もつれ交換で離れた2台をつなぐ</div></div><div class="card "><svg class="tp-svg" viewBox="0 0 560 280" role="img" aria-label="アリスとボブが量子もつれを共有し、アリスが古典ビットをボブに送る"><rect x="18" y="18" width="152" height="48" rx="14" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="3"/><text x="94.0" y="49.26" text-anchor="middle" font-size="22">アリス</text><rect x="390" y="18" width="152" height="48" rx="14" fill="#e3f7e9" stroke="var(--ink)" stroke-width="3"/><text x="466.0" y="49.26" text-anchor="middle" font-size="22">ボブ</text><rect x="18" y="84" width="152" height="48" rx="14" fill="var(--accent-l)" stroke="var(--ink)" stroke-width="3"/><text x="94.0" y="115.26" text-anchor="middle" font-size="22">|φ⟩₀</text><line x1="187" y1="108" x2="373" y2="108" stroke="var(--accent-d)" stroke-width="4" stroke-dasharray=""/><path d="M362 101l11 7l-11 7" fill="none" stroke="var(--accent-d)" stroke-width="4"/><text x="280" y="96" text-anchor="middle" font-size="19">状態が移る</text><rect x="390" y="84" width="152" height="48" rx="14" fill="var(--accent-l)" stroke="var(--ink)" stroke-width="3"/><text x="466.0" y="115.26" text-anchor="middle" font-size="22">|φ⟩₂</text><rect x="18" y="155" width="152" height="46" rx="14" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="3"/><text x="94.0" y="185.26" text-anchor="middle" font-size="22">q₁</text><line x1="170" y1="178" x2="390" y2="178" stroke="var(--blue)" stroke-width="4" stroke-dasharray="8 6"/><text x="280" y="168" text-anchor="middle" font-size="20">量子もつれ</text><rect x="390" y="155" width="152" height="46" rx="14" fill="#e3f7e9" stroke="var(--ink)" stroke-width="3"/><text x="466.0" y="185.26" text-anchor="middle" font-size="22">q₂</text><line x1="70" y1="254" x2="490" y2="254" stroke="var(--ink)" stroke-width="4" stroke-dasharray=""/><path d="M479 247l11 7l-11 7" fill="none" stroke="var(--ink)" stroke-width="4"/><text x="280" y="244" text-anchor="middle" font-size="20">測定結果 m₀m₁（古典2ビット）</text></svg></div></div></div>
   <div class="pageno"></div>
 </section>
 
@@ -1284,14 +1307,24 @@ const accessibleCircuit = (id, options, label) => {
   circuit.svg.setAttribute('aria-label', label);
   return circuit;
 };
-accessibleCircuit('#tp-bell', {
+function labelCnotInputs({ svg, W, H, Y }) {
+  // 回路線と同じ SVG 座標で各入力の役割を示す。
+  const labelWidth = 110;
+  svg.setAttribute('viewBox', `-${labelWidth} 0 ${W + labelWidth} ${H}`);
+  for (const [wire, role] of ['制御ビット', '標的ビット'].entries()) {
+    text(svg, -6, Y(wire) + 5, role, {
+      'text-anchor': 'end', class: 'tp-cnot-role', 'data-wire': wire,
+    });
+  }
+}
+labelCnotInputs(accessibleCircuit('#tp-bell', {
   n: 2, names: ['q_{1}', 'q_{2}'], init: true, colW: 94,
-  ops: [ { g: 'H', q: 0, col: 0 }, { g: 'CX', c: 0, t: 1, col: 1 } ],
-}, 'q₁ に H、その後 q₁ を制御、q₂ を標的にして CNOT');
-accessibleCircuit('#tp-alice', {
+  ops: [{ g: 'H', q: 0, col: 0 }, { g: 'CX', c: 0, t: 1, col: 1 }],
+}, 'q₁ に H。その後 q₁ を制御ビット、q₂ を標的ビットにして CNOT'));
+labelCnotInputs(accessibleCircuit('#tp-alice', {
   n: 2, colW: 94,
   ops: aliceGates.map(op => ({ ...op, col: op.col - 3 })),
-}, 'q₀ を制御、q₁ を標的にして CNOT、その後 q₀ に H');
+}, 'q₀ を制御ビット、q₁ を標的ビットにして CNOT。その後 q₀ に H'));
 function teleportationCircuit(id) {
   const circuit = accessibleCircuit(id, {
     n: 3, nc: 2, init: true, colW: 66, rowH: 62, bottom: 18, ops: protocolOps,
