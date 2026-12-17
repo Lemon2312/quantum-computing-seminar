@@ -218,6 +218,21 @@ button.b.playing { background:var(--blue); color:white }
 .circuit-key span { display:block; font:600 25px var(--math); margin-top:5px }
 .circuit-note { font-size:24px; padding-top:22px; border-top:1.5px solid var(--border); text-align:center }
 
+/* 導入：入力と出力を同じ縮尺のブロッホ球で示す */
+.intro-body { display:grid; align-content:center; gap:16px }
+.intro-phases {
+  display:grid; grid-template-columns:repeat(4,1fr); list-style:none;
+  padding:0; counter-reset:phase; border-bottom:1px solid var(--border);
+}
+.intro-phases li { counter-increment:phase; padding:12px 15px; font-size:21px; font-weight:650 }
+.intro-phases li::before { content:counter(phase,decimal-leading-zero); color:var(--blue); font:700 18px var(--mono); margin-right:12px }
+.intro-phases [aria-current] { background:var(--blue-l); box-shadow:inset 0 -4px var(--blue) }
+.intro-phases [aria-current]:nth-child(n+2) { background:var(--yellow); box-shadow:inset 0 -4px var(--amber) }
+#intro-scene { display:block; width:100%; fill:var(--ink); font-size:25px; font-weight:650; text-anchor:middle }
+#intro-scene .intro-name { font-size:29px; font-weight:800 }
+#intro-scene .intro-digit { font:700 48px var(--mono) }
+#intro-scene .intro-small { fill:var(--muted); font-size:21px }
+
 /* プログラム、まとめ、復習問題 */
 .tp-code { margin:0; font:20px/1.7 var(--mono); white-space:pre }
 .tp-code-comparison { display:flex; justify-content:center; flex-direction:column; gap:24px }
@@ -328,6 +343,104 @@ body.overview #ink,body.overview #penbar{display:none}
     </ul>
   </div><div class="pageno"></div>
 </section>
+
+<section class="slide" data-id="intro">
+  <div class="chap">第9章 量子テレポーテーション ／ 9.3 量子テレポーテーションの方法</div>
+  <h2>アリスの量子状態をボブの量子ビットに移す<small>9.3（pp. 226–233）</small></h2>
+  <div class="body intro-body">
+    <ol class="intro-phases">
+      <li>もつれを共有する</li><li>アリスが測定する</li><li>2ビットを送る</li><li>ボブが補正する</li>
+    </ol>
+    <svg id="intro-scene" viewBox="0 0 1160 366" role="img" aria-label="アリスが入力と共有ペアの片方を測定し、結果が01だった例。ボブは古典通信で01を受け取り、Xで補正して元の状態を得る。矢印は量子状態を表す。">
+      <defs>
+        <radialGradient id="intro-glass" cx=".32" cy=".22" r=".83">
+          <stop stop-color="white"/><stop offset=".72" stop-color="white" stop-opacity=".55"/><stop offset="1" stop-color="white" stop-opacity=".08"/>
+        </radialGradient>
+        <linearGradient id="intro-link"><stop stop-color="var(--blue)"/><stop offset="1" stop-color="var(--purple)"/></linearGradient>
+        <g id="intro-sphere" stroke="currentColor" stroke-width="1.6" fill="none">
+          <circle r="96" fill="currentColor" fill-opacity=".14"/>
+          <circle r="96" fill="url(#intro-glass)"/>
+          <g opacity=".5">
+            <ellipse rx="96" ry="27"/><ellipse rx="36" ry="96"/>
+            <path d="M-109 0H109 M0 -110V110 M-51 36L51 -36" stroke-dasharray="5 5"/>
+            <path d="M-4 -104L0 -111L4 -104 M103 -4L110 0L103 4"/>
+          </g>
+          <circle r="5" fill="currentColor"/>
+        </g>
+        <g id="intro-vector" fill="currentColor">
+          <path d="M0 0L-17 -9V9Z"/>
+        </g>
+      </defs>
+      <g fill="var(--blue)">
+        <text class="intro-name" x="170" y="38">アリス</text>
+        <path d="M52 29H100 M240 29H288" stroke="currentColor" class="alice" stroke-width="2"/>
+      </g>
+      <g fill="var(--purple)">
+        <text class="intro-name" x="990" y="38">ボブ</text>
+        <path d="M872 29H930 M1050 29H1108" stroke="currentColor" class="bob" stroke-width="2"/>
+      </g>
+      <g transform="translate(990 185)" class="bob">
+        <use href="#intro-sphere"/>
+        <g id="intro-output"><line stroke="currentColor" stroke-width="6"/><use href="#intro-vector"/></g>
+      </g>
+      <g data-frames="0">
+        <g transform="translate(170 185)" class="alice">
+          <use href="#intro-sphere"/>
+          <g id="intro-input"><line stroke="currentColor" stroke-width="6"/><use href="#intro-vector"/></g>
+        </g>
+        <text x="170" y="339" fill="var(--blue)">入力 q₀　|φ⟩</text>
+        <circle cx="380" cy="185" r="35" fill="var(--blue-l)" stroke="var(--blue)" stroke-width="2"/>
+        <text x="380" y="193" fill="var(--blue)">q₁</text>
+        <path id="intro-wave" stroke="url(#intro-link)" stroke-width="3" fill="none"/>
+        <text x="649" y="126">量子もつれ</text>
+        <text x="649" y="268" class="intro-small">q₁ と q₂ をペアで用意</text>
+        <text x="990" y="339" fill="var(--purple)">ペアの片方 q₂</text>
+      </g>
+      <g id="intro-results" data-frames="123">
+        <g fill="var(--yellow)" stroke="var(--amber)" stroke-width="2">
+          <rect x="65" y="142" width="88" height="86" rx="6"/><rect x="187" y="142" width="88" height="86" rx="6"/>
+        </g>
+        <text x="109" y="117">m₀</text><text x="231" y="117">m₁</text>
+        <text class="intro-digit" x="109" y="201">0</text><text class="intro-digit" x="231" y="201">1</text>
+        <text x="170" y="281" fill="var(--blue)">測定結果の例</text>
+        <text x="170" y="339" class="intro-small">元の |φ⟩ は残らない</text>
+      </g>
+      <g data-frames="1">
+        <text x="580" y="118">アリスの操作</text>
+        <g transform="translate(580 185)" stroke="var(--ink)" stroke-width="2.5" fill="white">
+          <rect id="intro-gate" x="-113" y="-54" width="56" height="108" rx="5" stroke="var(--accent)" stroke-width="1.5" fill="var(--blue-l)"/>
+          <path d="M-180 -25H85 M-180 25H85 M-85 -25V25" fill="none"/>
+          <circle cx="-85" cy="-25" r="5" fill="var(--ink)"/><circle cx="-85" cy="25" r="15"/>
+          <path d="M-85 10V40 M-100 25H-70"/><rect x="-20" y="-45" width="40" height="40" rx="3"/>
+          <g fill="var(--yellow)">
+            <rect x="85" y="-45" width="40" height="40" rx="3"/><rect x="85" y="5" width="40" height="40" rx="3"/>
+          </g>
+          <path d="M93 -17a12 12 0 0 1 24 0M105 -17l9 -17 M93 33a12 12 0 0 1 24 0M105 33l9 -17" fill="none"/>
+        </g>
+        <text x="369" y="167">q₀</text><text x="369" y="217">q₁</text><text x="580" y="168">H</text>
+        <text x="580" y="285" class="intro-small">CNOT → H → 測定</text>
+      </g>
+      <g data-frames="23">
+        <text x="580" y="112" fill="#874700">古典通信（2ビット）</text>
+        <path d="M316 181H825 M316 189H825" fill="none" stroke="var(--amber)" stroke-width="2.5"/>
+        <path d="M822 173L846 185L822 197Z" fill="var(--amber)"/>
+        <g id="intro-bits" transform="translate(755 185)">
+          <rect x="-55" y="-28" width="110" height="56" rx="6" fill="var(--yellow)" stroke="var(--amber)" stroke-width="2"/>
+          <text x="0" y="10" style="font:700 32px var(--mono)">0 1</text>
+        </g>
+      </g>
+      <text id="intro-bob-label" x="990" y="339" fill="var(--purple)"></text>
+      <g data-frames="3">
+        <rect x="490" y="243" width="180" height="44" rx="4" fill="var(--yellow)" stroke="var(--amber)"/>
+        <text x="580" y="273" font-size="22">01 なら X</text>
+        <text x="580" y="339" style="font:600 26px var(--math)">X (a|1⟩ + b|0⟩) = a|0⟩ + b|1⟩</text>
+      </g>
+    </svg>
+    <div id="intro-controls" class="tp-controls"></div>
+  </div>
+  <div class="pageno"></div>
+</section>
+
 
 <section class="slide partdoor">
   <div class="pd-wrap"><div class="pd-src pop">『量子コンピュータの頭の中』</div>
@@ -672,6 +785,90 @@ function stepper(root, n, show, ms = 1700) {
   set(n - 1);
   return { set, stop };
 }
+
+/* 導入。測定結果 01 の枝で X をかける。通信中のボブには条件付きの状態をまだ示さない。 */
+{
+  const scene = $('#intro-scene');
+  const phases = [...document.querySelectorAll('.intro-phases li')];
+  const bits = $('#intro-bits'), wave = $('#intro-wave'), output = $('#intro-output');
+  const label = $('#intro-bob-label');
+  const results = $('#intro-results'), gate = $('#intro-gate');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let frame, phase;
+
+  // 例の入力ベクトルは (0.6, 0, 0.8)。x 軸まわりの回転を球の赤道と同じ傾きで正射影する。
+  function vector(group, angle) {
+    const x = 96 * .6;
+    const y = -.8 * (Math.sqrt(96**2 - 27**2) * Math.cos(angle) + 27 * Math.sin(angle));
+    const line = group.querySelector('line');
+    line.setAttribute('x2', x * .88);
+    line.setAttribute('y2', y * .88);
+    group.querySelector('use').setAttribute('transform',
+      'translate(' + x + ' ' + y + ') rotate(' + Math.atan2(y, x) * 180 / Math.PI + ')');
+  }
+  vector($('#intro-input'), 0);
+
+  function draw(progress) {
+    const t = progress * progress * (3 - 2 * progress);
+    if (phase === 0) {
+      // 定在波の両端は q₁ と q₂ に固定する。
+      const a = 28 * Math.cos(t * 4 * Math.PI);
+      wave.setAttribute('d', [a, -a].map(h =>
+        'M415 185q60 ' + 2*h + ' 120 0t120 0t120 0t120 0').join(' '));
+    }
+    if (phase === 1) {
+      const index = Math.min(2, Math.floor(progress * 3));
+      gate.setAttribute('x', [-113, -28, 77][index]);
+      gate.setAttribute('height', index === 1 ? 58 : 108);
+      gate.setAttribute('fill', index === 2 ? 'var(--yellow)' : 'var(--blue-l)');
+      gate.setAttribute('stroke', index === 2 ? 'var(--amber)' : 'var(--accent)');
+    }
+    results.style.opacity = phase === 1 ? Math.min(1, Math.max(0, (progress - .67) * 5)) : 1;
+    if (phase === 2) bits.setAttribute('transform', 'translate(' + (375 + 380 * t) + ' 185)');
+    const received = phase === 2 && t === 1;
+    output.style.visibility = received || phase === 3 ? 'visible' : 'hidden';
+    if (phase === 3 || received) vector(output, phase === 3 ? Math.PI * (1 + t) : Math.PI);
+    label.textContent = phase === 0 ? '' : phase === 1 && progress < .67 ? 'ペアの片方 q₂' : received ? '補正前　X|φ⟩' :
+      phase === 3 ? (t === 1 ? '出力 q₂　|φ⟩' : 'X で補正中') : 'q₂　結果を待つ';
+  }
+  function finish() {
+    cancelAnimationFrame(frame);
+    draw(1);
+  }
+  const controls = stepper('#intro-controls', phases.length, step => {
+    cancelAnimationFrame(frame);
+    phase = step;
+    phases.forEach((item, i) => {
+      if (i === step) item.setAttribute('aria-current', 'step');
+      else item.removeAttribute('aria-current');
+    });
+    scene.querySelectorAll('[data-frames]').forEach(group => {
+      group.style.display = group.dataset.frames.includes(step) ? '' : 'none';
+    });
+    if (reduceMotion.matches || !scene.closest('.active')) return draw(1);
+    const start = performance.now();
+    const duration = [3200, 2450, 1800, 1400][step];
+    function animate(now) {
+      const progress = Math.min(1, Math.max(0, (now - start) / duration));
+      draw(progress);
+      if (progress < 1) frame = requestAnimationFrame(animate);
+    }
+    animate(start);
+  }, 3800);
+  const buttons = document.querySelectorAll('#intro-controls .sb');
+  buttons[0].setAttribute('aria-label', '前のステップ');
+  buttons[1].setAttribute('aria-label', '次のステップ');
+  $('#intro-controls [data-autoplay]').addEventListener('click', event => {
+    if (!event.currentTarget.classList.contains('playing')) finish();
+  });
+  stoppers.push(finish);
+  addEventListener('beforeprint', () => {
+    controls.stop();
+    controls.set(phases.length - 1);
+    finish();
+  });
+}
+
 
 /* 第9章の回路。q₀・q₁ はアリス、q₂ はボブの手元にある。 */
 const sharedPair = [
