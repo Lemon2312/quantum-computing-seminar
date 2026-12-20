@@ -314,15 +314,19 @@ button.b.playing { background:var(--blue); color:white }
 .lab p { color:var(--muted); font-size:16px }
 
 /* ストリング図式。ベル対・ベル効果は正規化したものを使う。 */
-.strings { gap:22px }
-.strings .duo .card { padding:16px 12px }
-.strings h3 { margin:0 }
+.net.strings { gap:10px }
+.strings .duo .card { padding:8px 12px 12px }
+.strings .duo h3 { margin:0 }
 .strings .strand { fill:none; stroke:var(--ink); stroke-width:5; stroke-linecap:round }
 .strings .cup { stroke:var(--blue) }
 .strings .cap { stroke:var(--amber) }
 .strings svg { font-size:20px; fill:var(--ink) }
-.strings .factor { font:34px var(--math) }
-.strings .ket { font:600 26px var(--math); fill:var(--purple) }
+.strings .factor,.strings .unfold { font:34px var(--math) }
+.strings .unfold { fill:var(--blue) }
+.strings .strand { stroke-linejoin:round }
+#string-progress { width:340px; height:38px; accent-color:var(--blue); cursor:pointer; margin:0 8px }
+#string-controls button { min-width:140px; height:42px }
+.strings .ket { font:600 26px var(--math); fill:var(--blue) }
 
 /* 分散計算と量子通信 */
 .net .relay-map { width:1070px; align-self:center; padding:8px 24px }
@@ -941,6 +945,13 @@ body.overview #ink,body.overview #penbar{display:none}
   <div class="pageno"></div>
 </section>
 
+<section class="slide" data-id="repeater">
+  <div class="chap">第9章 量子テレポーテーション ／ 9.5 発展　量子インターネット</div>
+  <h2>古典リピーターと量子リピーターの違い<small>9.5（pp. 241–242）・図9.7</small></h2>
+  <div class="body net"><div class="duo"><div class="card"><h3>古典リピーター</h3><svg viewBox="0 0 520 199" role="img" aria-label="減衰した信号を再生して次の区間へ送る"><path d="M60 116q7.5 -70.0 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M90 116q7.5 -58.099999999999994 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M120 116q7.5 -46.199999999999996 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M150 116q7.5 -34.3 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M180 116q7.5 -22.399999999999995 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M342 116q7.5 -70.0 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M372 116q7.5 -58.099999999999994 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M402 116q7.5 -46.199999999999996 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M432 116q7.5 -34.3 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M462 116q7.5 -22.399999999999995 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><rect x="218.0" y="82.0" width="116" height="68" rx="7" fill="var(--blue-l)" stroke="var(--blue)" stroke-width="2"/><text x="276" y="124" font-size="21" fill="var(--blue)">信号再生</text><text x="133" y="47" font-size="20" fill="var(--ink)">減衰</text><text x="412" y="47" font-size="20" fill="var(--ink)">再び送信</text></svg></div><div class="card"><h3>量子リピーター</h3><svg viewBox="0 0 520 199" role="img" aria-label="区間ごとに作ったもつれを中継点でつなぐ"><use href="#chip" transform="translate(52 116) scale(1)"/><use href="#atom" transform="translate(52 116) scale(1)"/><use href="#chip" transform="translate(468 116) scale(1)"/><use href="#atom" transform="translate(468 116) scale(1)"/><rect x="187.0" y="70.0" width="146" height="92" rx="7" fill="var(--purple-l)" stroke="var(--purple)" stroke-width="2"/><text x="260" y="108" font-size="21" fill="var(--purple)">もつれ</text><text x="260" y="137" font-size="21" fill="var(--purple)">交換</text><g stroke="url(#intro-link)" stroke-width="3.2" fill="none"><path d="M88 116q12.375 19 24.75 0t24.75 0t24.75 0t24.75 0"/><path d="M88 116q12.375 -19 24.75 0t24.75 0t24.75 0t24.75 0"/></g><g stroke="url(#intro-link)" stroke-width="3.2" fill="none"><path d="M333 116q12.375 19 24.75 0t24.75 0t24.75 0t24.75 0"/><path d="M333 116q12.375 -19 24.75 0t24.75 0t24.75 0t24.75 0"/></g><text x="138" y="47" font-size="20" fill="var(--ink)">短い区間</text><text x="382" y="47" font-size="20" fill="var(--ink)">短い区間</text></svg></div></div><p class="net-line">未知の量子状態は完全にはコピーできない。</p></div>
+  <div class="pageno"></div>
+</section>
+
 <section class="slide" data-id="distance">
   <div class="chap">第9章 量子テレポーテーション ／ 9.5 発展　量子インターネット</div>
   <h2>遠くの量子コンピュータをつなぐ量子リピーター<small>9.5（pp. 241–242）・図9.7</small></h2>
@@ -1017,13 +1028,6 @@ body.overview #ink,body.overview #penbar{display:none}
   <div class="pageno"></div>
 </section>
 
-<section class="slide" data-id="repeater">
-  <div class="chap">第9章 量子テレポーテーション ／ 9.5 発展　量子インターネット</div>
-  <h2>古典リピーターと量子リピーターの違い<small>9.5（pp. 241–242）・図9.7</small></h2>
-  <div class="body net"><div class="duo"><div class="card"><h3>古典リピーター</h3><svg viewBox="0 0 520 199" role="img" aria-label="減衰した信号を再生して次の区間へ送る"><path d="M60 116q7.5 -70.0 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M90 116q7.5 -58.099999999999994 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M120 116q7.5 -46.199999999999996 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M150 116q7.5 -34.3 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M180 116q7.5 -22.399999999999995 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M342 116q7.5 -70.0 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M372 116q7.5 -58.099999999999994 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M402 116q7.5 -46.199999999999996 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M432 116q7.5 -34.3 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M462 116q7.5 -22.399999999999995 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><rect x="218.0" y="82.0" width="116" height="68" rx="7" fill="var(--blue-l)" stroke="var(--blue)" stroke-width="2"/><text x="276" y="124" font-size="21" fill="var(--blue)">信号再生</text><text x="133" y="47" font-size="20" fill="var(--ink)">減衰</text><text x="412" y="47" font-size="20" fill="var(--ink)">再び送信</text></svg></div><div class="card"><h3>量子リピーター</h3><svg viewBox="0 0 520 199" role="img" aria-label="区間ごとに作ったもつれを中継点でつなぐ"><use href="#chip" transform="translate(52 116) scale(1)"/><use href="#atom" transform="translate(52 116) scale(1)"/><use href="#chip" transform="translate(468 116) scale(1)"/><use href="#atom" transform="translate(468 116) scale(1)"/><rect x="187.0" y="70.0" width="146" height="92" rx="7" fill="var(--purple-l)" stroke="var(--purple)" stroke-width="2"/><text x="260" y="108" font-size="21" fill="var(--purple)">もつれ</text><text x="260" y="137" font-size="21" fill="var(--purple)">交換</text><g stroke="url(#intro-link)" stroke-width="3.2" fill="none"><path d="M88 116q12.375 19 24.75 0t24.75 0t24.75 0t24.75 0"/><path d="M88 116q12.375 -19 24.75 0t24.75 0t24.75 0t24.75 0"/></g><g stroke="url(#intro-link)" stroke-width="3.2" fill="none"><path d="M333 116q12.375 19 24.75 0t24.75 0t24.75 0t24.75 0"/><path d="M333 116q12.375 -19 24.75 0t24.75 0t24.75 0t24.75 0"/></g><text x="138" y="47" font-size="20" fill="var(--ink)">短い区間</text><text x="382" y="47" font-size="20" fill="var(--ink)">短い区間</text></svg></div></div><p class="net-line">未知の量子状態は完全にはコピーできない。</p></div>
-  <div class="pageno"></div>
-</section>
-
 <section class="slide" data-id="blind">
   <div class="chap">第9章 量子テレポーテーション ／ 9.5 発展　量子インターネット</div>
   <h2>秘匿量子計算では、計算内容を隠して依頼する<small>9.5（p. 242）【補足・教科書外】</small></h2>
@@ -1057,45 +1061,62 @@ body.overview #ink,body.overview #penbar{display:none}
     <div class="duo">
       <div class="card">
         <h3>量子テレポーテーション</h3>
-        <svg viewBox="0 0 538 318" role="img" aria-label="下から上へ読む。アリスの入力とベル対の片方をベル測定する。00 の成分は入力からボブまでの一本の線の2分の1。正規化後の出力は入力と同じ。">
-          <text x="106" y="50" fill="#874700">ベル測定</text>
-          <text x="248" y="36" fill="var(--purple)">ボブ</text>
-          <g class="strand">
-            <path d="M58 264V118M154 118V200M250 200V56"/>
-            <path class="cap" d="M58 118a48 48 0 0 1 96 0"/>
-            <path class="cup" d="M154 200a48 48 0 0 0 96 0"/>
-            <path d="M453 264V56"/>
+        <svg id="teleport-string" viewBox="0 0 538 306" role="img" aria-label="アリスの入力からベル測定とベル対をたどり、ボブまでの線を伸ばすと、縦の一本線になる。00 の成分の係数は2分の1。">
+          <g class="strand original">
+            <path d="M22 257V115"/>
+            <path class="cap" d="M22 115a46 46 0 0 1 92 0"/>
+            <path d="M114 115V195"/>
+            <path class="cup" d="M114 195a46 46 0 0 0 92 0"/>
+            <path d="M206 195V53"/>
           </g>
-          <text x="58" y="296" class="ket" style="fill:var(--blue)">|φ⟩</text>
-          <text x="202" y="288" fill="var(--blue)">ベル対</text>
-          <text class="factor" x="342" y="171">＝ ½</text>
-          <text x="453" y="36" fill="var(--purple)">ボブ</text>
-          <text x="453" y="296" class="ket">|φ⟩</text>
+          <text x="68" y="47" fill="#874700">ベル測定</text>
+          <text x="206" y="35" fill="var(--purple)">ボブ</text>
+          <text x="22" y="289" class="ket">|φ⟩</text>
+          <text x="160" y="282" fill="var(--blue)">ベル対</text>
+          <text class="factor" x="269" y="164">＝ ½</text>
+          <text class="unfold" x="269" y="164">→</text>
+          <g class="strand moving" transform="translate(310 0)"></g>
+          <path class="strand simple" d="M424 257V53"/>
+          <text class="end-a ket" x="424" y="289">|φ⟩</text>
+          <text class="end-b" x="424" y="35" fill="var(--purple)">ボブ</text>
         </svg>
         <b class="alice">入力がボブに移る</b>
       </div>
       <div class="card">
         <h3>量子もつれ交換</h3>
-        <svg viewBox="0 0 538 318" role="img" aria-label="2つのベル対の内側をベル測定する。00 の成分は外側の A と B を結ぶベル対の2分の1。正規化後は A と B のベル対。">
-          <text x="148" y="50" fill="#874700">ベル測定</text>
-          <text x="28" y="36" fill="var(--blue)">A</text><text x="268" y="36" fill="var(--purple)">B</text>
-          <g class="strand">
-            <path d="M28 56V208M108 208V110M188 110V208M268 208V56"/>
-            <path class="cap" d="M108 110a40 40 0 0 1 80 0"/>
-            <path class="cup" d="M28 208a40 40 0 0 0 80 0M188 208a40 40 0 0 0 80 0"/>
-            <path d="M405 56V200M501 200V56"/>
-            <path class="cup" d="M405 200a48 48 0 0 0 96 0"/>
+        <svg id="swap-string" viewBox="0 0 538 306" role="img" aria-label="2つのベル対の内側をベル測定する。中央の折り返しを伸ばすと、両端の A と B を結ぶ1つのベル対になる。00 の成分の係数は2分の1。">
+          <g class="strand original">
+            <path d="M15 53V208"/>
+            <path class="cup" d="M15 208a33 33 0 0 0 66 0"/>
+            <path d="M81 208V102"/>
+            <path class="cap" d="M81 102a33 33 0 0 1 66 0"/>
+            <path d="M147 102V208"/>
+            <path class="cup" d="M147 208a33 33 0 0 0 66 0"/>
+            <path d="M213 208V53"/>
           </g>
-          <text class="factor" x="330" y="171">＝ ½</text>
-          <text x="68" y="288" fill="var(--blue)">ベル対</text><text x="228" y="288" fill="var(--blue)">ベル対</text>
-          <text x="405" y="36" fill="var(--blue)">A</text><text x="501" y="36" fill="var(--purple)">B</text>
-          <text x="453" y="288" fill="var(--blue)">ベル対</text>
+          <text x="114" y="47" fill="#874700">ベル測定</text>
+          <text x="15" y="35" fill="var(--blue)">A</text><text x="213" y="35" fill="var(--purple)">B</text>
+          <text x="48" y="282" fill="var(--blue)">ベル対</text><text x="180" y="282" fill="var(--blue)">ベル対</text>
+          <text class="factor" x="269" y="164">＝ ½</text>
+          <text class="unfold" x="269" y="164">→</text>
+          <g class="strand moving" transform="translate(310 0)"></g>
+          <g class="strand simple">
+            <path d="M367 53V184"/><path class="cup" d="M367 184a57 57 0 0 0 114 0"/><path d="M481 184V53"/>
+          </g>
+          <text class="end-a" x="367" y="35" fill="var(--blue)">A</text><text class="end-b" x="481" y="35" fill="var(--purple)">B</text>
+          <text class="final-pair" x="424" y="282" fill="var(--blue)">ベル対</text>
         </svg>
         <b class="bob">両端の A と B がもつれる</b>
       </div>
     </div>
+    <div class="stpr tp-controls" id="string-controls">
+      <button class="b" id="string-play">▶ 再生</button>
+      <input id="string-progress" type="range" min="0" max="100" value="100" aria-label="ストリング図式を伸ばす">
+      <button class="b" id="string-replay">↺ もう一度</button>
+    </div>
   </div><div class="pageno"></div>
 </section>
+
 
 </div></div>
 <div id="ui">
@@ -1906,6 +1927,110 @@ const simulateBatch=(()=>{
   button.removeAttribute('data-autoplay');
   onEnter.swap=()=>{if(!reduced.matches) button.click(); else swap.set(3)};
   addEventListener('beforeprint',()=>{swap.stop();swap.set(3)});
+}
+
+/* 2つの図式を同時に伸ばす。元の線を端から順にたどり、対応する位置を動かす。 */
+{
+  const play=$('#string-play'), slider=$('#string-progress');
+  function strand(svg,swap){
+    const find=selector=>svg.querySelector(selector);
+    const moving=find('.moving'), simple=find('.simple');
+    const first=find('.end-a'), last=find('.end-b');
+    const factor=find('.factor'), arrow=find('.unfold'), pair=find('.final-pair');
+    const segments=[...svg.querySelectorAll('.original path')];
+    const lengths=segments.map(path=>path.getTotalLength());
+    const total=lengths.reduce((a,b)=>a+b,0);
+    // 交換図の両端の縦線は縦のまま保ち、内側の折り返しだけを半円にする。
+    const middle=total-lengths[0]-lengths.at(-1);
+    function destination(i,d){
+      if(!swap) return [2*d/total-1,257-204*d/total];
+      if(i===0) return [-1,53+131*d/lengths[0]];
+      if(i===lengths.length-1) return [1,53+131*(total-d)/lengths[i]];
+      const angle=Math.PI*(d-lengths[0])/middle;
+      return [-Math.cos(angle),184+57*Math.sin(angle)];
+    }
+    let start=0;
+    const parts=segments.map((path,i)=>{
+      const length=lengths[i], count=Math.ceil(length/4);
+      const points=Array.from({length:count+1},(_,k)=>{
+        const d=length*k/count;
+        const {x,y}=path.getPointAtLength(d);
+        const [side,endY]=destination(i,start+d);
+        return {x,y,side,endY};
+      });
+      start+=length;
+      const kind=path.getAttribute('class')||'';
+      const from=kind==='cup'?'blue':kind==='cap'?'amber':'ink';
+      const to=swap&&i>0&&i<segments.length-1?'blue':'ink';
+      return {points,from,to,line:el('path',{class:kind},moving)};
+    });
+    return p=>{
+      const done=p===1;
+      simple.style.opacity=factor.style.opacity=done?1:0;
+      moving.style.opacity=arrow.style.opacity=done?0:1;
+      if(pair) pair.style.opacity=done?1:0;
+      // 先に折り返しをほどき、最後に入出力をそろえる。途中で線を重ねない。
+      const straighten=progressBetween(p,0,.85), align=progressBetween(p,.38,1);
+      const half=swap?99:92;
+      const spread=half+(swap?57-half:-half)*align;
+      first.setAttribute('x',424-spread);
+      last.setAttribute('x',424+spread);
+      if(done) return;
+      const blend=100*progressBetween(p,.52,.93);
+      for(const {points,line,from,to} of parts){
+        if(from!==to) line.style.stroke=`color-mix(in srgb, var(--${from}), var(--${to}) ${blend}%)`;
+        line.setAttribute('d',points.map(({x,y,side,endY},k)=>{
+          const px=114+spread*((x-114)/half*(1-straighten)+side*straighten);
+          const py=y+(endY-y)*straighten;
+          return (k?'L':'M')+px.toFixed(2)+' '+py.toFixed(2);
+        }).join(''));
+      }
+    };
+  }
+  const drawings=[strand($('#teleport-string'),false),strand($('#swap-string'),true)];
+  const lead=1100, duration=4100, cycle=lead+duration+2900;
+  let frame=0, elapsed=0, last=0;
+  let current;
+  function draw(progress){
+    if(current===progress) return;
+    current=progress;
+    slider.value=Math.round(100*progress);
+    drawings.forEach(render=>render(progress));
+  }
+  function tick(now){
+    elapsed=(elapsed+Math.max(0,now-last))%cycle;
+    last=now;
+    draw(Math.max(0,Math.min(1,(elapsed-lead)/duration)));
+    frame=requestAnimationFrame(tick);
+  }
+  function pause(){
+    cancelAnimationFrame(frame);
+    frame=0;
+    play.classList.remove('playing');
+    play.textContent='▶ 再生';
+  }
+  function run(restart){
+    pause();
+    if(restart){ elapsed=0; draw(0); }
+    play.textContent='Ⅱ 一時停止';
+    play.classList.add('playing');
+    last=performance.now();
+    frame=requestAnimationFrame(tick);
+  }
+  function finish(){ pause(); elapsed=lead+duration; draw(1); }
+  play.onclick=()=>{play.blur(); if(frame) pause(); else run(elapsed>=lead+duration)};
+  $('#string-replay').onclick=e=>{e.currentTarget.blur();run(true)};
+  slider.onpointerdown=pause;
+  slider.oninput=()=>{
+    pause();
+    const p=Number(slider.value)/100;
+    elapsed=lead+duration*p;
+    draw(p);
+  };
+  finish();
+  onEnter.strings=()=>reduced.matches?finish():run(true);
+  stoppers.push(finish);
+  addEventListener('beforeprint',finish);
 }
 
 /* 共通部品（後半）：復習問題・スライド制御・一覧・黒ペン・レーザー。スライド固有のスクリプトより後に置く */
