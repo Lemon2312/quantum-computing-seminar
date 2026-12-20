@@ -138,8 +138,6 @@ button.b.playing { background:var(--blue); color:white }
 .door-book { display:block; margin-bottom:28px; font-family:sans-serif }
 .door h1 { margin:10px 0; font-size:54px; padding:0; border:0 }
 .door-lead { font-size:22px; color:var(--muted); font-weight:600 }
-.door-topics { display:flex; gap:14px; margin-top:35px }
-.door-topics span { background:var(--blue-l); color:var(--ink); padding:8px 16px; font-size:21px; font-weight:650 }
 
 /* 数式と図表 */
 .tp-math,.tp-eq,.tp-branches { font-family:var(--math) }
@@ -212,23 +210,40 @@ button.b.playing { background:var(--blue); color:white }
 .circuit-key span { display:block; font:600 25px var(--math); margin-top:5px }
 .circuit-note { font-size:24px; padding-top:22px; border-top:1.5px solid var(--border); text-align:center }
 
+/* 復習。ベル対を直接測る例と、後のテレポーテーションの測定を区別する。 */
+.review-pair { text-align:center; padding:22px 26px }
+.review-pair h3,.review-notes h3 { font-size:26px; color:var(--blue) }
+.review-pair .tp-eq { margin:10px 0 18px; font-size:34px }
+.review-pair svg { display:block; width:100%; text-anchor:middle; font-size:23px; font-weight:700 }
+.review-pair p { border-top:1px solid var(--border); font-size:21px; padding:15px 0 12px }
+.review-outcomes { display:grid; grid-template-columns:1fr 1fr; gap:15px; font-size:20px }
+.review-outcomes span { display:flex; align-items:center; justify-content:center; gap:16px; padding:8px; background:var(--bg) }
+.review-outcomes b { font:700 32px var(--mono) }
+.review-outcomes i { font-style:normal }
+.review-notes { list-style:none; padding:0; counter-reset:item }
+.review-notes li { padding:17px 0 17px 46px; position:relative; counter-increment:item }
+.review-notes li + li { border-top:1px solid var(--border) }
+.review-notes h3 { margin-bottom:7px }
+.review-notes h3::before { content:counter(item,decimal-leading-zero); position:absolute; left:0; font:700 21px/38px var(--mono) }
+.review-notes p { font-size:22px; line-height:1.58 }
+.review-notes .tp-math { font-size:1.12em }
 /* 導入：入力と出力を同じ縮尺のブロッホ球で示す */
 .intro-body { display:grid; align-content:center; gap:16px }
 .intro-phases {
-  display:grid; grid-template-columns:110px 154px 1fr 1fr 192px 1fr; gap:4px;
+  display:grid; grid-template-columns:80px 132px 1.15fr 1.09fr .96fr 1fr 1.04fr; gap:3px;
   padding:0; counter-reset:phase -1; border-bottom:1px solid var(--border);
 }
 .intro-phases button {
-  counter-increment:phase; padding:13px 4px; font-size:20px; font-weight:650;
+  counter-increment:phase; padding:14px 2px; font-size:18px; font-weight:650;
   border:0; background:#ffffffa8; white-space:nowrap;
 }
 .intro-phases button:first-child { counter-increment:none }
 .intro-phases button:hover { background:var(--blue-l) }
-.intro-phases button:not(:first-child)::before { content:counter(phase,decimal-leading-zero); color:var(--blue); font:700 18px var(--mono); margin-right:12px }
+.intro-phases button:not(:first-child)::before { content:counter(phase,decimal-leading-zero); color:var(--blue); font:700 17px var(--mono); margin-right:7px }
 .intro-phases [aria-current] { background:var(--blue-l); box-shadow:inset 0 -4px var(--blue) }
 .intro-phases [aria-current]:nth-child(n+4) { background:var(--yellow); box-shadow:inset 0 -4px var(--amber) }
 #intro-scene { display:block; width:100%; fill:var(--ink); font-size:25px; font-weight:650; text-anchor:middle }
-#intro-scene .intro-name { font-size:29px; font-weight:800 }
+#intro-scene .intro-name { font-size:27px; font-weight:800 }
 #intro-scene .intro-digit { font:700 48px var(--mono) }
 #intro-controls .sb { width:56px; height:42px }
 
@@ -327,6 +342,34 @@ body.overview #ink,body.overview #penbar{display:none}
 </head>
 <body>
 <div id="ovHead"><b>スライド一覧</b><span>クリックでそのスライドへ ／ ← → で選択、Enter で開く、O / Esc で戻る</span><button id="btnOvClose">一覧を閉じる</button></div>
+<!-- 復習と導入で同じ人物を使う。 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <g id="portrait-alice" stroke="#103565" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="32" cy="32" r="31" fill="#dfedff" stroke="none"/>
+      <path d="M16 43C10 36 15 28 15 21C15 1 47 -1 49 21Q49 28 53 35Q54 44 44 45Z" fill="#164990"/>
+      <path d="M10 55Q12 43 26 41L38 41Q52 43 54 55Q32 69 10 55Z" fill="#2876e8"/>
+      <path d="M25 36V42L32 51L39 42V36" fill="#ffdbbd"/>
+      <path d="M18 22Q28 20 34 12Q38 20 46 22L45 29C44 44 20 44 19 29Z" fill="#ffe3c8"/>
+      <path d="M25 25V27M38 25V27M29 32Q32 35 35 32" fill="none"/>
+      <path d="M42 14L46 17" stroke="#ffdf6b" stroke-width="3"/>
+      <path d="M24 42L32 51L40 42" fill="none" stroke="white"/>
+    </g>
+    <g id="portrait-bob" stroke="#322357" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="32" cy="32" r="31" fill="#eee7ff" stroke="none"/>
+      <path d="M10 55Q12 43 26 41L38 41Q52 43 54 55Q32 69 10 55Z" fill="#8259d4"/>
+      <path d="M25 36V43Q32 52 39 43V36" fill="#e9b38c"/>
+      <path d="M18 20Q13 20 16 29L19 31C22 45 43 45 45 31Q52 26 46 21L44 13L20 12Z" fill="#f8cda8"/>
+      <path d="M18 23Q10 8 24 8Q32 2 42 7Q53 9 46 23L41 15Q32 21 22 16Z" fill="#46316d"/>
+      <g fill="white" fill-opacity=".55">
+        <rect x="19" y="22" width="11" height="8" rx="3"/>
+        <rect x="34" y="22" width="11" height="8" rx="3"/>
+      </g>
+      <path d="M30 25H34M25 25V26M39 25V26M29 34Q32 36 35 34" fill="none"/>
+      <path d="M24 42L32 48L25 51L21 44ZM40 42L32 48L39 51L43 44Z" fill="white"/>
+    </g>
+  </defs>
+</svg>
 <div id="viewport"><div id="stage">
 
 <section class="slide" data-id="title">
@@ -337,25 +380,72 @@ body.overview #ink,body.overview #penbar{display:none}
     </div>
     <ul class="agenda ag-t">
       <li class="agroup">章の構成</li>
+      <li><span class="num">0</span>復習<em>量子状態とベル対</em></li>
       <li><span class="num">1</span>しくみ<em>9.1–9.2</em></li><li><span class="num">2</span>量子テレポーテーションの方法<em>9.3</em></li><li><span class="num">3</span>プログラミング<em>9.4</em></li><li><span class="num">4</span>発展：量子インターネット<em>9.5</em></li>
       <li><span class="num">✓</span>まとめ・復習問題</li>
     </ul>
   </div><div class="pageno"></div>
 </section>
 
+<section class="slide" data-id="review">
+  <div class="chap">第9章 量子テレポーテーション ／ 復習</div>
+  <h2>復習　量子状態とベル対<small>9.3（pp. 226–232）</small></h2>
+  <div class="body">
+    <div class="tp-cols" style="--cols9:1.06fr 1fr">
+      <div class="card review-pair">
+        <h3>今回使うベル対</h3>
+        <div class="tp-eq">|Φ⁺⟩ = <span class="frac"><span>1</span><span>√2</span></span>(|00⟩ + |11⟩)</div>
+        <svg viewBox="0 0 510 157" role="img" aria-label="ベル対のうちアリスが q₁、ボブが q₂ を持つ">
+          <use href="#portrait-alice" transform="translate(31 4) scale(1.45)"/>
+          <use href="#portrait-bob" transform="translate(386 4) scale(1.45)"/>
+          <g fill="none" stroke-width="3" stroke="url(#review-link)">
+            <path d="M139 57q29 -35 58 0t58 0t58 0t58 0"/>
+            <path d="M139 57q29 35 58 0t58 0t58 0t58 0"/>
+          </g>
+          <defs><linearGradient id="review-link"><stop stop-color="var(--blue)"/><stop offset="1" stop-color="var(--purple)"/></linearGradient></defs>
+          <text x="78" y="133" fill="var(--blue)">アリス q₁</text>
+          <text x="432" y="133" fill="var(--purple)">ボブ q₂</text>
+        </svg>
+        <p>q₁ と q₂ をともに 0・1 の基底で測ると</p>
+        <div class="review-outcomes">
+          <span><b><i class="alice">0</i><i class="bob">0</i></b>確率 1/2</span>
+          <span><b><i class="alice">1</i><i class="bob">1</i></b>確率 1/2</span>
+        </div>
+      </div>
+      <ol class="review-notes">
+        <li>
+          <h3>量子ビットの状態</h3>
+          <p>移したい状態は <span class="tp-math">|φ⟩ = a|0⟩ + b|1⟩</span>。</p>
+          <p>測定で 0 が出る確率は <span class="tp-math">|a|²</span>、1 は <span class="tp-math">|b|²</span>。</p>
+        </li>
+        <li>
+          <h3>ベル対</h3>
+          <p>最大限にもつれた量子ビットのペア。<br>左の例では、各自の測定結果はランダムでも、2人の値は必ず一致する。</p>
+        </li>
+        <li>
+          <h3>補正に使う X と Z</h3>
+          <p><b>X</b> は <span class="tp-math">|0⟩</span> と <span class="tp-math">|1⟩</span> を入れ替える。<br><b>Z</b> は <span class="tp-math">|1⟩</span> の係数の符号を変える。</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+  <div class="pageno"></div>
+</section>
+
 <section class="slide" data-id="intro">
   <div class="chap">第9章 量子テレポーテーション ／ 9.3 量子テレポーテーションの方法</div>
-  <h2>アリスの初期状態をボブの手元に再現する<small>9.3（pp. 226–233）</small></h2>
+  <h2>量子テレポーテーション<small>9.3（pp. 226–233）</small></h2>
   <div class="body intro-body">
     <div class="intro-phases" role="group" aria-label="アニメーションの段階">
       <button type="button" data-phase="goal">目的</button>
       <button type="button" data-phase="start">初期状態</button>
-      <button type="button" data-phase="share">もつれを共有する</button>
+      <button type="button" data-phase="share">ベル対を共有する</button>
       <button type="button" data-phase="measure">アリスが測定する</button>
       <button type="button" data-phase="send">2ビットを送る</button>
       <button type="button" data-phase="correct">ボブが補正する</button>
+      <button type="button" data-phase="compare">初期状態と一致</button>
     </div>
-    <svg id="intro-scene" viewBox="0 0 1160 366" role="img" aria-label="目標はアリスの初期状態をボブの量子ビットに再現すること。最初はアリスだけが入力の量子ビットを持つ。もつれを共有した後、アリスが入力 q₀ と共有ペアの片方 q₁ を一緒に測定し、結果が01だった例。ボブは古典通信で01を受け取り、Xで補正する。測定前のアリスの入力と補正後のボブの出力が一致する。矢印は量子状態を表す。">
+    <svg id="intro-scene" viewBox="0 0 1160 366" role="img" aria-label="目標はアリスの初期状態をボブの量子ビットに再現すること。最初はアリスだけが入力の量子ビットを持つ。ベル対を共有した後、アリスが入力 q₀ と共有ペアの片方 q₁ を一緒に測定し、結果が01だった例。ボブは古典通信で01を受け取り、Xで補正する。測定前のアリスの入力と補正後のボブの出力が一致する。矢印は量子状態を表す。">
       <defs>
         <radialGradient id="intro-glass" cx=".32" cy=".22" r=".83">
           <stop stop-color="white"/><stop offset=".72" stop-color="white" stop-opacity=".55"/><stop offset="1" stop-color="white" stop-opacity=".08"/>
@@ -378,12 +468,19 @@ body.overview #ink,body.overview #penbar{display:none}
         <linearGradient id="intro-equals" href="#intro-link" gradientUnits="userSpaceOnUse" x1="573" x2="661"/>
         <g id="intro-state"><line stroke="currentColor" stroke-width="6"/><use href="#intro-vector"/></g>
       </defs>
-      <text id="intro-alice-name" class="intro-name" x="280" y="38" fill="var(--blue)">アリス</text>
-      <text class="intro-name" x="954" y="38" fill="var(--purple)">ボブ</text>
-      <g id="intro-reference" data-frames="goal correct" transform="translate(280 185)" class="alice">
+      <g class="intro-name" transform="translate(280 30)" fill="var(--blue)">
+        <use href="#portrait-alice" transform="translate(-77 -28) scale(.88)"/>
+        <text x="32" y="10">アリス</text>
+      </g>
+      <g class="intro-name" transform="translate(954 30)" fill="var(--purple)">
+        <use href="#portrait-bob" transform="translate(-64 -28) scale(.88)"/>
+        <text x="32" y="10">ボブ</text>
+      </g>
+      <g id="intro-reference" data-frames="goal compare" transform="translate(280 185)" class="alice">
         <use href="#intro-sphere"/>
         <use href="#intro-state"/>
-        <text y="148" fill="currentColor">初期状態 q₀　|φ⟩</text>
+        <text data-frames="goal" y="148" fill="currentColor">初期状態 q₀　|φ⟩</text>
+        <text data-frames="compare" y="148" fill="currentColor">測定前の入力 q₀　|φ⟩</text>
       </g>
       <g data-frames="goal">
         <text x="617" y="146">同じ状態を再現</text>
@@ -398,12 +495,12 @@ body.overview #ink,body.overview #penbar{display:none}
           <text y="148" fill="currentColor">目標 q₂　|φ⟩</text>
         </g>
       </g>
-      <g id="intro-match" data-frames="correct">
+      <g id="intro-match" data-frames="compare">
         <path d="M573 146H661 M573 176H661" stroke="url(#intro-equals)" stroke-width="10" stroke-linecap="round"/>
         <text x="617" y="237" font-size="30">初期状態と一致</text>
       </g>
       <text data-frames="start" x="954" y="194" fill="var(--muted)">量子ビットなし</text>
-      <g data-frames="share measure send correct" transform="translate(954 185)" class="bob">
+      <g data-frames="share measure send correct compare" transform="translate(954 185)" class="bob">
         <use href="#intro-sphere"/>
         <g id="intro-output"><line stroke="currentColor" stroke-width="6"/><use href="#intro-vector"/></g>
       </g>
@@ -421,7 +518,7 @@ body.overview #ink,body.overview #penbar{display:none}
       </g>
       <g data-frames="share">
         <path id="intro-wave" stroke="url(#intro-link)" stroke-width="3" fill="none"/>
-        <text x="682" y="130">量子もつれ</text>
+        <text x="682" y="130">ベル対</text>
       </g>
       <g id="intro-meter" data-frames="measure" stroke="var(--amber)" fill="none">
         <rect x="26" y="62" width="508" height="246" rx="18" stroke-width="3" fill="#ffdc58" fill-opacity=".11"/>
@@ -440,7 +537,7 @@ body.overview #ink,body.overview #penbar{display:none}
         </g>
         <text class="intro-digit" x="-52" y="17">0</text>
         <text class="intro-digit" x="52" y="17">1</text>
-        <text y="105" fill="var(--blue)">測定結果の例</text>
+        <text y="105" fill="var(--blue)">q₀ と q₁ の測定例</text>
       </g>
       <g data-frames="send">
         <path d="M406 181H805 M406 189H805" fill="none" stroke="var(--amber)" stroke-width="2.5"/>
@@ -469,7 +566,6 @@ body.overview #ink,body.overview #penbar{display:none}
   <div class="door-num">1</div><div>
   <div class="door-label pop"><span class="door-book">第9章 量子テレポーテーション</span>SECTION 1</div>
   <h1 class="pop">しくみ</h1><p class="door-lead pop">9.1–9.2（pp. 224–226）</p>
-  <div class="door-topics pop"><span>この章で学ぶこと</span><span>移動に必要なもの</span></div>
   </div></div><div class="pageno"></div>
 </section>
 
@@ -492,20 +588,19 @@ body.overview #ink,body.overview #penbar{display:none}
   <div class="door-num">2</div><div>
   <div class="door-label pop"><span class="door-book">第9章 量子テレポーテーション</span>SECTION 2</div>
   <h1 class="pop">量子テレポーテーションの方法</h1><p class="door-lead pop">9.3（pp. 226–233）</p>
-  <div class="door-topics pop"><span>量子もつれ</span><span>測定</span><span>X と Z</span></div>
   </div></div><div class="pageno"></div>
 </section>
 
 <section class="slide" data-id="steps">
   <div class="chap">第9章 量子テレポーテーション ／ 9.3 量子テレポーテーションの方法</div>
   <h2>量子状態を移す5つのステップ<small>9.3（p. 226）・図9.2</small></h2>
-  <div class="body"><div class="tp-cols" style="--cols9:1.5fr 1fr"><div class="card"><div id="tp-protocol"></div><div class="tp-eq bob">補正後の q₂　|φ⟩₂ = a|0⟩₂ + b|1⟩₂</div><div id="tp-controls" class="tp-controls"></div></div><div><ol class="tp-steps"><li>q₁ と q₂ の量子もつれを共有</li><li>移したい状態 |φ⟩₀ を準備</li><li><span><b class="alice">アリス</b>が CNOT → H</span></li><li>q₀・q₁ を測定し、結果を送信</li><li><span><b class="bob">ボブ</b>が q₂ を補正</span></li></ol></div></div></div>
+  <div class="body"><div class="tp-cols" style="--cols9:1.5fr 1fr"><div class="card"><div id="tp-protocol"></div><div class="tp-eq bob">補正後の q₂　|φ⟩₂ = a|0⟩₂ + b|1⟩₂</div><div id="tp-controls" class="tp-controls"></div></div><div><ol class="tp-steps"><li>q₁ と q₂ のベル対を共有</li><li>移したい状態 |φ⟩₀ を準備</li><li><span><b class="alice">アリス</b>が CNOT → H</span></li><li>q₀・q₁ を測定し、結果を送信</li><li><span><b class="bob">ボブ</b>が q₂ を補正</span></li></ol></div></div></div>
   <div class="pageno"></div>
 </section>
 
 <section class="slide" data-id="bell">
   <div class="chap">第9章 量子テレポーテーション ／ 9.3 量子テレポーテーションの方法</div>
-  <h2>ステップ1　もつれたペアを共有する<small>9.3.1（p. 227）</small></h2>
+  <h2>ステップ1　ベル対を共有する<small>9.3.1（p. 227）</small></h2>
   <div class="body"><div class="tp-cols" style="--cols9:1.2fr 1fr"><div class="card"><div id="tp-bell"></div><div class="tp-eq"><span class="eq inline"><span class="frac"><span>1</span><span>√2</span></span></span>(|00⟩₁₂ + |11⟩₁₂)</div></div><div><ul class="plain"><li>q₁ に H をかけてから、q₁ を<b class="kb">制御ビット</b>、q₂ を<b class="bob">標的ビット</b>にして CNOT をかける。</li><li><b class="kb">q₁</b> はアリス、<b class="bob">q₂</b> はボブが持つ。</li></ul></div></div></div>
   <div class="pageno"></div>
 </section>
@@ -572,7 +667,6 @@ body.overview #ink,body.overview #penbar{display:none}
   <div class="door-num">3</div><div>
   <div class="door-label pop"><span class="door-book">第9章 量子テレポーテーション</span>SECTION 3</div>
   <h1 class="pop">プログラミング</h1><p class="door-lead pop">9.4（pp. 234–238）</p>
-  <div class="door-topics pop"><span>Qiskit</span><span>条件つきゲート</span></div>
   </div></div><div class="pageno"></div>
 </section>
 
@@ -630,7 +724,6 @@ print(job.result().get_counts())</code></pre></div><div><ul class="plain"><li>c[
   <div class="door-num">4</div><div>
   <div class="door-label pop"><span class="door-book">第9章 量子テレポーテーション</span>SECTION 4</div>
   <h1 class="pop">発展：量子インターネット</h1><p class="door-lead pop">9.5（pp. 239–242）</p>
-  <div class="door-topics pop"><span>分散量子計算</span><span>量子リピータ</span></div>
   </div></div><div class="pageno"></div>
 </section>
 
@@ -842,8 +935,7 @@ function stepper(root, n, show, ms = 1700) {
 
   // 目的では、手順を進めずに、再現したい状態だけを先に示す。
   const guide = $('#intro-guide'), tip = $('#intro-tip'), target = $('#intro-target');
-  const reference = $('#intro-reference'), match = $('#intro-match');
-  const correction = $('#intro-correction'), aliceName = $('#intro-alice-name');
+  const match = $('#intro-match');
   const ease = t => t * t * (3 - 2 * t);
   function portion(progress, start, end) {
     return ease(Math.max(0, Math.min(1, (progress - start) / (end - start))));
@@ -871,33 +963,51 @@ function stepper(root, n, show, ms = 1700) {
     if (phase === 'measure') measure(progress);
     if (phase === 'send') {
       bits.setAttribute('transform', 'translate(' + (452 + 296 * t) + ' 185)');
-      if (progress === 1) {
-        vector(output, Math.PI);
-        output.style.visibility = 'visible';
-        label.textContent = '補正前　q₂';
-      }
+      const received = progress === 1;
+      output.style.visibility = received ? 'visible' : 'hidden';
+      label.textContent = received ? '補正前　q₂' : 'q₂';
+      if (received) vector(output, Math.PI);
     }
     if (phase === 'correct') {
-      const rotation = portion(progress, .06, .61);
-      const compare = portion(progress, .72, 1);
+      const rotation = portion(progress, .06, .94);
       vector(output, rotation === 1 ? 0 : Math.PI * (1 + rotation));
-      results.style.opacity = correction.style.opacity = 1 - portion(progress, .60, .72);
-      // 左は過去の入力を振り返るための図。測定後のアリスの状態とは区別する。
-      reference.style.opacity = match.style.opacity = compare;
-      aliceName.textContent = compare > 0 ? 'アリス（測定前）' : 'アリス';
       label.textContent = rotation === 1 ? '出力 q₂　|φ⟩' : 'q₂';
     }
-  }
-  function finish() {
-    cancelAnimationFrame(frame);
-    draw(1);
+    if (phase === 'compare') {
+      // 比較中は両方の向きを固定し、一致を示す記号だけを強調する。
+      match.style.opacity = .45 + .55 * portion(progress, 0, .7);
+    }
   }
 
-  // タブと前後ボタンでのみ段階を切り替える。選び直すとその動きだけを再生する。
-  const durations = { goal: 2600, start: 0, share: 3200, measure: 2200, send: 1800, correct: 2900 };
+  // 末尾の状態を少し残してから、同じタブの動きだけを繰り返す。
+  let restart;
+  function cancelMotion() {
+    cancelAnimationFrame(frame);
+    clearTimeout(restart);
+  }
+  function finish() {
+    cancelMotion();
+    draw(1);
+  }
+  const durations = { goal: 2600, start: 0, share: 3200, measure: 2200, send: 1800, correct: 1800, compare: 1100 };
+  function loop() {
+    const duration = durations[phase];
+    if (!duration || reduceMotion.matches || !scene.closest('.active') || document.body.classList.contains('overview')) {
+      return draw(1);
+    }
+    const start = performance.now();
+    function tick(now) {
+      const progress = Math.min(1, Math.max(0, (now - start) / duration));
+      draw(progress);
+      if (progress < 1) frame = requestAnimationFrame(tick);
+      else if (phase === 'share') frame = requestAnimationFrame(loop);
+      else restart = setTimeout(loop, 2100);
+    }
+    tick(start);
+  }
   let current = 0;
   function select(index, animate = true) {
-    cancelAnimationFrame(frame);
+    cancelMotion();
     current = (index + phases.length) % phases.length;
     phase = phases[current].dataset.phase;
     phases.forEach((item, i) => {
@@ -907,21 +1017,15 @@ function stepper(root, n, show, ms = 1700) {
     scene.querySelectorAll('[data-frames]').forEach(group => {
       group.style.display = group.dataset.frames.split(' ').includes(phase) ? '' : 'none';
     });
-    alice.style.opacity = results.style.opacity = reference.style.opacity = 1;
+    alice.style.opacity = results.style.opacity = 1;
     q1.setAttribute('transform', 'translate(410 185)');
     q0.setAttribute('transform', phase === 'start' ? 'translate(280 185)' : 'translate(150 185)');
-    output.style.visibility = phase === 'correct' ? 'visible' : 'hidden';
-    aliceName.textContent = 'アリス';
-    label.textContent = phase === 'goal' || phase === 'start' ? '' : 'q₂';
-    const duration = durations[phase];
-    if (!animate || !duration || reduceMotion.matches || !scene.closest('.active')) return draw(1);
-    const start = performance.now();
-    function tick(now) {
-      const progress = Math.min(1, Math.max(0, (now - start) / duration));
-      draw(progress);
-      if (progress < 1) frame = requestAnimationFrame(tick);
-    }
-    tick(start);
+    const compare = phase === 'compare';
+    output.style.visibility = phase === 'correct' || compare ? 'visible' : 'hidden';
+    if (compare) vector(output, 0);
+    label.textContent = compare ? '出力 q₂　|φ⟩' : phase === 'goal' || phase === 'start' ? '' : 'q₂';
+    if (animate) loop();
+    else draw(1);
   }
   phases.forEach((button, index) => button.addEventListener('click', () => {
     button.blur();
