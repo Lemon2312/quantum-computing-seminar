@@ -266,7 +266,14 @@ button.b.playing { background:var(--blue); color:white }
 .formula [data-equation="1"] h3 { margin:0 0 8px }
 .formula [data-equation="1"] .tp-eq+h3 { margin-top:22px }
 .formula .tp-eq+h3 { margin-top:35px }
-.formula .tp-branches { font-size:32px; line-height:1.95; padding:0 }
+.formula [data-equation="2"] h3 { margin:0 0 4px; font-size:20px; line-height:1.3 }
+.formula [data-equation="2"] .tp-eq { font-size:26px; line-height:1.24; margin:0 0 9px }
+[data-gate="CX"] h3:first-child,[data-gate="H"] h3:nth-of-type(2) { background:var(--yellow) }
+.formula [data-equation="2"] h3 { width:max-content; padding:0 12px; margin-inline:auto }
+.formula [data-equation="2"] .expanded { margin-bottom:7px }
+.formula .tp-branches { font-size:25px; line-height:1.53; padding:0 }
+.tp-branches .frac { font-size:.66em; line-height:1 }
+.tp-branches .tp-sign { display:inline-block; width:22px; text-align:center }
 .operation { text-align:center; font-size:21px; color:var(--muted); font-weight:700 }
 .bits-row { display:flex; gap:10px; align-items:center; margin-bottom:22px; font-size:20px }
 .bits-row b { padding-right:10px }
@@ -311,7 +318,10 @@ button.b.playing { background:var(--blue); color:white }
 .readback { border-top:1px solid var(--border); padding-top:6px; font:23px var(--math); text-align:center }
 .run-buttons:not([hidden]) { display:flex; gap:12px }
 .run-buttons .b { font-size:19px }
-.lab p { color:var(--muted); font-size:16px }
+.lab p { color:var(--muted); font-size:15px }
+#counts-output { display:block; padding:7px 9px; color:var(--ink); font:600 19px/1.22 var(--mono); background:#edf5ff; border-left:4px solid var(--blue); overflow-wrap:anywhere }
+.lab #bars>div { padding:1px 10px }
+.lab .readback { padding-top:2px }
 
 /* ストリング図式。ベル対・ベル効果は正規化したものを使う。 */
 .net.strings { gap:10px }
@@ -344,7 +354,17 @@ button.b.playing { background:var(--blue); color:white }
 [data-id=classical] .net,[data-id=independent] .net,[data-id=distributed] .net { justify-content:flex-start; padding-top:10px }
 .network-figure .dimension { text-align:center; font-size:22px; font-weight:650; color:var(--purple); border-top:1px solid var(--border); padding-top:6px }
 [data-id=swap] .network-figure { width:810px }
-[data-id=blind] .network-figure { width:980px }
+#exchange { gap:9px }
+#exchange .b { font-size:18px; padding:8px 14px }
+.blind-layout { display:grid; grid-template-columns:58% 1fr; gap:34px; align-items:center }
+.blind-layout .card { padding:18px }
+.blind-layout svg { display:block; width:100%; font-size:23px; font-weight:650; text-anchor:middle }
+.blind-example { font-size:21px; line-height:1.5; font-weight:550 }
+.blind-example h3 { font-size:26px; color:var(--blue); margin-bottom:15px }
+.blind-example .mask-choice { margin:10px 0 18px; border-bottom:1px solid var(--border); padding-bottom:15px }
+.blind-example .mask-choice b { background:var(--yellow); padding:1px 6px }
+.blind-example output { display:block; margin:4px 0 18px; font-size:26px; font-weight:700; white-space:nowrap }
+.blind-example .b { font-size:18px }
 .duo { display:grid; grid-template-columns:1fr 1fr; gap:28px; text-align:center; font-size:23px }
 .duo h3 { font-size:25px; color:var(--blue); margin-bottom:12px }
 .duo .card+div h3 { color:var(--purple) }
@@ -472,7 +492,7 @@ body.overview #ink,body.overview #penbar{display:none}
     <ul class="agenda ag-t">
       <li class="agroup">章の構成</li>
       <li><span class="num">0</span>復習<em>量子状態とベル対</em></li>
-      <li><span class="num">1</span>量子テレポーテーションの方法<em>9.3</em></li>
+      <li><span class="num">1</span>量子テレポーテーションの方法<em>9.2–9.3</em></li>
       <li><span class="num">2</span>プログラミング<em>9.4</em></li>
       <li><span class="num">3</span>発展：量子インターネット<em>9.5</em></li>
       <li><span class="num">✓</span>まとめ・復習問題</li>
@@ -604,7 +624,7 @@ body.overview #ink,body.overview #penbar{display:none}
       <button type="button" data-phase="correct">ボブが補正する</button>
       <button type="button" data-phase="compare">初期状態と一致</button>
     </div>
-    <svg id="intro-scene" viewBox="0 0 1160 366" role="img" aria-label="アリスの量子状態をボブに移す。測定後、アリスの手元に元の状態は残らない。最初はアリスだけが入力の量子ビットを持つ。ベル対を共有した後、アリスが入力 q₀ と共有ペアの片方 q₁ を一緒に測定し、結果が01だった例。この測定でボブの q₂ は X|φ⟩ に確定する。ボブは古典通信で01を受け取ると、必要な補正が X だとわかり、q₂ に X をかける。測定前のアリスの入力と補正後のボブの出力が一致する。矢印は量子状態を表す。">
+    <svg id="intro-scene" viewBox="0 0 1160 366" role="img" aria-label="共有したベル対を使い、古典情報を送信することで量子状態を写す。測定後、アリスの手元に元の状態は残らない。最初はアリスだけが入力の量子ビットを持つ。ベル対を共有した後、アリスが入力 q₀ と共有ペアの片方 q₁ を一緒に測定し、結果が01だった例。この測定でボブの q₂ は X|φ⟩ に確定する。ボブは古典通信で01を受け取ると、必要な補正が X だとわかり、q₂ に X をかける。測定前のアリスの入力と補正後のボブの出力が一致する。矢印は量子状態を表す。">
       <defs>
         <radialGradient id="intro-glass" cx=".32" cy=".22" r=".83">
           <stop stop-color="white"/><stop offset=".72" stop-color="white" stop-opacity=".55"/><stop offset="1" stop-color="white" stop-opacity=".08"/>
@@ -650,8 +670,14 @@ body.overview #ink,body.overview #penbar{display:none}
       </g>
       <g data-frames="goal">
         <circle id="intro-empty" cx="280" cy="185" r="96" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="6 7"/>
-        <text x="617" y="146">量子状態を移す</text>
+        <text x="617" y="106">古典情報を送信することで</text>
+        <text x="617" y="145" font-size="29">量子状態を写す</text>
+        <text x="617" y="259" fill="var(--muted)" font-size="21">ベル対は共有済み</text>
         <line id="intro-guide" x1="419" y1="185" x2="816" y2="185" stroke="url(#intro-direction)" stroke-width="5" stroke-linecap="round"/>
+        <g id="goal-packet">
+          <rect x="-34" y="-20" width="68" height="40" rx="5" fill="var(--yellow)" stroke="var(--amber)" stroke-width="2"/>
+          <text y="9" font-family="var(--mono)">01</text>
+        </g>
         <path id="intro-tip" d="M-15 -12L6 0L-15 12Z" fill="var(--purple)"/>
         <g transform="translate(954 185)" class="bob">
           <circle r="96" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 7" opacity=".5"/>
@@ -667,7 +693,11 @@ body.overview #ink,body.overview #penbar{display:none}
         <path d="M496 207H788m-13 -10 13 10-13 10" stroke="var(--purple)" stroke-width="4" fill="none"/>
       </g>
       <text data-frames="start" x="954" y="194" fill="var(--muted)">量子ビットなし</text>
-      <g data-frames="share measure send correct compare" transform="translate(954 185)" class="bob">
+      <g data-frames="share" id="intro-source">
+        <rect x="406" y="69" width="420" height="248" rx="21" fill="#f5faff" stroke="var(--border)" stroke-dasharray="8 6" stroke-width="2.5"/>
+        <text x="616" y="51" fill="var(--muted)">ベル対の生成源</text>
+      </g>
+      <g id="intro-q2" data-frames="share measure send correct compare" transform="translate(954 185)" class="bob">
         <use href="#intro-sphere"/>
         <g id="intro-output"><line stroke="currentColor" stroke-width="6"/><use href="#intro-vector"/></g>
       </g>
@@ -767,7 +797,7 @@ body.overview #ink,body.overview #penbar{display:none}
       </div>
       <div class="formula">
         <div data-equation="0">
-          <h3>q₁ と q₂ のベル対</h3>
+          <h3>生成源でベル対を作る</h3>
           <div class="tp-eq">|00⟩₁₂</div>
           <div class="operation">↓　H₁</div>
           <div class="tp-eq">(|00⟩₁₂ + |10⟩₁₂) / √2</div>
@@ -783,8 +813,14 @@ body.overview #ink,body.overview #penbar{display:none}
           <div class="tp-eq">= <span class="frac"><span>a|000⟩ + a|011⟩ + b|100⟩ + b|111⟩</span><span>√2</span></span></div>
         </div>
         <div data-equation="2">
-          <h3>CNOT₀,₁ → H₀ の後の状態</h3>
-          <div class="tp-branches"><div><span class="tp-sign">&nbsp;</span> <span class="eq inline"><span class="frac"><span>1</span><span>2</span></span></span> <b>|00⟩₀₁</b> (a|0⟩₂ + b|1⟩₂)</div><div><span class="tp-sign">+</span> <span class="eq inline"><span class="frac"><span>1</span><span>2</span></span></span> <b>|01⟩₀₁</b> (a|1⟩₂ + b|0⟩₂)</div><div><span class="tp-sign">+</span> <span class="eq inline"><span class="frac"><span>1</span><span>2</span></span></span> <b>|10⟩₀₁</b> (a|0⟩₂ − b|1⟩₂)</div><div><span class="tp-sign">+</span> <span class="eq inline"><span class="frac"><span>1</span><span>2</span></span></span> <b>|11⟩₀₁</b> (a|1⟩₂ − b|0⟩₂)</div></div>
+          <h3>CNOT₀,₁ の後</h3>
+          <div class="tp-eq"><span class="frac"><span>a|000⟩ + a|011⟩ + b|110⟩ + b|101⟩</span><span>√2</span></span></div>
+          <h3>H₀ の後</h3>
+          <div class="tp-eq expanded">
+            <div>½ [ a(|0⟩ + |1⟩) ⊗ (|00⟩ + |11⟩)</div>
+            <div>　+ b(|0⟩ − |1⟩) ⊗ (|10⟩ + |01⟩) ]</div>
+          </div>
+          <div class="tp-branches"><div><span class="tp-sign">=</span> <span class="eq inline"><span class="frac"><span>1</span><span>2</span></span></span> <b>|00⟩₀₁</b> (a|0⟩₂ + b|1⟩₂)</div><div><span class="tp-sign">+</span> <span class="eq inline"><span class="frac"><span>1</span><span>2</span></span></span> <b>|01⟩₀₁</b> (a|1⟩₂ + b|0⟩₂)</div><div><span class="tp-sign">+</span> <span class="eq inline"><span class="frac"><span>1</span><span>2</span></span></span> <b>|10⟩₀₁</b> (a|0⟩₂ − b|1⟩₂)</div><div><span class="tp-sign">+</span> <span class="eq inline"><span class="frac"><span>1</span><span>2</span></span></span> <b>|11⟩₀₁</b> (a|1⟩₂ − b|0⟩₂)</div></div>
         </div>
         <div class="bits-row" role="group" aria-label="測定結果を選ぶ">
           <b>測定結果　m₀m₁</b>
@@ -841,7 +877,8 @@ body.overview #ink,body.overview #penbar{display:none}
     <div class="lab" hidden>
       <pre id="full-code" aria-label="Python コード全体"></pre>
       <div class="card">
-        <div class="lab-head"><b>Qiskit のビット列</b><span id="trials"></span></div>
+        <div class="lab-head"><b>get_counts() の出力</b><span id="trials"></span></div>
+        <samp id="counts-output" aria-label="Python の出力形式"></samp>
         <div id="bars" aria-label="ビット列ごとの回数"></div>
         <div class="readback" aria-live="polite"></div>
         <div class="read-bits" aria-label="直近の実行結果">
@@ -945,13 +982,6 @@ body.overview #ink,body.overview #penbar{display:none}
   <div class="pageno"></div>
 </section>
 
-<section class="slide" data-id="repeater">
-  <div class="chap">第9章 量子テレポーテーション ／ 9.5 発展　量子インターネット</div>
-  <h2>古典リピーターと量子リピーターの違い<small>9.5（pp. 241–242）・図9.7</small></h2>
-  <div class="body net"><div class="duo"><div class="card"><h3>古典リピーター</h3><svg viewBox="0 0 520 199" role="img" aria-label="減衰した信号を再生して次の区間へ送る"><path d="M60 116q7.5 -70.0 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M90 116q7.5 -58.099999999999994 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M120 116q7.5 -46.199999999999996 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M150 116q7.5 -34.3 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M180 116q7.5 -22.399999999999995 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M342 116q7.5 -70.0 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M372 116q7.5 -58.099999999999994 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M402 116q7.5 -46.199999999999996 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M432 116q7.5 -34.3 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M462 116q7.5 -22.399999999999995 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><rect x="218.0" y="82.0" width="116" height="68" rx="7" fill="var(--blue-l)" stroke="var(--blue)" stroke-width="2"/><text x="276" y="124" font-size="21" fill="var(--blue)">信号再生</text><text x="133" y="47" font-size="20" fill="var(--ink)">減衰</text><text x="412" y="47" font-size="20" fill="var(--ink)">再び送信</text></svg></div><div class="card"><h3>量子リピーター</h3><svg viewBox="0 0 520 199" role="img" aria-label="区間ごとに作ったもつれを中継点でつなぐ"><use href="#chip" transform="translate(52 116) scale(1)"/><use href="#atom" transform="translate(52 116) scale(1)"/><use href="#chip" transform="translate(468 116) scale(1)"/><use href="#atom" transform="translate(468 116) scale(1)"/><rect x="187.0" y="70.0" width="146" height="92" rx="7" fill="var(--purple-l)" stroke="var(--purple)" stroke-width="2"/><text x="260" y="108" font-size="21" fill="var(--purple)">もつれ</text><text x="260" y="137" font-size="21" fill="var(--purple)">交換</text><g stroke="url(#intro-link)" stroke-width="3.2" fill="none"><path d="M88 116q12.375 19 24.75 0t24.75 0t24.75 0t24.75 0"/><path d="M88 116q12.375 -19 24.75 0t24.75 0t24.75 0t24.75 0"/></g><g stroke="url(#intro-link)" stroke-width="3.2" fill="none"><path d="M333 116q12.375 19 24.75 0t24.75 0t24.75 0t24.75 0"/><path d="M333 116q12.375 -19 24.75 0t24.75 0t24.75 0t24.75 0"/></g><text x="138" y="47" font-size="20" fill="var(--ink)">短い区間</text><text x="382" y="47" font-size="20" fill="var(--ink)">短い区間</text></svg></div></div><p class="net-line">未知の量子状態は完全にはコピーできない。</p></div>
-  <div class="pageno"></div>
-</section>
-
 <section class="slide" data-id="distance">
   <div class="chap">第9章 量子テレポーテーション ／ 9.5 発展　量子インターネット</div>
   <h2>遠くの量子コンピュータをつなぐ量子リピーター<small>9.5（pp. 241–242）・図9.7</small></h2>
@@ -985,6 +1015,13 @@ body.overview #ink,body.overview #penbar{display:none}
       </svg>
     </div>
   </div><div class="pageno"></div>
+</section>
+
+<section class="slide" data-id="repeater">
+  <div class="chap">第9章 量子テレポーテーション ／ 9.5 発展　量子インターネット</div>
+  <h2>古典リピーターと量子リピーターの違い<small>9.5（pp. 241–242）・図9.7</small></h2>
+  <div class="body net"><div class="duo"><div class="card"><h3>古典リピーター</h3><svg viewBox="0 0 520 199" role="img" aria-label="減衰した信号を再生して次の区間へ送る"><path d="M60 116q7.5 -70.0 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M90 116q7.5 -58.099999999999994 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M120 116q7.5 -46.199999999999996 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M150 116q7.5 -34.3 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M180 116q7.5 -22.399999999999995 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M342 116q7.5 -70.0 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M372 116q7.5 -58.099999999999994 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M402 116q7.5 -46.199999999999996 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M432 116q7.5 -34.3 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><path d="M462 116q7.5 -22.399999999999995 15 0t15 0" stroke="var(--blue)" stroke-width="3" fill="none" /><rect x="218.0" y="82.0" width="116" height="68" rx="7" fill="var(--blue-l)" stroke="var(--blue)" stroke-width="2"/><text x="276" y="124" font-size="21" fill="var(--blue)">信号再生</text><text x="133" y="47" font-size="20" fill="var(--ink)">減衰</text><text x="412" y="47" font-size="20" fill="var(--ink)">再び送信</text></svg></div><div class="card"><h3>量子リピーター</h3><svg viewBox="0 0 520 199" role="img" aria-label="区間ごとに作ったもつれを中継点でつなぐ"><use href="#chip" transform="translate(52 116) scale(1)"/><use href="#atom" transform="translate(52 116) scale(1)"/><use href="#chip" transform="translate(468 116) scale(1)"/><use href="#atom" transform="translate(468 116) scale(1)"/><rect x="187.0" y="70.0" width="146" height="92" rx="7" fill="var(--purple-l)" stroke="var(--purple)" stroke-width="2"/><text x="260" y="108" font-size="21" fill="var(--purple)">もつれ</text><text x="260" y="137" font-size="21" fill="var(--purple)">交換</text><g stroke="url(#intro-link)" stroke-width="3.2" fill="none"><path d="M88 116q12.375 19 24.75 0t24.75 0t24.75 0t24.75 0"/><path d="M88 116q12.375 -19 24.75 0t24.75 0t24.75 0t24.75 0"/></g><g stroke="url(#intro-link)" stroke-width="3.2" fill="none"><path d="M333 116q12.375 19 24.75 0t24.75 0t24.75 0t24.75 0"/><path d="M333 116q12.375 -19 24.75 0t24.75 0t24.75 0t24.75 0"/></g><text x="138" y="47" font-size="20" fill="var(--ink)">短い区間</text><text x="382" y="47" font-size="20" fill="var(--ink)">短い区間</text></svg></div></div><p class="net-line">未知の量子状態は完全にはコピーできない。</p></div>
+  <div class="pageno"></div>
 </section>
 
 <section class="slide" data-id="exchange-principle">
@@ -1030,13 +1067,37 @@ body.overview #ink,body.overview #penbar{display:none}
 
 <section class="slide" data-id="blind">
   <div class="chap">第9章 量子テレポーテーション ／ 9.5 発展　量子インターネット</div>
-  <h2>秘匿量子計算では、計算内容を隠して依頼する<small>9.5（p. 242）【補足・教科書外】</small></h2>
-  <div class="body net">
-    <div class="card network-figure">
-      <svg viewBox="0 0 640 296" role="img" aria-label="利用者と量子サーバーがやり取りする。計算内容や結果をサーバーに明かさない方式の例"><defs><g id="padlock"><g stroke="var(--purple)" stroke-width="4"><path d="M-10 0v-9a10 10 0 0 1 20 0v9" fill="none"/><rect x="-17" y="-1" width="34" height="26" rx="4" fill="var(--purple-l)"/><path d="M0 8v8"/></g></g></defs><use href="#portrait-alice" transform="translate(26 91) scale(1.8)"/><text x="85" y="240" font-size="25" fill="var(--blue)">利用者</text><use href="#chip" transform="translate(549 146) scale(1)"/><use href="#atom" transform="translate(549 146) scale(1)"/><text x="549" y="240" font-size="23" fill="var(--purple)">量子サーバー</text><path d="M159 94H482m-10 -8l10 8-10 8" stroke="var(--blue)" stroke-width="3" fill="none" /><text x="320" y="42" font-size="22" fill="var(--blue)">量子状態と測定の指示</text><use href="#padlock" transform="translate(320 91) scale(1)"/><path d="M482 197H159l12 -9M159 197l12 9" stroke="var(--purple)" stroke-width="3" fill="none" /><use href="#padlock" transform="translate(320 194) scale(1)"/><text x="320" y="253" font-size="22" fill="var(--purple)">測定結果</text><text x="85" y="68" font-size="19" fill="var(--blue)">乱数で隠す</text></svg>
+  <h2>秘匿量子計算では測定角度をどう隠す？<small>9.5（p. 242）・方式の例は教科書外</small></h2>
+  <div class="body blind-layout">
+    <div class="card">
+      <svg viewBox="0 0 624 384" role="img" aria-label="測定型の秘匿量子計算の一例。利用者はランダムに回転した量子ビットを送り、サーバーはそれらをもつれさせる。利用者は測定ごとに角度を隠して指示し、サーバーから返った結果を手元で補正する。">
+        <use href="#portrait-alice" transform="translate(40 6) scale(1.2)"/>
+        <use href="#quantum-chip" transform="translate(545 45) scale(1.02)"/>
+        <text x="78" y="119" fill="var(--blue)" font-size="26">利用者</text>
+        <text x="545" y="119" fill="var(--purple)" font-size="23">量子サーバー</text>
+        <path d="M78 138V350M545 138V350" stroke="var(--border)" stroke-width="2" stroke-dasharray="5 6"/>
+        <text x="312" y="162" fill="var(--blue)">ランダムに回転した量子ビット</text>
+        <path d="M78 182H545m-14 -9 14 9-14 9" stroke="var(--blue)" stroke-width="3.5" fill="none"/>
+        <rect x="446" y="197" width="173" height="38" rx="5" fill="var(--purple-l)"/>
+        <text x="532" y="224" fill="var(--purple)" font-size="19">もつれを作る</text>
+        <text x="312" y="255" fill="var(--blue)">測定角度を指示　<tspan id="sent-angle"></tspan></text>
+        <path d="M78 271H543M78 277H543M531 265L545 274L531 283" stroke="var(--blue)" stroke-width="2.5" fill="none"/>
+        <text x="312" y="315" fill="var(--purple)">測定結果　<tspan id="reply-bit"></tspan></text>
+        <path d="M545 330H80M545 336H80M92 324L78 333L92 342" stroke="var(--purple)" stroke-width="2.5" fill="none"/>
+        <text x="80" y="378" fill="var(--blue)" font-size="20">結果を補正</text>
+      </svg>
     </div>
-  </div>
-  <div class="pageno"></div>
+    <div class="blind-example">
+      <h3>利用者の手元での計算</h3>
+      <p>本来の測定角度 <b>45°</b>、結果 <b>1</b> の例</p>
+      <p class="mask-choice">秘密の回転角 <b id="mask-angle"></b>　反転ビット <b id="mask-bit"></b></p>
+      <p>サーバーに伝える角度</p>
+      <output id="angle-formula" class="alice"></output>
+      <p>返ってきたビットを補正</p>
+      <output id="bit-formula" class="bob"></output>
+      <button id="change-mask" class="b tp-controls">別の乱数で試す</button>
+    </div>
+  </div><div class="pageno"></div>
 </section>
 
 <section class="slide" data-id="summary">
@@ -1175,6 +1236,11 @@ function drawQC(root, options) {
   const H = Y(n - 1) + 36;
   const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'qcs' }, $(root));
   const highlight = el('g', {}, svg);
+  // 左端の名前は配布後の持ち主。初めの2ゲートは共通の生成源内の操作。
+  const prep=el('g',{'class':'pair-preparation'},svg);
+  el('rect',{x:X(0)-31,y:Y(1)-31,width:colW+62,height:rowH+62,
+    rx:6,fill:'none',stroke:'var(--border)','stroke-dasharray':'5 4','stroke-width':2},prep);
+  text(prep,(X(0)+X(1))/2,Y(1)-39,'生成源',{'class':'owner',fill:'var(--muted)','font-size':19});
   const groups = [];
   // 同じ人が持つ連続した量子ビットを括弧でまとめる。
   for (let start = 0; start < n;) {
@@ -1253,29 +1319,6 @@ function drawQC(root, options) {
   };
 }
 
-/* ---------- 共通：ステップ再生（▶ 自動再生・◀・●●●・▶）。図の下に説明文は付けない ---------- */
-function stepper(root, n, show, ms = 1700) {
-  root = $(root);
-  root.classList.add('stpr');
-  root.innerHTML = `<button class="b" data-autoplay>▶ 自動再生</button><button class="sb">◀</button><span class="dots">${'<i></i>'.repeat(n)}</span><button class="sb">▶</button>`;
-  const [play, pv, nx] = root.querySelectorAll('button'), dots = [...root.querySelectorAll('.dots i')];
-  let k = 0, t = null;
-  const set = i => { k = (i + n) % n; dots.forEach((d, j) => d.classList.toggle('on', j <= k)); show(k); };
-  const stop = () => { clearInterval(t); t = null; play.textContent = '▶ 自動再生'; play.classList.remove('playing'); };
-  play.addEventListener('click', () => {
-    play.blur();
-    if (t) return stop();
-    play.textContent = '■ 停止'; play.classList.add('playing');
-    set(0); t = setInterval(() => set(k + 1), ms);
-  });
-  pv.addEventListener('click', () => { pv.blur(); stop(); set(k - 1); });
-  nx.addEventListener('click', () => { nx.blur(); stop(); set(k + 1); });
-  dots.forEach((d, j) => d.addEventListener('click', () => { stop(); set(j); }));
-  stoppers.push(stop);
-  set(n - 1);
-  return { set, stop };
-}
-
 // 人物図のゲートを球の中心に重ねる。座標は各図の viewBox に合わせる。
 function gateSymbols(left,right,y,scale=1){
   const span=(right-left)/scale;
@@ -1287,10 +1330,31 @@ function gateSymbols(left,right,y,scale=1){
     <g class="h-op"><rect x="-22" y="-22" width="44" height="44" fill="var(--yellow)" stroke="var(--ink)" stroke-width="2"/><text y="9" fill="var(--ink)">H</text></g>
   </g>`;
 }
+// 生成源内で H → CNOT を終えてから、もつれたまま2人に配る。
+const pairDuration=6200;
 function bellProgress(t){
   const p=(a,b)=>progressBetween(t,a,b);
-  return {h:p(.02,.34)*Math.PI/2, link:p(.47,.74),
-    hGate:p(0,.09)*(1-p(.29,.36)), cxGate:p(.36,.47)*(1-p(.68,.8))};
+  return {h:p(.03,.2)*Math.PI/2, link:p(.27,.42),
+    hGate:p(0,.06)*(1-p(.16,.22)), cxGate:p(.22,.27)*(1-p(.39,.46)),
+    source:1-p(.47,.55), travel:p(.55,.85)};
+}
+function placePair(left,right,travel,large){
+  const mix=(a,b)=>a+(b-a)*travel;
+  const x1=large?mix(520,410):mix(250,198);
+  const x2=large?mix(712,954):mix(340,441);
+  const y=large?185:mix(124,142);
+  const scale=mix(large ? .74 : .64,1);
+  for(const [node,x] of [[left,x1],[right,x2]]){
+    node.setAttribute('transform',`translate(${x} ${y}) scale(${scale})`);
+    node.style.color=travel===0?'var(--ink)':'';
+  }
+  return {x1,x2,y,scale};
+}
+function pairWave(wave,t,x1,x2,y,amplitude){
+  const span=(x2-x1)/4;
+  const height=Math.min(amplitude,span*1.35)*Math.cos(4*Math.PI*t);
+  wave.setAttribute('d',[height,-height].map(h=>
+    `M${x1} ${y}q${span/2} ${h} ${span} 0t${span} 0t${span} 0t${span} 0`).join(' '));
 }
 function showGates(group,h,cx){
   group.querySelector('.h-op').style.opacity=h;
@@ -1301,7 +1365,8 @@ function showGates(group,h,cx){
 {
   const scene = $('#intro-scene');
   const introGates = $('#intro-gates');
-  introGates.innerHTML = gateSymbols(410,954,185,1.55);
+  introGates.innerHTML = gateSymbols(520,712,185,1.25);
+  const q2=$('#intro-q2'), source=$('#intro-source'), pairLabel=$('#intro-pair-label');
   const phases = [...document.querySelectorAll('.intro-phases button')];
   const bits = $('#intro-bits'), wave = $('#intro-wave'), output = $('#intro-output');
   const label = $('#intro-bob-label');
@@ -1326,11 +1391,7 @@ function showGates(group,h,cx){
 
   // 波線は測定中も縮小する q₁ の球面から q₂ までを結ぶ。
   function drawLink(progress, scale = 1, opacity = 1) {
-    const start = 410 + 96 * scale;
-    const span = (858 - start) / 4;
-    const amp = 48 * Math.cos(progress * 4 * Math.PI);
-    wave.setAttribute('d', [amp, -amp].map(h =>
-      `M${start} 185q${span/2} ${h} ${span} 0t${span} 0t${span} 0t${span} 0`).join(' '));
+    pairWave(wave,progress,410+96*scale,858,185,48);
     wave.style.opacity = opacity;
   }
 
@@ -1370,6 +1431,9 @@ function showGates(group,h,cx){
     guide.setAttribute('x2', x);
     tip.setAttribute('transform', 'translate(' + x + ' 185)');
     guide.style.opacity = tip.style.opacity = Math.min(1, reach * 10);
+    const packet=$('#goal-packet');
+    packet.setAttribute('transform','translate('+(x-48)+' 185)');
+    packet.style.opacity=portion(progress,.44,.53)*(1-portion(progress,.78,.87));
     target.style.opacity = reveal;
     $('#intro-target-vector').setAttribute('transform', 'scale(' + reveal + ')');
   }
@@ -1378,12 +1442,21 @@ function showGates(group,h,cx){
     const t = ease(progress);
     if (phase === 'goal') goal(progress);
     if (phase === 'share') {
-      const {h,link,hGate,cxGate}=bellProgress(progress);
+      const bell=bellProgress(progress);
+      const {h,link,hGate,cxGate,travel}=bell;
+      const {x1,x2,scale}=placePair(q1,q2,travel,true);
+      source.style.opacity=bell.source;
+      label.setAttribute('x',x2);
+      label.setAttribute('y',185+148*scale);
+      label.style.fill=travel===0?'var(--ink)':'';
       showGates(introGates,hGate,cxGate);
       direction($('#intro-share-one'),(1-link)*Math.sin(h),0,(1-link)*Math.cos(h));
       direction(output,0,0,1-link);
-      drawLink(t,1,link);
-      $('#intro-pair-label').style.opacity=link;
+      pairWave(wave,t,x1+96*scale,x2-96*scale,185,48);
+      wave.style.opacity=link;
+      pairLabel.setAttribute('x',(x1+x2)/2);
+      pairLabel.setAttribute('y',85+39*travel);
+      pairLabel.style.opacity=portion(progress,.51,.59);
     }
     if (phase === 'measure') measure(progress);
     if (phase === 'send') {
@@ -1412,7 +1485,7 @@ function showGates(group,h,cx){
     cancelMotion();
     draw(1);
   }
-  const durations = { goal: 3800, start: 0, share: 3700, measure: 2200, send: 1800, correct: 1800, compare: 1100 };
+  const durations = { goal: 3800, start: 0, share: pairDuration, measure: 2200, send: 1800, correct: 1800, compare: 1100 };
   function loop() {
     const duration = durations[phase];
     if (!duration || reduceMotion.matches || !scene.closest('.active') || document.body.classList.contains('overview')) {
@@ -1442,7 +1515,10 @@ function showGates(group,h,cx){
     });
     inputVector.style.opacity = $('#intro-input-ket').style.opacity = 1;
     alice.style.opacity = results.style.opacity = 1;
-    q1.setAttribute('transform', 'translate(410 185)');
+    placePair(q1,q2,1,true);
+    label.setAttribute('x',954);
+    label.setAttribute('y',333);
+    label.style.fill='';
     q0.setAttribute('transform', phase === 'start' ? 'translate(280 185)' : 'translate(150 185)');
     const compare = phase === 'compare';
     const measured = phase === 'measure' || phase === 'send';
@@ -1492,7 +1568,7 @@ const protocolOps = [
 const accessibleCircuit = (id, options, label) => {
   const circuit = drawQC(id, options);
   circuit.svg.setAttribute('role', 'img');
-  circuit.svg.setAttribute('aria-label', label+' 補正後の q₂ の出力は |φ⟩。');
+  circuit.svg.setAttribute('aria-label', '生成源でベル対を準備してから両者に配る。'+label+' 補正後の q₂ の出力は |φ⟩。');
   return circuit;
 };
 function teleportationCircuit(id) {
@@ -1545,9 +1621,13 @@ function actors(){
       <rect x="3" y="63" width="514" height="180" rx="26" fill-opacity=".09" stroke="var(--purple)" stroke-width="2.5"/>
       <text x="315" y="150">もつれ</text>
     </g>
+    <g class="pair-source" fill="var(--muted)">
+      <rect x="192" y="58" width="206" height="152" rx="14" fill="#f5faff" stroke="var(--border)" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="293" y="39" font-size="20">生成源</text>
+    </g>
     <g class="pair"><path stroke="url(#intro-link)" fill="none" stroke-width="3"/><text x="320" y="112">ベル対</text></g>
     ${sphere(67,142,49,'alice','a0')}${sphere(198,142,49,'alice','a1')}${sphere(441,142,58,'bob','b2')}
-    <g class="share-gates">${gateSymbols(198,441,142)}</g>
+    <g class="share-gates">${gateSymbols(250,340,124,.8)}</g>
     <g class="alice-gates">${gateSymbols(67,198,142)}</g>
     <g class="meter" transform="translate(133 160)" stroke="var(--amber)" fill="none" stroke-width="4">
       <path d="M-52 0A52 52 0 0 1 52 0M-34 -34l5 5M0 -48v7M34 -34l-5 5"/>
@@ -1604,13 +1684,14 @@ function compareDiagram(panel){
   const cond=[...qc.svg.querySelectorAll('.condition')];
   find('.people').innerHTML=actors();
   const scene=find('.scene');
+  const origin=find('.pair-source'), pairName=find('.pair text'), pairLine=find('.pair path');
   const parts=Object.fromEntries(['a0','a1','b2','pair','entangled','share-gates','alice-gates','meter','needle','result','sending','packet','apply','m0','m1']
     .map(key=>[key,scene.querySelector('.'+key)]));
   const {a0,a1,b2,pair,entangled,meter,needle,result,sending,packet,apply}=parts;
   const opacity=(node,value)=>node.style.opacity=Number(value);
 
   let step,bits='01', time=0, last=0, frame=0;
-  const lengths=[3700,3100,3600,3400,2900,4000];
+  const lengths=[pairDuration,3100,3600,3400,2900,4000];
   // 送信では古典通信の二重線だけを強調し、補正ゲートは次のタブで扱う。
   const transmission=4, correctionStep=5;
   function select(k){
@@ -1618,7 +1699,7 @@ function compareDiagram(panel){
     // 回路の最終操作は補正（番号 4）。送信タブ単独ではゲートを選択しない。
     qc.set(step===transmission ? -1 : Math.min(step,4));
     const description = [
-      'q₁ と q₂ でベル対を作る。',
+      '生成源でベル対を作り、q₁ をアリスに、q₂ をボブに配る。',
       '入力 q₀ とベル対を用意する。',
       'この入力例では、CNOT で3量子ビット全体がもつれ、H の後ももつれが続く。',
       'アリスの測定結果は ' + bits + '。ボブの補正前の状態が決まる。',
@@ -1647,8 +1728,9 @@ function compareDiagram(panel){
     const rx=correcting?x*p(.05,both ? .36:.67):0;
     const rz=correcting?z*p(both ? .42:.05,.75):0;
     const done=correcting&&t>=.76;
-    const focus = ['H','CX'][Number(t>=.36)];
+    const focus = t<.22?'H':t<.46?'CX':null;
     const aliceOp = t<.46 ? 'CX' : 'H';
+    if(math && step===2) find('[data-equation="2"]').dataset.gate=aliceOp;
     const correction = both ? (t<.4 ? 'X' : 'Z') : x ? 'X' : z ? 'Z' : '';
     qc.ketOut.classList.toggle('pending',!done);
     const active = [focus, null, aliceOp, 'M', null, correction][step];
@@ -1682,8 +1764,13 @@ function compareDiagram(panel){
     const link=step===0?bell.link:step===1?1:step===2?1-cnot:0;
     opacity(pair,link);
     opacity(entangled,step===2?cnot:step===3?1-read:0);
-    const amp=14*Math.cos(4*Math.PI*t);
-    pair.querySelector('path').setAttribute('d',[amp,-amp].map(h=>'M247 142q17 '+2*h+' 34 0t34 0t34 0t34 0').join(' '));
+    const travel=step===0?bell.travel:1;
+    const pos=placePair(a1,b2,travel,false);
+    opacity(origin,step===0?bell.source:0);
+    pairWave(pairLine,t,pos.x1+49*pos.scale,pos.x2-58*pos.scale,pos.y,28);
+    pairName.setAttribute('x',(pos.x1+pos.x2)/2);
+    pairName.setAttribute('y',70+35*travel);
+    opacity(pairName,step===0?p(.51,.59):1);
     opacity(a0,step===0?0:step===1?p(0,.32):step===3?1-p(0,.28):step<3);
     opacity(a1,step===3?1-p(0,.28):step<3);
     // 入力を用意し、CNOT 後は q₀ の z 成分だけが残る。H で x 方向へ。
@@ -1756,7 +1843,7 @@ from qiskit_aer import AerSimulator
 
 qc = QuantumCircuit(3, 3)
 
-# 01　ベル対を共有
+# 01　生成源でベル対を作り、q₁ と q₂ を配る
 qc.h(1)
 qc.cx(1, 2)
 
@@ -1796,7 +1883,7 @@ print(job.result().get_counts())
   }
   const descriptions=[
     '量子ビット3個と古典ビット3個を用意',
-    'q₁ と q₂ でベル対を作る',
+    '生成源でベル対を作り、q₁ をアリスに、q₂ をボブに配る',
     'q₀ の初期状態 |0⟩ を入力にする',
     'q₀ と q₁ を測定する準備',
     'q₀ と q₁ の結果を c[0] と c[1] に保存',
@@ -1832,6 +1919,7 @@ print(job.result().get_counts())
       return;
     }
     qc.set(i-1);
+    qc.svg.querySelector('.pair-preparation').style.visibility=i?'visible':'hidden';
     qc.svg.setAttribute('aria-label','q₀・q₁ はアリス、q₂ はボブ。'+descriptions[i]+(i>=5?' 補正後の出力は |φ⟩ = |0⟩。':''));
     qc.ketOut.style.visibility=i>=5?'visible':'hidden';
     initial.classList.toggle('input-focus',i===2);
@@ -1887,6 +1975,8 @@ const simulateBatch=(()=>{
   let counts,n,bits,key;
   function render(){
     $('#trials').textContent=n+' 回';
+    const entries=labels.flatMap((label,i)=>counts[i]?[`'${label}': ${counts[i]}`]:[]);
+    $('#counts-output').textContent='{'+entries.join(', ')+'}';
     Array.from(bars.children).forEach((row,i)=>{
       row.classList.toggle('recent',key===labels[i]);
       row.querySelector('i').style.width=(n?100*counts[i]/n:0)+'%';
@@ -1916,17 +2006,60 @@ const simulateBatch=(()=>{
 
 /* 量子もつれ交換 */
 {
-  const swap=stepper('#exchange',4,i=>{
-    $('.near').style.opacity=i<2?1:0;
-    $('.joint').style.opacity=i===1?1:0;
-    $('.far').style.opacity=i>=2?1:0;
-    $('.swap-x').style.opacity=i===3?1:0;
-    $('#distant-state').textContent=i===3?'|Φ⁺⟩':'|Ψ⁺⟩';
-  },3100);
-  const button=$('#exchange [data-autoplay]');
-  button.removeAttribute('data-autoplay');
-  onEnter.swap=()=>{if(!reduced.matches) button.click(); else swap.set(3)};
-  addEventListener('beforeprint',()=>{swap.stop();swap.set(3)});
+  const controls=$('#exchange');
+  const stages=['ベル対','ベル測定','結果を通知','補正'];
+  controls.classList.add('stpr');
+  controls.innerHTML='<button class="sb" aria-label="前の段階">◀</button>'+
+    stages.map(label=>`<button class="b">${label}</button>`).join('')+
+    '<button class="sb" aria-label="次の段階">▶</button>';
+  const buttons=[...controls.querySelectorAll('button')];
+  let step=0;
+  function show(i){
+    step=(i+stages.length)%stages.length;
+    buttons.forEach((button,j)=>{
+      if(button.classList.contains('b')){
+        button.classList.toggle('playing',j===step+1);
+        button.setAttribute('aria-pressed',j===step+1);
+      }
+    });
+    $('.near').style.opacity=step<2?1:0;
+    $('.joint').style.opacity=step===1?1:0;
+    $('.far').style.opacity=step>=2?1:0;
+    $('.swap-x').style.opacity=step===3?1:0;
+    $('#distant-state').textContent=step===3?'|Φ⁺⟩':'|Ψ⁺⟩';
+  }
+  buttons.forEach((button,j)=>button.onclick=()=>{
+    button.blur();
+    show(j===0?step-1:j===buttons.length-1?step+1:j-1);
+  });
+  show(0);
+  onEnter.swap=()=>show(0);
+  let prior=0;
+  addEventListener('beforeprint',()=>{prior=step;show(3)});
+  addEventListener('afterprint',()=>show(prior));
+}
+
+/* 測定型の秘匿量子計算（UBQC）の1回分。補正した結果が 1 の場合。 */
+{
+  const masks=[[90,1],[45,0],[0,1],[180,0]];
+  let index=0;
+  function showMask(){
+    const [theta,r]=masks[index];
+    const angle=(45+theta+180*r)%360;
+    const reply=1^r;
+    $('#mask-angle').textContent=theta+'°';
+    $('#mask-bit').textContent=r;
+    $('#sent-angle').textContent=angle+'°';
+    $('#reply-bit').textContent=reply;
+    $('#angle-formula').textContent=`45° + ${theta}° + 180° × ${r} = ${angle}°`;
+    $('#bit-formula').textContent=`${reply} ⊕ ${r} = ${reply^r}`;
+  }
+  $('#change-mask').onclick=e=>{
+    e.currentTarget.blur();
+    index=(index+1)%masks.length;
+    showMask();
+  };
+  showMask();
 }
 
 /* 2つの図式を同時に伸ばす。元の線を端から順にたどり、対応する位置を動かす。 */
