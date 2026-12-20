@@ -421,19 +421,8 @@ body.overview #ink,body.overview #penbar{display:none}
         <text x="170" y="339" class="intro-small">元の |φ⟩ は残らない</text>
       </g>
       <g data-frames="2">
-        <text x="580" y="118">アリスの操作</text>
-        <g transform="translate(580 185)" stroke="var(--ink)" stroke-width="2.5" fill="white">
-          <rect id="intro-gate" x="-113" y="-54" width="56" height="108" rx="5" stroke="var(--accent)" stroke-width="1.5" fill="var(--blue-l)"/>
-          <path d="M-180 -25H85 M-180 25H85 M-85 -25V25" fill="none"/>
-          <circle cx="-85" cy="-25" r="5" fill="var(--ink)"/><circle cx="-85" cy="25" r="15"/>
-          <path d="M-85 10V40 M-100 25H-70"/><rect x="-20" y="-45" width="40" height="40" rx="3"/>
-          <g fill="var(--yellow)">
-            <rect x="85" y="-45" width="40" height="40" rx="3"/><rect x="85" y="5" width="40" height="40" rx="3"/>
-          </g>
-          <path d="M93 -17a12 12 0 0 1 24 0M105 -17l9 -17 M93 33a12 12 0 0 1 24 0M105 33l9 -17" fill="none"/>
-        </g>
-        <text x="369" y="167">q₀</text><text x="369" y="217">q₁</text><text x="580" y="168">H</text>
-        <text x="580" y="285" class="intro-small">CNOT → H → 測定</text>
+        <text x="580" y="164" fill="var(--blue)">q₀ と q₁ を一緒に測定</text>
+        <text x="580" y="218">測定結果は古典情報の2ビット</text>
       </g>
       <g data-frames="34">
         <text x="580" y="112" fill="#874700">古典通信（2ビット）</text>
@@ -807,7 +796,7 @@ function stepper(root, n, show, ms = 1700) {
   const phases = [...document.querySelectorAll('.intro-phases button')];
   const bits = $('#intro-bits'), wave = $('#intro-wave'), output = $('#intro-output');
   const label = $('#intro-bob-label');
-  const results = $('#intro-results'), gate = $('#intro-gate');
+  const results = $('#intro-results');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let frame, phase;
 
@@ -831,19 +820,12 @@ function stepper(root, n, show, ms = 1700) {
       wave.setAttribute('d', [a, -a].map(h =>
         'M415 185q60 ' + 2*h + ' 120 0t120 0t120 0t120 0').join(' '));
     }
-    if (phase === 2) {
-      const index = Math.min(2, Math.floor(progress * 3));
-      gate.setAttribute('x', [-113, -28, 77][index]);
-      gate.setAttribute('height', index === 1 ? 58 : 108);
-      gate.setAttribute('fill', index === 2 ? 'var(--yellow)' : 'var(--blue-l)');
-      gate.setAttribute('stroke', index === 2 ? 'var(--amber)' : 'var(--accent)');
-    }
-    results.style.opacity = phase === 2 ? Math.min(1, Math.max(0, (progress - .67) * 5)) : 1;
+    results.style.opacity = phase === 2 ? t : 1;
     if (phase === 3) bits.setAttribute('transform', 'translate(' + (375 + 380 * t) + ' 185)');
     const received = phase === 3 && t === 1;
     output.style.visibility = received || phase === 4 ? 'visible' : 'hidden';
     if (phase === 4 || received) vector(output, phase === 4 ? Math.PI * (1 + t) : Math.PI);
-    label.textContent = phase <= 1 ? '' : phase === 2 && progress < .67 ? 'ペアの片方 q₂' : received ? '補正前　X|φ⟩' :
+    label.textContent = phase <= 1 ? '' : received ? '補正前　X|φ⟩' :
       phase === 4 ? (t === 1 ? '出力 q₂　|φ⟩' : 'X で補正中') : 'q₂　結果を待つ';
   }
   function finish() {
@@ -862,7 +844,7 @@ function stepper(root, n, show, ms = 1700) {
     });
     if (step === 0 || reduceMotion.matches || !scene.closest('.active')) return draw(1);
     const start = performance.now();
-    const duration = [0, 3200, 2450, 1800, 1400][step];
+    const duration = [0, 3200, 800, 1800, 1400][step];
     function animate(now) {
       const progress = Math.min(1, Math.max(0, (now - start) / duration));
       draw(progress);
