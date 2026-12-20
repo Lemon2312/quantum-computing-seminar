@@ -769,7 +769,7 @@ body.overview #ink,body.overview #penbar{display:none}
 
 <section class="slide" data-id="classical">
   <div class="chap">第9章 量子テレポーテーション ／ 9.5 発展　量子インターネット</div>
-  <h2>古典分散計算では、問題を分けて同時に解く<small>9.5（p. 239）・図9.4</small></h2>
+  <h2>古典コンピュータによる分散計算<small>9.5（p. 239）・図9.4</small></h2>
   <div class="body net"><div class="tp-cols" style="--cols9:1.55fr 1fr"><div class="card"><svg viewBox="0 0 646 365" role="img" aria-label="問題をA、B、Cに分け、別々に処理して結果を集める"><defs>
   <g id="chip" stroke="var(--blue)" stroke-width="2.4">
     <path d="M-36 -16h72M-36 0h72M-36 16h72M-16 -36v72M0 -36v72M16 -36v72"/>
@@ -779,14 +779,66 @@ body.overview #ink,body.overview #penbar{display:none}
     <ellipse rx="22" ry="8"/><ellipse rx="22" ry="8" transform="rotate(60)"/><ellipse rx="22" ry="8" transform="rotate(-60)"/>
     <circle r="3" fill="var(--purple)"/>
   </g>
-</defs><text x="83" y="36" font-size="22" fill="var(--ink)">問題を分割</text><text x="327" y="36" font-size="22" fill="var(--ink)">3台で並列処理</text><text x="566" y="36" font-size="22" fill="var(--ink)">結果を統合</text><rect x="41.0" y="142.0" width="86" height="38" rx="7" fill="var(--blue-l)" stroke="var(--blue)" stroke-width="2"/><text x="84" y="168" font-size="23" fill="var(--blue)">A</text><path d="M127 161H155L212 100H285m-10 -7l10 7-10 7" stroke="var(--blue)" stroke-width="3" fill="none" /><use href="#chip" transform="translate(327 100) scale(1)"/><text x="327" y="106" font-size="17" fill="var(--blue)">CPU</text><path d="M369 100H407L478 161H505m-10 -7l10 7-10 7" stroke="var(--blue)" stroke-width="3" fill="none" /><rect x="516.0" y="142.0" width="92" height="38" rx="7" fill="var(--blue-l)" stroke="var(--blue)" stroke-width="2"/><text x="562" y="168" font-size="19" fill="var(--blue)">結果 A</text><rect x="41.0" y="184.0" width="86" height="38" rx="7" fill="var(--purple-l)" stroke="var(--purple)" stroke-width="2"/><text x="84" y="210" font-size="23" fill="var(--purple)">B</text><path d="M127 203H155L212 203H285m-10 -7l10 7-10 7" stroke="var(--purple)" stroke-width="3" fill="none" /><use href="#chip" transform="translate(327 203) scale(1)"/><text x="327" y="209" font-size="17" fill="var(--blue)">CPU</text><path d="M369 203H407L478 203H505m-10 -7l10 7-10 7" stroke="var(--purple)" stroke-width="3" fill="none" /><rect x="516.0" y="184.0" width="92" height="38" rx="7" fill="var(--purple-l)" stroke="var(--purple)" stroke-width="2"/><text x="562" y="210" font-size="19" fill="var(--purple)">結果 B</text><rect x="41.0" y="226.0" width="86" height="38" rx="7" fill="var(--yellow)" stroke="var(--amber)" stroke-width="2"/><text x="84" y="252" font-size="23" fill="var(--amber)">C</text><path d="M127 245H155L212 306H285m-10 -7l10 7-10 7" stroke="var(--amber)" stroke-width="3" fill="none" /><use href="#chip" transform="translate(327 306) scale(1)"/><text x="327" y="312" font-size="17" fill="var(--blue)">CPU</text><path d="M369 306H407L478 245H505m-10 -7l10 7-10 7" stroke="var(--amber)" stroke-width="3" fill="none" /><rect x="516.0" y="226.0" width="92" height="38" rx="7" fill="var(--yellow)" stroke="var(--amber)" stroke-width="2"/><text x="562" y="252" font-size="19" fill="var(--amber)">結果 C</text></svg></div><ul class="plain"><li>問題を独立に解ける部分に分ける。</li><li>各装置の計算結果をまとめる。</li></ul></div></div>
+  <g id="quantum-chip"><use href="#chip"/><use href="#atom"/></g>
+</defs>
+    <text x="83" y="36" font-size="22" fill="var(--ink)">問題を分割</text><text x="327" y="36" font-size="22" fill="var(--ink)">3台で並列処理</text><text x="566" y="36" font-size="22" fill="var(--ink)">結果を統合</text><rect x="41.0" y="142.0" width="86" height="38" rx="7" fill="var(--blue-l)" stroke="var(--blue)" stroke-width="2"/><text x="84" y="168" font-size="23" fill="var(--blue)">A</text><path d="M127 161H155L212 100H285m-10 -7l10 7-10 7" stroke="var(--blue)" stroke-width="3" fill="none" />
+    <use href="#chip" transform="translate(327 100) scale(1)"/><text x="327" y="106" font-size="17" fill="var(--blue)">CPU</text><path d="M369 100H407L478 161H505m-10 -7l10 7-10 7" stroke="var(--blue)" stroke-width="3" fill="none" /><rect x="516.0" y="142.0" width="92" height="38" rx="7" fill="var(--blue-l)" stroke="var(--blue)" stroke-width="2"/><text x="562" y="168" font-size="19" fill="var(--blue)">結果 A</text><rect x="41.0" y="184.0" width="86" height="38" rx="7" fill="var(--purple-l)" stroke="var(--purple)" stroke-width="2"/><text x="84" y="210" font-size="23" fill="var(--purple)">B</text><path d="M127 203H155L212 203H285m-10 -7l10 7-10 7" stroke="var(--purple)" stroke-width="3" fill="none" />
+    <use href="#chip" transform="translate(327 203) scale(1)"/><text x="327" y="209" font-size="17" fill="var(--blue)">CPU</text><path d="M369 203H407L478 203H505m-10 -7l10 7-10 7" stroke="var(--purple)" stroke-width="3" fill="none" /><rect x="516.0" y="184.0" width="92" height="38" rx="7" fill="var(--purple-l)" stroke="var(--purple)" stroke-width="2"/><text x="562" y="210" font-size="19" fill="var(--purple)">結果 B</text><rect x="41.0" y="226.0" width="86" height="38" rx="7" fill="var(--yellow)" stroke="var(--amber)" stroke-width="2"/><text x="84" y="252" font-size="23" fill="var(--amber)">C</text><path d="M127 245H155L212 306H285m-10 -7l10 7-10 7" stroke="var(--amber)" stroke-width="3" fill="none" />
+    <use href="#chip" transform="translate(327 306) scale(1)"/><text x="327" y="312" font-size="17" fill="var(--blue)">CPU</text><path d="M369 306H407L478 245H505m-10 -7l10 7-10 7" stroke="var(--amber)" stroke-width="3" fill="none" /><rect x="516.0" y="226.0" width="92" height="38" rx="7" fill="var(--yellow)" stroke="var(--amber)" stroke-width="2"/><text x="562" y="252" font-size="19" fill="var(--amber)">結果 C</text></svg></div><ul class="plain"><li>問題を A・B・C に分け、3台で同時に解く。</li><li>3台の結果をまとめて、全体の答えを得る。</li></ul></div></div>
+  <div class="pageno"></div>
+</section>
+
+<section class="slide" data-id="independent">
+  <div class="chap">第9章 量子テレポーテーション ／ 9.5 発展　量子インターネット</div>
+  <h2>量子コンピュータによる独立した計算<small>9.5（p. 240）・図9.5</small></h2>
+  <div class="body net"><div class="tp-cols" style="--cols9:1.55fr 1fr"><div class="card"><svg viewBox="0 0 646 365" role="img" aria-label="3台の量子コンピュータが、もつれを共有せずにA、B、Cをそれぞれ計算する">
+    <text x="83" y="36" font-size="22" fill="var(--ink)">問題を分割</text><text x="327" y="36" font-size="22" fill="var(--ink)">3台が独立に計算</text><text x="566" y="36" font-size="22" fill="var(--ink)">結果を統合</text><rect x="41.0" y="142.0" width="86" height="38" rx="7" fill="var(--blue-l)" stroke="var(--blue)" stroke-width="2"/><text x="84" y="168" font-size="23" fill="var(--blue)">A</text><path d="M127 161H155L212 100H285m-10 -7l10 7-10 7" stroke="var(--blue)" stroke-width="3" fill="none" />
+    <use href="#quantum-chip" x="327" y="100"/><path d="M369 100H407L478 161H505m-10 -7l10 7-10 7" stroke="var(--blue)" stroke-width="3" fill="none" /><rect x="516.0" y="142.0" width="92" height="38" rx="7" fill="var(--blue-l)" stroke="var(--blue)" stroke-width="2"/><text x="562" y="168" font-size="19" fill="var(--blue)">結果 A</text><rect x="41.0" y="184.0" width="86" height="38" rx="7" fill="var(--purple-l)" stroke="var(--purple)" stroke-width="2"/><text x="84" y="210" font-size="23" fill="var(--purple)">B</text><path d="M127 203H155L212 203H285m-10 -7l10 7-10 7" stroke="var(--purple)" stroke-width="3" fill="none" />
+    <use href="#quantum-chip" x="327" y="203"/><path d="M369 203H407L478 203H505m-10 -7l10 7-10 7" stroke="var(--purple)" stroke-width="3" fill="none" /><rect x="516.0" y="184.0" width="92" height="38" rx="7" fill="var(--purple-l)" stroke="var(--purple)" stroke-width="2"/><text x="562" y="210" font-size="19" fill="var(--purple)">結果 B</text><rect x="41.0" y="226.0" width="86" height="38" rx="7" fill="var(--yellow)" stroke="var(--amber)" stroke-width="2"/><text x="84" y="252" font-size="23" fill="var(--amber)">C</text><path d="M127 245H155L212 306H285m-10 -7l10 7-10 7" stroke="var(--amber)" stroke-width="3" fill="none" />
+    <use href="#quantum-chip" x="327" y="306"/><path d="M369 306H407L478 245H505m-10 -7l10 7-10 7" stroke="var(--amber)" stroke-width="3" fill="none" /><rect x="516.0" y="226.0" width="92" height="38" rx="7" fill="var(--yellow)" stroke="var(--amber)" stroke-width="2"/><text x="562" y="252" font-size="19" fill="var(--amber)">結果 C</text></svg></div><ul class="plain">
+      <li>3台の量子コンピュータが A・B・C を別々に解く。</li>
+      <li>装置間で<b class="bob">もつれを共有しない</b>。</li>
+      <li>各装置が n 量子ビットなら、<br>1台の状態ベクトルは <b class="bob">2<sup>n</sup> 次元</b>。</li>
+    </ul></div></div>
   <div class="pageno"></div>
 </section>
 
 <section class="slide" data-id="distributed">
   <div class="chap">第9章 量子テレポーテーション ／ 9.5 発展　量子インターネット</div>
-  <h2>分散量子計算では、離れた装置を1台として使う<small>9.5（pp. 239–241）・図9.5、9.6</small></h2>
-  <div class="body net"><div class="duo"><div class="card"><h3>3台が独立に計算</h3><svg viewBox="0 0 520 230" role="img" aria-label="独立な3台の量子コンピュータ"><use href="#chip" transform="translate(88 104) scale(1)"/><use href="#atom" transform="translate(88 104) scale(1)"/><text x="88" y="176" font-size="18" fill="var(--purple)">n 量子ビット</text><use href="#chip" transform="translate(260 104) scale(1)"/><use href="#atom" transform="translate(260 104) scale(1)"/><text x="260" y="176" font-size="18" fill="var(--purple)">n 量子ビット</text><use href="#chip" transform="translate(432 104) scale(1)"/><use href="#atom" transform="translate(432 104) scale(1)"/><text x="432" y="176" font-size="18" fill="var(--purple)">n 量子ビット</text><text x="88" y="45" font-size="21" fill="var(--blue)">A</text><text x="260" y="45" font-size="21" fill="var(--blue)">B</text><text x="432" y="45" font-size="21" fill="var(--blue)">C</text></svg><p>各装置の状態は <b>2<sup>n</sup></b> 次元</p></div><div class="card"><h3>3台でもつれを共有して計算</h3><svg viewBox="0 0 520 230" role="img" aria-label="もつれを共有し、3n量子ビットを一体として扱う"><rect x="8.0" y="7.5" width="504" height="215" rx="7" fill="var(--purple-l)" stroke="var(--purple)" stroke-width="2"/><g stroke="url(#intro-link)" stroke-width="3.2" fill="none"><path d="M124 104q12.5 19 25.0 0t25.0 0t25.0 0t25.0 0"/><path d="M124 104q12.5 -19 25.0 0t25.0 0t25.0 0t25.0 0"/></g><g stroke="url(#intro-link)" stroke-width="3.2" fill="none"><path d="M296 104q12.5 19 25.0 0t25.0 0t25.0 0t25.0 0"/><path d="M296 104q12.5 -19 25.0 0t25.0 0t25.0 0t25.0 0"/></g><use href="#chip" transform="translate(88 104) scale(1)"/><use href="#atom" transform="translate(88 104) scale(1)"/><text x="88" y="176" font-size="18" fill="var(--purple)">n 量子ビット</text><use href="#chip" transform="translate(260 104) scale(1)"/><use href="#atom" transform="translate(260 104) scale(1)"/><text x="260" y="176" font-size="18" fill="var(--purple)">n 量子ビット</text><use href="#chip" transform="translate(432 104) scale(1)"/><use href="#atom" transform="translate(432 104) scale(1)"/><text x="432" y="176" font-size="18" fill="var(--purple)">n 量子ビット</text><text x="260" y="46" font-size="21" fill="var(--purple)">合わせて 3n 量子ビット</text></svg><p>全体の状態は <b>2<sup>3n</sup></b> 次元</p></div></div></div>
+  <h2>分散量子計算<small>9.5（pp. 240–241）・図9.6</small></h2>
+  <div class="body net"><div class="tp-cols" style="--cols9:1.55fr 1fr">
+    <div class="card">
+      <svg viewBox="0 0 646 365" role="img" aria-label="3台の量子コンピュータがもつれを共有し、1つの問題を一体として計算する">
+        <g font-size="22" fill="var(--ink)">
+          <text x="84" y="36">1つの問題</text>
+          <text x="327" y="36">3台で1つの計算</text>
+          <text x="562" y="36">計算結果</text>
+        </g>
+        <rect x="216" y="55" width="222" height="296" rx="12" stroke="var(--purple)" fill="var(--purple-l)" stroke-width="2"/>
+        <rect x="29" y="169" width="110" height="68" rx="7" fill="var(--blue-l)" stroke="var(--blue)" stroke-width="2"/>
+        <text x="84" y="211" font-size="23" fill="var(--blue)">入力</text>
+        <path d="M139 203H206m-11 -8l11 8-11 8 M438 203H497m-11 -8l11 8-11 8" stroke-width="3" fill="none" stroke="var(--blue)"/>
+        <rect x="507" y="169" width="110" height="68" rx="7" fill="var(--blue-l)" stroke="var(--blue)" stroke-width="2"/>
+        <text x="562" y="211" font-size="23" fill="var(--blue)">出力</text>
+        <g stroke="var(--purple)" stroke-width="3" fill="none">
+          <path d="M327 136q-19 7.75 0 15.5t0 15.5 M327 136q19 7.75 0 15.5t0 15.5"/>
+          <path d="M327 239q-19 7.75 0 15.5t0 15.5 M327 239q19 7.75 0 15.5t0 15.5"/>
+        </g>
+        <use href="#quantum-chip" x="327" y="100"/>
+        <use href="#quantum-chip" x="327" y="203"/>
+        <use href="#quantum-chip" x="327" y="306"/>
+        <g fill="var(--purple)" font-size="19">
+          <text x="385" y="158">もつれ</text>
+          <text x="385" y="261">もつれ</text>
+        </g>
+      </svg>
+    </div>
+    <ul class="plain">
+      <li>3台が<b class="bob">もつれを共有</b>し、1つの量子回路を実行する。</li>
+      <li>各装置が n 量子ビットなら、<br>合わせて <b class="bob">3n 量子ビット</b>。</li>
+      <li>全体の状態ベクトルは <b class="bob">2<sup>3n</sup> 次元</b>。</li>
+    </ul>
+  </div></div>
   <div class="pageno"></div>
 </section>
 
