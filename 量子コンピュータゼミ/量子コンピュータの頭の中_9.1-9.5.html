@@ -215,21 +215,22 @@ button.b.playing { background:var(--blue); color:white }
 /* 導入：入力と出力を同じ縮尺のブロッホ球で示す */
 .intro-body { display:grid; align-content:center; gap:16px }
 .intro-phases {
-  display:grid; grid-template-columns:repeat(5,1fr); gap:4px;
+  display:grid; grid-template-columns:110px 154px 1fr 1fr 192px 1fr; gap:4px;
   padding:0; counter-reset:phase -1; border-bottom:1px solid var(--border);
 }
 .intro-phases button {
   counter-increment:phase; padding:13px 4px; font-size:20px; font-weight:650;
   border:0; background:#ffffffa8; white-space:nowrap;
 }
+.intro-phases button:first-child { counter-increment:none }
 .intro-phases button:hover { background:var(--blue-l) }
-.intro-phases button::before { content:counter(phase,decimal-leading-zero); color:var(--blue); font:700 18px var(--mono); margin-right:12px }
+.intro-phases button:not(:first-child)::before { content:counter(phase,decimal-leading-zero); color:var(--blue); font:700 18px var(--mono); margin-right:12px }
 .intro-phases [aria-current] { background:var(--blue-l); box-shadow:inset 0 -4px var(--blue) }
-.intro-phases [aria-current]:nth-child(n+3) { background:var(--yellow); box-shadow:inset 0 -4px var(--amber) }
+.intro-phases [aria-current]:nth-child(n+4) { background:var(--yellow); box-shadow:inset 0 -4px var(--amber) }
 #intro-scene { display:block; width:100%; fill:var(--ink); font-size:25px; font-weight:650; text-anchor:middle }
 #intro-scene .intro-name { font-size:29px; font-weight:800 }
 #intro-scene .intro-digit { font:700 48px var(--mono) }
-#intro-controls .dots { display:none }
+#intro-controls .sb { width:56px; height:42px }
 
 /* プログラム、まとめ、復習問題 */
 .tp-code { margin:0; font:20px/1.7 var(--mono); white-space:pre }
@@ -344,16 +345,17 @@ body.overview #ink,body.overview #penbar{display:none}
 
 <section class="slide" data-id="intro">
   <div class="chap">第9章 量子テレポーテーション ／ 9.3 量子テレポーテーションの方法</div>
-  <h2>アリスからボブへ量子状態を移す<small>9.3（pp. 226–233）</small></h2>
+  <h2>アリスの初期状態をボブの手元に再現する<small>9.3（pp. 226–233）</small></h2>
   <div class="body intro-body">
     <div class="intro-phases" role="group" aria-label="アニメーションの段階">
-      <button type="button">初期状態</button>
-      <button type="button">もつれを共有する</button>
-      <button type="button">アリスが測定する</button>
-      <button type="button">2ビットを送る</button>
-      <button type="button">ボブが補正する</button>
+      <button type="button" data-phase="goal">目的</button>
+      <button type="button" data-phase="start">初期状態</button>
+      <button type="button" data-phase="share">もつれを共有する</button>
+      <button type="button" data-phase="measure">アリスが測定する</button>
+      <button type="button" data-phase="send">2ビットを送る</button>
+      <button type="button" data-phase="correct">ボブが補正する</button>
     </div>
-    <svg id="intro-scene" viewBox="0 0 1160 366" role="img" aria-label="最初はアリスだけが入力の量子ビットを持つ。もつれを共有した後、アリスが入力 q₀ と共有ペアの片方 q₁ を一緒に測定し、結果が01だった例。ボブは古典通信で01を受け取り、Xで補正して元の状態を得る。矢印は量子状態を表す。">
+    <svg id="intro-scene" viewBox="0 0 1160 366" role="img" aria-label="目標はアリスの初期状態をボブの量子ビットに再現すること。最初はアリスだけが入力の量子ビットを持つ。もつれを共有した後、アリスが入力 q₀ と共有ペアの片方 q₁ を一緒に測定し、結果が01だった例。ボブは古典通信で01を受け取り、Xで補正する。測定前のアリスの入力と補正後のボブの出力が一致する。矢印は量子状態を表す。">
       <defs>
         <radialGradient id="intro-glass" cx=".32" cy=".22" r=".83">
           <stop stop-color="white"/><stop offset=".72" stop-color="white" stop-opacity=".55"/><stop offset="1" stop-color="white" stop-opacity=".08"/>
@@ -372,31 +374,56 @@ body.overview #ink,body.overview #penbar{display:none}
         <g id="intro-vector" fill="currentColor">
           <path d="M0 0L-17 -9V9Z"/>
         </g>
+        <linearGradient id="intro-direction" href="#intro-link" gradientUnits="userSpaceOnUse" x1="419" x2="816"/>
+        <linearGradient id="intro-equals" href="#intro-link" gradientUnits="userSpaceOnUse" x1="573" x2="661"/>
+        <g id="intro-state"><line stroke="currentColor" stroke-width="6"/><use href="#intro-vector"/></g>
       </defs>
-      <text class="intro-name" x="280" y="38" fill="var(--blue)">アリス</text>
+      <text id="intro-alice-name" class="intro-name" x="280" y="38" fill="var(--blue)">アリス</text>
       <text class="intro-name" x="954" y="38" fill="var(--purple)">ボブ</text>
-      <text data-frames="0" x="954" y="194" fill="var(--muted)">量子ビットなし</text>
-      <g data-frames="1234" transform="translate(954 185)" class="bob">
+      <g id="intro-reference" data-frames="goal correct" transform="translate(280 185)" class="alice">
+        <use href="#intro-sphere"/>
+        <use href="#intro-state"/>
+        <text y="148" fill="currentColor">初期状態 q₀　|φ⟩</text>
+      </g>
+      <g data-frames="goal">
+        <text x="617" y="146">同じ状態を再現</text>
+        <line id="intro-guide" x1="419" y1="185" x2="816" y2="185" stroke="url(#intro-direction)" stroke-width="5" stroke-linecap="round"/>
+        <path id="intro-tip" d="M-15 -12L6 0L-15 12Z" fill="var(--purple)"/>
+        <g transform="translate(954 185)" class="bob">
+          <circle r="96" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 7" opacity=".5"/>
+          <g id="intro-target">
+            <use href="#intro-sphere"/>
+            <use id="intro-target-vector" href="#intro-state"/>
+          </g>
+          <text y="148" fill="currentColor">目標 q₂　|φ⟩</text>
+        </g>
+      </g>
+      <g id="intro-match" data-frames="correct">
+        <path d="M573 146H661 M573 176H661" stroke="url(#intro-equals)" stroke-width="10" stroke-linecap="round"/>
+        <text x="617" y="237" font-size="30">初期状態と一致</text>
+      </g>
+      <text data-frames="start" x="954" y="194" fill="var(--muted)">量子ビットなし</text>
+      <g data-frames="share measure send correct" transform="translate(954 185)" class="bob">
         <use href="#intro-sphere"/>
         <g id="intro-output"><line stroke="currentColor" stroke-width="6"/><use href="#intro-vector"/></g>
       </g>
       <text id="intro-bob-label" x="954" y="333" fill="var(--purple)"></text>
-      <g id="intro-alice" data-frames="012" class="alice">
+      <g id="intro-alice" data-frames="start share measure" class="alice">
         <g id="intro-q0">
           <use href="#intro-sphere"/>
-          <g id="intro-input"><line stroke="currentColor" stroke-width="6"/><use href="#intro-vector"/></g>
+          <use id="intro-input" href="#intro-state"/>
           <text y="148" fill="currentColor">q₀　|φ⟩</text>
         </g>
-        <g id="intro-q1" data-frames="12" transform="translate(410 185)">
+        <g id="intro-q1" data-frames="share measure" transform="translate(410 185)">
           <use href="#intro-sphere"/>
           <text y="148" fill="currentColor">q₁</text>
         </g>
       </g>
-      <g data-frames="1">
+      <g data-frames="share">
         <path id="intro-wave" stroke="url(#intro-link)" stroke-width="3" fill="none"/>
         <text x="682" y="130">量子もつれ</text>
       </g>
-      <g id="intro-meter" data-frames="2" stroke="var(--amber)" fill="none">
+      <g id="intro-meter" data-frames="measure" stroke="var(--amber)" fill="none">
         <rect x="26" y="62" width="508" height="246" rx="18" stroke-width="3" fill="#ffdc58" fill-opacity=".11"/>
         <g transform="translate(280 207)" stroke-linecap="round">
           <path d="M-57 0A57 57 0 0 1 57 0" stroke-width="6"/>
@@ -406,7 +433,7 @@ body.overview #ink,body.overview #penbar{display:none}
         </g>
         <text x="280" y="255" stroke="none" fill="#874700">測定中</text>
       </g>
-      <g id="intro-results" data-frames="234" transform="translate(280 185)">
+      <g id="intro-results" data-frames="measure send correct" transform="translate(280 185)">
         <g fill="var(--yellow)" stroke="var(--amber)" stroke-width="2">
           <rect x="-96" y="-44" width="88" height="88" rx="7"/>
           <rect x="8" y="-44" width="88" height="88" rx="7"/>
@@ -415,7 +442,7 @@ body.overview #ink,body.overview #penbar{display:none}
         <text class="intro-digit" x="52" y="17">1</text>
         <text y="105" fill="var(--blue)">測定結果の例</text>
       </g>
-      <g data-frames="3">
+      <g data-frames="send">
         <path d="M406 181H805 M406 189H805" fill="none" stroke="var(--amber)" stroke-width="2.5"/>
         <path d="M802 173L826 185L802 197Z" fill="var(--amber)"/>
         <g id="intro-bits">
@@ -423,12 +450,15 @@ body.overview #ink,body.overview #penbar{display:none}
           <text y="10" style="font:700 30px var(--mono)">0 1</text>
         </g>
       </g>
-      <g data-frames="4">
+      <g id="intro-correction" data-frames="correct">
         <rect x="531" y="154" width="170" height="62" rx="6" fill="var(--yellow)" stroke="var(--amber)"/>
         <text x="616" y="194">X で補正</text>
       </g>
     </svg>
-    <div id="intro-controls" class="tp-controls" data-manual></div>
+    <div id="intro-controls" class="tp-controls stpr">
+      <button class="sb" type="button" data-delta="-1" aria-label="前のステップ">◀</button>
+      <button class="sb" type="button" data-delta="1" aria-label="次のステップ">▶</button>
+    </div>
   </div>
   <div class="pageno"></div>
 </section>
@@ -794,7 +824,7 @@ function stepper(root, n, show, ms = 1700) {
     group.querySelector('use').setAttribute('transform',
       'translate(' + x + ' ' + y + ') rotate(' + Math.atan2(y, x) * 180 / Math.PI + ')');
   }
-  vector($('#intro-input'), 0);
+  vector($('#intro-state'), 0);
 
   // 2球を一つの計器で測定し、入力が消えた後にだけ結果を見せる。
   function measure(progress) {
@@ -810,68 +840,103 @@ function stepper(root, n, show, ms = 1700) {
     results.style.opacity = fade(.78, 1);
   }
 
+  // 目的では、手順を進めずに、再現したい状態だけを先に示す。
+  const guide = $('#intro-guide'), tip = $('#intro-tip'), target = $('#intro-target');
+  const reference = $('#intro-reference'), match = $('#intro-match');
+  const correction = $('#intro-correction'), aliceName = $('#intro-alice-name');
+  const ease = t => t * t * (3 - 2 * t);
+  function portion(progress, start, end) {
+    return ease(Math.max(0, Math.min(1, (progress - start) / (end - start))));
+  }
+  function goal(progress) {
+    const reach = portion(progress, .12, .66);
+    const reveal = portion(progress, .64, .94);
+    const x = 419 + 397 * reach;
+    guide.setAttribute('x2', x);
+    tip.setAttribute('transform', 'translate(' + x + ' 185)');
+    tip.style.opacity = Math.min(1, reach * 10);
+    target.style.opacity = reveal;
+    $('#intro-target-vector').setAttribute('transform', 'scale(' + reveal + ')');
+  }
+
   function draw(progress) {
-    const t = progress * progress * (3 - 2 * progress);
-    if (phase === 1) {
+    const t = ease(progress);
+    if (phase === 'goal') goal(progress);
+    if (phase === 'share') {
       // q₁ と q₂ の球面を結ぶ。各量子ビット単独のブロッホベクトルはゼロ。
       const a = 24 * Math.cos(t * 4 * Math.PI);
       wave.setAttribute('d', [a, -a].map(h =>
         'M506 185q44 ' + 2*h + ' 88 0t88 0t88 0t88 0').join(' '));
     }
-    if (phase === 2) measure(progress);
-    if (phase === 3) bits.setAttribute('transform', 'translate(' + (452 + 296 * t) + ' 185)');
-    const received = phase === 3 && progress === 1;
-    output.style.visibility = received || phase === 4 ? 'visible' : 'hidden';
-    if (phase === 4 || received) vector(output, phase === 4 ? Math.PI * (1 + t) : Math.PI);
-    label.textContent = phase === 0 ? '' : received ? '補正前　q₂' :
-      phase === 4 && progress === 1 ? '出力 q₂　|φ⟩' : 'q₂';
+    if (phase === 'measure') measure(progress);
+    if (phase === 'send') {
+      bits.setAttribute('transform', 'translate(' + (452 + 296 * t) + ' 185)');
+      if (progress === 1) {
+        vector(output, Math.PI);
+        output.style.visibility = 'visible';
+        label.textContent = '補正前　q₂';
+      }
+    }
+    if (phase === 'correct') {
+      const rotation = portion(progress, .06, .61);
+      const compare = portion(progress, .72, 1);
+      vector(output, rotation === 1 ? 0 : Math.PI * (1 + rotation));
+      results.style.opacity = correction.style.opacity = 1 - portion(progress, .60, .72);
+      // 左は過去の入力を振り返るための図。測定後のアリスの状態とは区別する。
+      reference.style.opacity = match.style.opacity = compare;
+      aliceName.textContent = compare > 0 ? 'アリス（測定前）' : 'アリス';
+      label.textContent = rotation === 1 ? '出力 q₂　|φ⟩' : 'q₂';
+    }
   }
   function finish() {
     cancelAnimationFrame(frame);
     draw(1);
   }
-  const controls = stepper('#intro-controls', phases.length, step => {
+
+  // タブと前後ボタンでのみ段階を切り替える。選び直すとその動きだけを再生する。
+  const durations = { goal: 2600, start: 0, share: 3200, measure: 2200, send: 1800, correct: 2900 };
+  let current = 0;
+  function select(index, animate = true) {
     cancelAnimationFrame(frame);
-    phase = step;
-    // タブを測定の途中で切り替えた場合も、次の図に透明度を引き継がない。
-    alice.style.opacity = results.style.opacity = 1;
-    q1.setAttribute('transform', 'translate(410 185)');
-    q0.setAttribute('transform', step === 0 ? 'translate(280 185)' : 'translate(150 185)');
+    current = (index + phases.length) % phases.length;
+    phase = phases[current].dataset.phase;
     phases.forEach((item, i) => {
-      if (i === step) item.setAttribute('aria-current', 'step');
+      if (i === current) item.setAttribute('aria-current', 'step');
       else item.removeAttribute('aria-current');
     });
     scene.querySelectorAll('[data-frames]').forEach(group => {
-      group.style.display = group.dataset.frames.includes(step) ? '' : 'none';
+      group.style.display = group.dataset.frames.split(' ').includes(phase) ? '' : 'none';
     });
-    if (step === 0 || reduceMotion.matches || !scene.closest('.active')) return draw(1);
+    alice.style.opacity = results.style.opacity = reference.style.opacity = 1;
+    q1.setAttribute('transform', 'translate(410 185)');
+    q0.setAttribute('transform', phase === 'start' ? 'translate(280 185)' : 'translate(150 185)');
+    output.style.visibility = phase === 'correct' ? 'visible' : 'hidden';
+    aliceName.textContent = 'アリス';
+    label.textContent = phase === 'goal' || phase === 'start' ? '' : 'q₂';
+    const duration = durations[phase];
+    if (!animate || !duration || reduceMotion.matches || !scene.closest('.active')) return draw(1);
     const start = performance.now();
-    const duration = [0, 3200, 2200, 1800, 1400][step];
-    function animate(now) {
+    function tick(now) {
       const progress = Math.min(1, Math.max(0, (now - start) / duration));
       draw(progress);
-      if (progress < 1) frame = requestAnimationFrame(animate);
+      if (progress < 1) frame = requestAnimationFrame(tick);
     }
-    animate(start);
-  }, 3800);
-  onEnter.intro = () => controls.set(0);
+    tick(start);
+  }
   phases.forEach((button, index) => button.addEventListener('click', () => {
     button.blur();
-    controls.stop();
-    controls.set(index);
+    select(index);
   }));
-  const buttons = document.querySelectorAll('#intro-controls .sb');
-  buttons[0].setAttribute('aria-label', '前のステップ');
-  buttons[1].setAttribute('aria-label', '次のステップ');
-  $('#intro-controls [data-autoplay]').addEventListener('click', event => {
-    if (!event.currentTarget.classList.contains('playing')) finish();
+  document.querySelectorAll('#intro-controls button').forEach(button => {
+    button.addEventListener('click', () => {
+      button.blur();
+      select(current + Number(button.dataset.delta));
+    });
   });
+  select(0, false);
+  onEnter.intro = () => select(0);
   stoppers.push(finish);
-  addEventListener('beforeprint', () => {
-    controls.stop();
-    controls.set(phases.length - 1);
-    finish();
-  });
+  addEventListener('beforeprint', () => select(phases.length - 1, false));
 }
 
 
@@ -1016,10 +1081,7 @@ function go(n, showAll = false) {
   history.replaceState(null, '', '#' + (n + 1));
   const id = slides[n].dataset.id;
   if (window.onEnter && onEnter[id]) onEnter[id]();
-  // 手動開始の図は、再生ボタンを押すまで待つ。
-  slides[n].querySelectorAll('[data-autoplay]').forEach(b => {
-    if (!b.closest('[data-manual]')) b.click();
-  });
+  slides[n].querySelectorAll('[data-autoplay]').forEach(b => b.click());
   ink.render();
 }
 function next() {
