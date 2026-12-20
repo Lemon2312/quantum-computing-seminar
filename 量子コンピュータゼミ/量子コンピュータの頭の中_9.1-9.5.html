@@ -620,10 +620,6 @@ body.overview #ink,body.overview #penbar{display:none}
           <rect x="-46" y="-27" width="92" height="54" rx="6" fill="var(--yellow)" stroke="var(--amber)" stroke-width="2"/>
           <text y="10" style="font:700 30px var(--mono)">0 1</text>
         </g>
-        <g id="intro-received" fill="var(--purple)">
-          <text x="748" y="136" font-size="22">受信</text>
-          <text x="748" y="253" font-size="23">補正は X</text>
-        </g>
       </g>
       <g id="intro-correction" data-frames="correct" transform="translate(748 185)">
         <rect x="-73" y="-29" width="146" height="58" rx="6" fill="var(--yellow)" stroke="var(--amber)" stroke-width="2"/>
@@ -1045,7 +1041,7 @@ function stepper(root, n, show, ms = 1700) {
   const scene = $('#intro-scene');
   const phases = [...document.querySelectorAll('.intro-phases button')];
   const bits = $('#intro-bits'), wave = $('#intro-wave'), output = $('#intro-output');
-  const label = $('#intro-bob-label'), receipt = $('#intro-received');
+  const label = $('#intro-bob-label');
   const q0 = $('#intro-q0'), q1 = $('#intro-q1');
   const alice = $('#intro-alice'), results = $('#intro-results');
   const meter = $('#intro-meter'), needle = $('#intro-needle');
@@ -1113,8 +1109,6 @@ function stepper(root, n, show, ms = 1700) {
       // 受信でわかるのは入力との関係。q₂ の向きは補正するまで変えない。
       const travel = portion(progress, 0, .76);
       bits.setAttribute('transform', 'translate(' + (452 + 296 * travel) + ' 185)');
-      receipt.style.opacity = portion(progress, .76, .94);
-      label.textContent = travel === 1 ? '補正前の q₂　X|φ⟩' : '補正前の q₂';
     }
     if (phase === 'correct') {
       const rotation = portion(progress, .06, .94);
@@ -1174,7 +1168,8 @@ function stepper(root, n, show, ms = 1700) {
     output.style.opacity = 1;
     if (measured) vector(output, Math.PI);
     if (compare) vector(output, 0);
-    label.textContent = compare ? '出力 q₂　|φ⟩' : phase === 'goal' || phase === 'start' ? '' : 'q₂';
+    label.textContent = compare ? '出力 q₂　|φ⟩' : phase === 'send' ? '補正前の q₂'
+      : phase === 'goal' || phase === 'start' ? '' : 'q₂';
     if (animate) loop();
     else draw(1);
   }
@@ -1262,6 +1257,10 @@ function actors(){
     <text x="161" y="36" fill="var(--blue)">アリス</text>
     <use href="#portrait-bob" transform="translate(370 3) scale(.78)"/>
     <text x="456" y="36" fill="var(--purple)">ボブ</text>
+    <g class="entangled" opacity="0" fill="var(--purple)">
+      <rect x="3" y="63" width="514" height="180" rx="26" fill-opacity=".09" stroke="var(--purple)" stroke-width="2.5"/>
+      <text x="315" y="150">もつれ</text>
+    </g>
     <g class="pair"><path stroke="url(#intro-link)" fill="none" stroke-width="3"/><text x="320" y="112">ベル対</text></g>
     ${sphere(67,142,49,'alice','a0')}${sphere(198,142,49,'alice','a1')}${sphere(441,142,58,'bob','b2')}
     <g class="operate" stroke="var(--blue)" stroke-width="2.8" fill="white">
@@ -1323,9 +1322,9 @@ function compareDiagram(panel){
   const cond=[...qc.svg.querySelectorAll('.condition')];
   find('.people').innerHTML=actors();
   const scene=find('.scene');
-  const parts=Object.fromEntries(['a0','a1','b2','pair','operate','h-op','meter','needle','result','sending','packet','apply','m0','m1']
+  const parts=Object.fromEntries(['a0','a1','b2','pair','entangled','operate','h-op','meter','needle','result','sending','packet','apply','m0','m1']
     .map(key=>[key,scene.querySelector('.'+key)]));
-  const {a0,a1,b2,pair,operate,meter,needle,result,sending,packet,apply}=parts;
+  const {a0,a1,b2,pair,entangled,operate,meter,needle,result,sending,packet,apply}=parts;
   const opacity=(node,value)=>node.style.opacity=Number(value);
 
   let step,bits='01', time=0, last=0, frame=0;
@@ -1333,6 +1332,14 @@ function compareDiagram(panel){
   function select(k){
     step=(k+5)%5;
     qc.set(step);
+    const description = [
+      'q₁ と q₂ でベル対を作る。',
+      '入力 q₀ とベル対を用意する。',
+      'この入力例では、CNOT で3量子ビット全体がもつれ、H の後ももつれが続く。',
+      '測定で3量子ビットのもつれが解け、結果 ' + bits + ' をボブに送る。',
+      'ボブが測定結果 ' + bits + ' に応じて入力状態を再現する。'
+    ];
+    scene.setAttribute('aria-label','アリスの q₀ と q₁、ボブの q₂。' + description[step]);
     input.classList.toggle('input-focus',step===1);
     input.classList.toggle('fut',step===0);
     opacity(underline,step===1);
@@ -1376,8 +1383,12 @@ function compareDiagram(panel){
       path.setAttribute('pathLength','100');
       path.setAttribute('stroke-dasharray',step===3?(50*send)+' '+(50-50*send):'none');
     }
-    const link=step===0?p(.36,.67):step===1?1:step===2?1-p(.04,.27):0;
+    // この入力例では CNOT でベル対の波線を3量子ビットの囲みに切り替える。
+    // H はアリス側の局所操作なので囲みを維持し、測定結果の出現と同時に消す。
+    const cnot=p(.15,.36);
+    const link=step===0?p(.36,.67):step===1?1:step===2?1-cnot:0;
     opacity(pair,link);
+    opacity(entangled,step===2?cnot:step===3?1-read:0);
     const amp=14*Math.cos(4*Math.PI*t);
     pair.querySelector('path').setAttribute('d',[amp,-amp].map(h=>'M247 142q17 '+2*h+' 34 0t34 0t34 0t34 0').join(' '));
     opacity(a0,step===0?0:step===1?p(0,.32):step===3?1-p(0,.28):step<3);
@@ -1387,7 +1398,7 @@ function compareDiagram(panel){
     const theta=Math.atan2(.6,.8)*p(0,.67);
     const turn=p(.46,.75)*Math.PI/2;
     if(step===1) orient(a0,Math.sin(theta),0,Math.cos(theta),'q₀  |φ⟩');
-    if(step===2) orient(a0,.6*(1-p(.04,.28))+.8*Math.sin(turn),0,.8*Math.cos(turn),'q₀');
+    if(step===2) orient(a0,.6*(1-cnot)+.8*Math.sin(turn),0,.8*Math.cos(turn),'q₀');
     if(step===3) orient(a0,.8,0,0,'q₀');
     const h=Math.PI/2*p(.02,.34);
     orient(a1,(1-link)*Math.sin(h)*(step===0),0,(1-link)*Math.cos(h)*(step===0),'q₁');
