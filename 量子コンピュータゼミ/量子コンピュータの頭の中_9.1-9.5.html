@@ -178,8 +178,6 @@ button.b.playing { background:var(--blue); color:white }
 .stpr .sb { width:38px; height:38px; padding:0 }
 .dots i { width:14px; height:14px; border:1.5px solid var(--blue); border-radius:50%; cursor:pointer }
 .dots i.on { background:var(--blue) }
-.circuit-sheet { display:grid; align-items:center; padding:0 44px }
-
 /* 復習。ベル対を直接測る例と、後のテレポーテーションの測定を区別する。 */
 .review-pair { text-align:center; padding:22px 26px }
 .review-pair h3,.review-notes h3 { font-size:26px; color:var(--blue) }
@@ -252,44 +250,59 @@ button.b.playing { background:var(--blue); color:white }
 .sync-tabs [aria-pressed=true]:nth-child(n+4) { background:var(--yellow); box-shadow:inset 0 -4px var(--amber) }
 .sync-controls button { height:42px; min-width:54px }
 .sync-controls .play { width:112px }
-.matrix { display:grid; grid-template-columns:310px 1fr; align-items:center }
-.matrix>div:first-child { font-size:21px; padding-left:10px }
-.outcomes { display:grid; grid-template-columns:148px repeat(4,1fr); text-align:center }
-.outcomes>* { background:white; padding:7px; border:1px solid var(--border); font-size:21px }
-.outcomes div { background:var(--blue-l); font-weight:700 }
-.outcomes span { display:block; padding-top:5px }
-.outcomes b { color:var(--blue); font:700 23px var(--mono) }
-.outcomes button span { font:25px var(--math); color:var(--purple) }
-.outcomes button[aria-pressed=true], .chain .now { background:var(--yellow); box-shadow:inset 0 -4px var(--amber) }
-.chain { display:flex; justify-content:space-evenly; align-items:center; font:32px var(--math); min-height:100px }
-.chain b { color:var(--blue) }
-.chain span { padding:10px 16px; color:var(--purple) }
+/* 5つの共通タブの下で、人物・回路と式を対応させる */
+.math-layout { display:grid; grid-template-columns:46% 54%; height:368px; align-items:stretch }
+.math-layout .paired { display:flex; flex-direction:column; justify-content:space-evenly; padding:8px 14px }
+.math-layout .people { width:70%; padding:0 }
+.math-layout .wiring { width:100%; padding:8px 0 0; border:0; border-top:1px solid #aac5e8 }
+.formula { display:flex; flex-direction:column; align-items:center; justify-content:center; padding-left:22px }
+.formula [hidden] { display:none }
+.formula h3 { text-align:center; font-size:23px; color:var(--blue); margin-bottom:14px }
+.formula .tp-eq { font-size:32px; line-height:1.38; margin:9px 0 }
+.formula .tp-eq+h3 { margin-top:35px }
+.formula .tp-branches { font-size:32px; line-height:1.95; padding:0 }
+.operation { text-align:center; font-size:21px; color:var(--muted); font-weight:700 }
+.bits-row { display:flex; gap:10px; align-items:center; margin-bottom:22px; font-size:20px }
+.bits-row b { padding-right:10px }
+.bits-row button { background:white; border:1px solid var(--border); padding:10px 18px; font:700 23px var(--mono); border-radius:4px; color:var(--blue) }
+.bits-row button[aria-pressed=true] { background:var(--yellow); box-shadow:inset 0 -4px var(--amber) }
+.correction-path { color:var(--purple); font:32px/1.6 var(--math); display:grid; justify-items:center }
+.correction-path span { padding:0 15px; white-space:nowrap }
+.correction-path .now { background:var(--yellow) }
+.correction-path b { font:700 20px/1.6 var(--mono); color:var(--ink) }
+[data-id=equations] .sync { gap:13px }
+[data-id=equations] .sync-tabs button { padding:12px 0 }
 
-/* 手動の補正と条件分岐 */
+/* プログラムと実行結果 */
+.code-tabs button { font-size:19px }
+.code-tabs [aria-pressed=true]:nth-child(4) { background:var(--blue-l); box-shadow:inset 0 -4px var(--blue) }
+.build-layout { display:grid; grid-template-columns:54% 1fr; gap:28px; align-items:center; height:316px }
+.build-layout .card { padding:32px 14px }
+.build-layout .condition { font-size:22px }
+.build-layout .qcs .op { transition:none }
+.code-panel h3 { margin-bottom:20px; font-size:22px; color:var(--blue) }
+#python-code { margin:0; padding:20px 16px; font:21px/1.85 var(--mono); white-space:pre; background:white; border:1px solid var(--border); border-left:5px solid var(--blue); border-radius:4px }
+.build-controls { position:relative }
+#save-code { position:absolute; right:0 }
+.build-controls button { min-width:128px; height:44px }
+.build-controls button:disabled { opacity:.4; cursor:default }
 .lab { display:grid; grid-template-columns:55fr 45fr; gap:42px; align-items:center }
 .lab h3 { font-size:25px; color:var(--blue) }
-.lab h3 small { font-size:17px; margin-left:16px; color:var(--muted) }
 .lab-head { display:flex; align-items:center; justify-content:space-between; font-size:22px; gap:12px }
-.lab-head strong { background:var(--yellow); border:1px solid var(--amber); padding:4px 14px; font:700 32px var(--mono); letter-spacing:5px }
-#manual-scene { margin:16px auto }
-#manual-report,#last { color:var(--purple); font-weight:700 }
-.manual-buttons { display:flex; gap:15px; margin:32px 0 }
-.manual-buttons .b { flex:1; display:flex; align-items:center; justify-content:center; gap:16px; font-size:22px; padding:20px 10px }
-.manual-buttons b { font:700 32px var(--math); color:var(--ink) }
-.manual-buttons [aria-pressed=true] { background:var(--yellow); border-color:var(--amber); box-shadow:inset 0 -4px var(--amber) }
-#manual-answer { height:48px; margin-top:24px; font-size:24px; font-weight:700; color:var(--blue) }
+#last { color:var(--purple); font-weight:700 }
+.read-bits { display:flex; gap:12px; margin:24px 0 30px; text-align:center; font:700 21px var(--mono) }
+.read-bits div { flex:1; line-height:32px }
+.read-bits output { display:block; line-height:54px; padding:12px; font-size:46px; background:var(--blue-l); margin:10px 0; border-bottom:3px solid }
+.read-bits .bob output { background:var(--purple-l) }
 #bars { margin:20px 0 }
-#bars>div { display:grid; grid-template-columns:48px 1fr 102px; align-items:center; gap:14px; padding:10px; font:700 23px var(--mono); color:var(--blue) }
+#bars>div { display:grid; grid-template-columns:62px 1fr 102px; align-items:center; gap:14px; padding:10px; font:700 23px var(--mono); color:var(--blue) }
 #bars>div>div { background:#eaf2ff; height:22px }
 #bars i { display:block; background:var(--blue); height:100%; transition:width .35s }
 #bars output { text-align:right; font-size:20px }
-#bars .recent,.snippet .used { background:var(--yellow) }
+#bars .recent { background:var(--yellow) }
 .readback { display:flex; border-top:1px solid var(--border); padding-top:15px; font:25px var(--math); text-align:center }
 .readback div { flex:1 }
 .readback div+div { border-left:1px solid var(--border) }
-.readback strong { display:block; margin-top:6px; font:700 19px sans-serif }
-.snippet { font:19px/1.6 var(--mono); background:white; border:1px solid var(--border); border-radius:5px; padding:9px }
-.snippet span { display:block; padding:10px }
 .run-buttons { display:flex; gap:14px; margin:24px auto 12px }
 .run-buttons .b { flex:1; font-size:19px }
 .lab p { color:var(--muted); font-size:17px }
@@ -312,7 +325,7 @@ button.b.playing { background:var(--blue); color:white }
 }
 @media print {
   .near,.joint,.far,#bars i { transition:none }
-  .run-buttons,#manual-new,#manual-check { visibility:hidden }
+  .run-buttons { visibility:hidden }
 }
 
 /* ---------- UI ---------- */
@@ -480,6 +493,14 @@ body.overview #ink,body.overview #penbar{display:none}
   <div class="pageno"></div>
 </section>
 
+<section class="slide door">
+  <div class="door-wrap">
+  <div class="door-num">1</div><div>
+  <div class="door-label pop"><span class="door-book">第9章 量子テレポーテーション</span>SECTION 1</div>
+  <h1 class="pop">量子テレポーテーションの方法</h1><p class="door-lead pop">9.3（pp. 226–233）</p>
+  </div></div><div class="pageno"></div>
+</section>
+
 <section class="slide" data-id="intro">
   <div class="chap">第9章 量子テレポーテーション ／ 9.3 量子テレポーテーションの方法</div>
   <h2>量子テレポーテーション<small>9.3（pp. 226–233）</small></h2>
@@ -609,20 +630,12 @@ body.overview #ink,body.overview #penbar{display:none}
 </section>
 
 
-<section class="slide door">
-  <div class="door-wrap">
-  <div class="door-num">1</div><div>
-  <div class="door-label pop"><span class="door-book">第9章 量子テレポーテーション</span>SECTION 1</div>
-  <h1 class="pop">量子テレポーテーションの方法</h1><p class="door-lead pop">9.3（pp. 226–233）</p>
-  </div></div><div class="pageno"></div>
-</section>
-
 <section class="slide" data-id="steps">
   <div class="chap">第9章 量子テレポーテーション ／ 9.3 量子テレポーテーションの方法</div>
-  <h2>量子状態を移す5つのステップ<small>9.3（pp. 226–232）・図9.2、9.3</small></h2>
+  <h2>量子状態の変化と回路を見比べる<small>9.3（pp. 226–232）・図9.2、9.3</small></h2>
   <div class="body sync">
     <div class="sync-tabs" role="group" aria-label="回路のステップ"><button><b>01</b>ベル対を共有</button><button><b>02</b>入力を準備</button><button><b>03</b>CNOT → H</button><button><b>04</b>測定と送信</button><button><b>05</b>ボブが補正</button></div>
-    <div class="paired card" data-step="-1">
+    <div class="paired card">
       <div class="people"></div>
       <div class="wiring"><div class="network"></div></div>
     </div>
@@ -637,146 +650,58 @@ body.overview #ink,body.overview #penbar{display:none}
   <div class="pageno"></div>
 </section>
 
-<section class="slide" data-id="bell">
+<section class="slide" data-id="equations">
   <div class="chap">第9章 量子テレポーテーション ／ 9.3 量子テレポーテーションの方法</div>
-  <h2>ステップ1　ベル対を共有する<small>9.3.1（p. 227）</small></h2>
+  <h2>量子状態の変化を式で追う<small>9.3（pp. 227–232）</small></h2>
   <div class="body sync">
-
-    <div class="paired card" data-step="0">
-      <div class="people"></div>
-      <div class="wiring"><div class="network"></div></div>
+    <div class="sync-tabs" role="group" aria-label="回路のステップ"><button><b>01</b>ベル対を共有</button><button><b>02</b>入力を準備</button><button><b>03</b>CNOT → H</button><button><b>04</b>測定と送信</button><button><b>05</b>ボブが補正</button></div>
+    <div class="math-layout">
+      <div class="paired card">
+        <div class="people"></div>
+        <div class="wiring"><div class="network"></div></div>
+      </div>
+      <div class="formula">
+        <div data-equation="0">
+          <h3>q₁ と q₂ のベル対</h3>
+          <div class="tp-eq">|00⟩₁₂</div>
+          <div class="operation">↓　H₁</div>
+          <div class="tp-eq">(|00⟩₁₂ + |10⟩₁₂) / √2</div>
+          <div class="operation">↓　CNOT₁,₂</div>
+          <div class="tp-eq"><b>|Φ⁺⟩₁₂</b> = (|00⟩₁₂ + |11⟩₁₂) / √2</div>
+        </div>
+        <div data-equation="1">
+          <h3>アリスの入力</h3>
+          <div class="tp-eq alice">|φ⟩₀ = a|0⟩₀ + b|1⟩₀</div>
+          <h3>入力とベル対を合わせた状態</h3>
+          <div class="tp-eq"><span class="alice">|φ⟩₀</span> ⊗ |Φ⁺⟩₁₂</div>
+          <div class="tp-eq">= <span class="alice">(a|0⟩₀ + b|1⟩₀)</span> ⊗ |Φ⁺⟩₁₂</div>
+        </div>
+        <div data-equation="2">
+          <h3>CNOT₀,₁ → H₀ の後の状態</h3>
+          <div class="tp-branches"><div><span class="tp-sign">&nbsp;</span> <span class="eq inline"><span class="frac"><span>1</span><span>2</span></span></span> <b>|00⟩₀₁</b> (a|0⟩₂ + b|1⟩₂)</div><div><span class="tp-sign">+</span> <span class="eq inline"><span class="frac"><span>1</span><span>2</span></span></span> <b>|01⟩₀₁</b> (a|1⟩₂ + b|0⟩₂)</div><div><span class="tp-sign">+</span> <span class="eq inline"><span class="frac"><span>1</span><span>2</span></span></span> <b>|10⟩₀₁</b> (a|0⟩₂ − b|1⟩₂)</div><div><span class="tp-sign">+</span> <span class="eq inline"><span class="frac"><span>1</span><span>2</span></span></span> <b>|11⟩₀₁</b> (a|1⟩₂ − b|0⟩₂)</div></div>
+        </div>
+        <div class="bits-row" role="group" aria-label="測定結果を選ぶ">
+          <b>測定結果　m₀m₁</b>
+          <button data-bits="00">00</button><button data-bits="01">01</button>
+          <button data-bits="10">10</button><button data-bits="11">11</button>
+        </div>
+        <div data-equation="3">
+          <h3>この結果が出る確率</h3>
+          <div class="tp-eq">(|a|² + |b|²) / 4 = 1/4</div>
+          <h3>測定後のボブの状態</h3>
+          <div class="tp-eq bob" id="post-measure"></div>
+        </div>
+        <div data-equation="4">
+          <div class="correction-path"></div>
+        </div>
+      </div>
     </div>
-    <div class="tp-eq">|Φ⁺⟩₁₂ = <span class="frac"><span>1</span><span>√2</span></span>(|00⟩₁₂ + |11⟩₁₂)</div>
     <div class="sync-controls tp-controls stpr">
-
+      <button class="sb" aria-label="前のステップ">◀</button>
       <button class="b play">▶ 再生</button>
       <button class="b replay">↺ もう一度</button>
-
+      <button class="sb" aria-label="次のステップ">▶</button>
     </div>
-  </div>
-  <div class="pageno"></div>
-</section>
-
-<section class="slide" data-id="input">
-  <div class="chap">第9章 量子テレポーテーション ／ 9.3 量子テレポーテーションの方法</div>
-  <h2>ステップ2　移したい状態を用意する<small>9.3.2（p. 227）</small></h2>
-  <div class="body sync">
-
-    <div class="paired card" data-step="1">
-      <div class="people"></div>
-      <div class="wiring"><div class="network"></div></div>
-    </div>
-    <div class="tp-eq"><span class="alice">|φ⟩₀</span> ⊗ |Φ⁺⟩₁₂ = <span class="alice">(a|0⟩₀ + b|1⟩₀)</span> ⊗ |Φ⁺⟩₁₂</div>
-    <div class="sync-controls tp-controls stpr">
-
-      <button class="b play">▶ 再生</button>
-      <button class="b replay">↺ もう一度</button>
-
-    </div>
-  </div>
-  <div class="pageno"></div>
-</section>
-
-<section class="slide" data-id="gates">
-  <div class="chap">第9章 量子テレポーテーション ／ 9.3 量子テレポーテーションの方法</div>
-  <h2>ステップ3　アリスが測定の準備をする<small>9.3.3（pp. 227–228）</small></h2>
-  <div class="body sync">
-
-    <div class="paired card" data-step="2">
-      <div class="people"></div>
-      <div class="wiring"><div class="network"></div></div>
-    </div>
-    <div class="tp-eq">CNOT₀,₁　→　H₀</div>
-    <div class="sync-controls tp-controls stpr">
-
-      <button class="b play">▶ 再生</button>
-      <button class="b replay">↺ もう一度</button>
-
-    </div>
-  </div>
-  <div class="pageno"></div>
-</section>
-
-<section class="slide" data-id="branches">
-  <div class="chap">第9章 量子テレポーテーション ／ 9.3 量子テレポーテーションの方法</div>
-  <h2>測定前の状態を q₀・q₁ ごとにまとめる<small>9.3.3（p. 228）</small></h2>
-  <div class="body tp-center"><div class="card tp-branches"><div><span class="tp-sign">&nbsp;</span> <span class="eq inline"><span class="frac"><span>1</span><span>2</span></span></span> <b>|00⟩₀₁</b> (a|0⟩₂ + b|1⟩₂)</div><div><span class="tp-sign">+</span> <span class="eq inline"><span class="frac"><span>1</span><span>2</span></span></span> <b>|01⟩₀₁</b> (a|1⟩₂ + b|0⟩₂)</div><div><span class="tp-sign">+</span> <span class="eq inline"><span class="frac"><span>1</span><span>2</span></span></span> <b>|10⟩₀₁</b> (a|0⟩₂ − b|1⟩₂)</div><div><span class="tp-sign">+</span> <span class="eq inline"><span class="frac"><span>1</span><span>2</span></span></span> <b>|11⟩₀₁</b> (a|1⟩₂ − b|0⟩₂)</div></div></div>
-  <div class="pageno"></div>
-</section>
-
-<section class="slide" data-id="measure">
-  <div class="chap">第9章 量子テレポーテーション ／ 9.3 量子テレポーテーションの方法</div>
-  <h2>ステップ4　アリスが測定し、2ビットを送る<small>9.3.4（pp. 228–229）</small></h2>
-  <div class="body sync">
-
-    <div class="paired card" data-step="3">
-      <div class="people"></div>
-      <div class="wiring"><div class="network"></div></div>
-    </div>
-    <div class="matrix"><div><b>各結果の確率は 1/4</b></div>
-      <div class="outcomes" role="group" aria-label="測定結果 m₀m₁ を選ぶ">
-        <div>m₀m₁<span>測定後の q₂</span></div>
-        <button data-bits="00"><b>00</b><span>a|0⟩ + b|1⟩</span></button><button data-bits="01"><b>01</b><span>a|1⟩ + b|0⟩</span></button><button data-bits="10"><b>10</b><span>a|0⟩ − b|1⟩</span></button><button data-bits="11"><b>11</b><span>a|1⟩ − b|0⟩</span></button>
-      </div></div>
-    <div class="sync-controls tp-controls stpr">
-
-      <button class="b play">▶ 再生</button>
-      <button class="b replay">↺ もう一度</button>
-
-    </div>
-  </div>
-  <div class="pageno"></div>
-</section>
-
-<section class="slide" data-id="correct">
-  <div class="chap">第9章 量子テレポーテーション ／ 9.3 量子テレポーテーションの方法</div>
-  <h2>ステップ5　ボブが X と Z で補正する<small>9.3.5（pp. 229–232）</small></h2>
-  <div class="body sync">
-
-    <div class="paired card" data-step="4">
-      <div class="people"></div>
-      <div class="wiring"><div class="network"></div></div>
-    </div>
-    <div class="matrix"><div><b>m₁ = 1 なら X<br>次に m₀ = 1 なら Z</b></div>
-      <div class="outcomes" role="group" aria-label="測定結果 m₀m₁ を選ぶ">
-        <div>m₀m₁<span>補正</span></div>
-        <button data-bits="00"><b>00</b><span>そのまま</span></button><button data-bits="01"><b>01</b><span>X</span></button><button data-bits="10"><b>10</b><span>Z</span></button><button data-bits="11"><b>11</b><span>X → Z</span></button>
-      </div></div>
-    <div class="sync-controls tp-controls stpr">
-
-      <button class="b play">▶ 再生</button>
-      <button class="b replay">↺ もう一度</button>
-
-    </div>
-  </div>
-  <div class="pageno"></div>
-</section>
-
-<section class="slide" data-id="case11">
-  <div class="chap">第9章 量子テレポーテーション ／ 9.3 量子テレポーテーションの方法</div>
-  <h2>「11」なら X → Z で元の状態に戻る<small>9.3.5（p. 231）</small></h2>
-  <div class="body sync">
-
-    <div class="paired card" data-step="4">
-      <div class="people"></div>
-      <div class="wiring"><div class="network"></div></div>
-    </div>
-    <div class="chain"><span>a|1⟩₂ − b|0⟩₂</span><b>X →</b><span>a|0⟩₂ − b|1⟩₂</span><b>Z →</b><span>a|0⟩₂ + b|1⟩₂</span></div>
-    <div class="sync-controls tp-controls stpr">
-
-      <button class="b play">▶ 再生</button>
-      <button class="b replay">↺ もう一度</button>
-
-    </div>
-  </div>
-  <div class="pageno"></div>
-</section>
-
-<section class="slide" data-id="circuit">
-  <div class="chap">第9章 量子テレポーテーション ／ 9.3 量子テレポーテーションの方法</div>
-  <h2>量子テレポーテーションの回路<small>9.3.6（pp. 232–233）・図9.3</small></h2>
-  <div class="body circuit-sheet">
-    <div id="tp-circuit"></div>
   </div>
   <div class="pageno"></div>
 </section>
@@ -789,43 +714,46 @@ body.overview #ink,body.overview #penbar{display:none}
   </div></div><div class="pageno"></div>
 </section>
 
-<section class="slide" data-id="try">
+<section class="slide" data-id="build">
   <div class="chap">第9章 量子テレポーテーション ／ 9.4 量子テレポーテーションのプログラミング</div>
-  <h2>ボブの補正を自分で選んでみよう<small>9.4（pp. 234–237）・リスト9.1</small></h2>
-  <div class="body lab">
-    <div class="card">
-      <div class="lab-head"><b>アリスの測定結果　m₀m₁</b><strong id="manual-bits"></strong></div>
-      <svg class="scene" id="manual-scene" viewBox="0 0 574 256" role="img" aria-label="入力と現在のボブの状態をブロッホ球で比較"></svg>
-      <div class="lab-head"><output id="manual-report" aria-live="polite"></output><button class="b" id="manual-new">もう一度測定</button></div>
+  <h2>Qiskit で量子回路を組み立てる<small>9.4（pp. 234–237）・リスト9.1</small></h2>
+  <div class="body sync">
+    <div class="sync-tabs code-tabs" role="group" aria-label="実装の手順">
+      <button><b>00</b>回路を用意</button><button><b>01</b>ベル対</button><button><b>02</b>入力</button><button><b>03</b>CNOT → H</button><button><b>04</b>測定</button><button><b>05</b>補正</button><button><b>06</b>実行</button>
     </div>
-    <div class="manual-ops">
-      <h3>ボブの操作</h3>
-      <div class="manual-buttons">
-        <button class="b" aria-pressed="false" data-gate="X"><b>X</b> <code>qc.x(2)</code></button>
-        <button class="b" aria-pressed="false" data-gate="Z"><b>Z</b> <code>qc.z(2)</code></button>
+    <div class="build-layout">
+      <div class="card"><div id="build-circuit"></div></div>
+      <div class="code-panel">
+        <h3 id="task"></h3>
+        <pre id="python-code"></pre>
       </div>
-      <div class="lab-head"><span id="manual-action"></span><button class="b" id="manual-check">答えを見る</button></div>
-      <div id="manual-answer" aria-live="polite"></div>
+    </div>
+    <div class="stpr tp-controls build-controls">
+      <button class="b" id="back-code">◀ 戻る</button>
+      <button class="b playing" id="next-code">次へ ▶</button>
+      <button class="b" id="save-code">コード全体を保存（.py）</button>
     </div>
   </div><div class="pageno"></div>
 </section>
 
 <section class="slide" data-id="auto">
   <div class="chap">第9章 量子テレポーテーション ／ 9.4 量子テレポーテーションのプログラミング</div>
-  <h2>測定結果に応じて補正を自動化する<small>9.4（pp. 235–238）・リスト9.1、9.2</small></h2>
+  <h2>実行結果からボブの出力を確かめる<small>9.4（pp. 237–238）・リスト9.2</small></h2>
   <div class="body lab">
     <div class="card">
-      <div class="lab-head"><b>アリスの測定結果</b><span id="trials"></span></div>
-      <div id="bars" aria-label="4通りの測定結果の回数"></div>
+      <div class="lab-head"><b>Qiskit のビット列</b><span id="trials"></span></div>
+      <div id="bars" aria-label="ビット列ごとの回数"></div>
       <div class="readback" aria-live="polite"></div>
     </div>
     <div>
-      <h3>Qiskit の条件分岐 <small>補正部分を抜粋</small></h3>
-      <pre class="snippet"><span>with qc.if_test((qc.clbits[1], 1)):
-    qc.x(2)</span><span>with qc.if_test((qc.clbits[0], 1)):
-    qc.z(2)</span></pre>
-      <div class="lab-head"><b>直近の測定と補正</b><output id="last"></output></div>
-      <div class="run-buttons"><button class="b playing" data-run="1">▶ 1回実行</button><button class="b" data-run="32">＋ 32回</button><button class="b" id="clear">リセット</button></div>
+      <h3>直近の実行結果</h3>
+      <div class="read-bits">
+        <div class="bob">ボブ<output>–</output>c[2]</div>
+        <div class="alice">m₁<output>–</output>c[1]</div>
+        <div class="alice">m₀<output>–</output>c[0]</div>
+      </div>
+      <div class="lab-head"><b>測定結果 m₀m₁ と補正</b><output id="last"></output></div>
+      <div class="run-buttons"><button class="b" data-run="1">▶ 1回実行</button><button class="b playing" data-run="32">▶ 32回実行</button><button class="b" id="clear">リセット</button></div>
       <p>ブラウザ内の理想シミュレーション</p>
     </div>
   </div><div class="pageno"></div>
@@ -1210,20 +1138,15 @@ const accessibleCircuit = (id, options, label) => {
   circuit.svg.setAttribute('aria-label', label);
   return circuit;
 };
-function teleportationCircuit(id, showOutput=false) {
-  const circuit = accessibleCircuit(id, {
+function teleportationCircuit(id) {
+  return accessibleCircuit(id, {
     n: 3, bobWire: 2, inputs: ['|φ⟩', '|0⟩', '|0⟩'], colW: 72, rowH: 90, ops: protocolOps,
   }, 'q₀ の入力は |φ⟩。q₀・q₁ はアリス、q₂ はボブ。アリスの測定で m₁ が 1 なら X、m₀ が 1 なら Z を q₂ にかける。');
-  if (showOutput) {
-    const {svg,W,H,Y}=circuit;
-    svg.setAttribute('viewBox', '0 0 '+(W+48)+' '+H);
-    text(svg,W+4,Y(2)+7,'|φ⟩',{class:'nm bob'});
-  }
-  return circuit;
+
 }
 
 teleportationCircuit('#cover-circuit');
-teleportationCircuit('#tp-circuit',true);
+
 
 /* 人物図と回路の共通タイムライン。測定結果は q₀、q₁ の順。 */
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -1284,11 +1207,33 @@ function actors(){
 }
 function compareDiagram(panel){
   const slide=panel.closest('.slide'), id=slide.dataset.id;
-  const fixed=Number(panel.dataset.step), overview=fixed<0;
+  const math=id==='equations';
   const find=q=>slide.querySelector(q);
   const tabs=[...slide.querySelectorAll('.sync-tabs button')];
   const choices=[...slide.querySelectorAll('[data-bits]')];
-  const chain=[...slide.querySelectorAll('.chain span')];
+  let chain=[];
+  function showMath(){
+    slide.querySelectorAll('[data-equation]').forEach(el=>el.hidden=Number(el.dataset.equation)!==step);
+    find('.bits-row').hidden=step<3;
+    const states={'00':'a|0⟩₂ + b|1⟩₂','01':'a|1⟩₂ + b|0⟩₂','10':'a|0⟩₂ − b|1⟩₂','11':'a|1⟩₂ − b|0⟩₂'};
+    const initial=states[bits];
+    find('#post-measure').textContent=initial;
+    const path=find('.correction-path');
+    path.replaceChildren();
+    function row(tag,label){
+      const part=document.createElement(tag);
+      part.textContent=label;
+      path.append(part);
+    }
+    row('span',initial);
+    if(bits==='11'){
+      row('b','↓ X');
+      row('span',states['10']);
+    }
+    row('b',bits==='00'?'↓ 補正なし':bits[0]==='1'?'↓ Z':'↓ X');
+    row('span',states['00']+' = |φ⟩₂');
+    chain=[...path.querySelectorAll('span')];
+  }
   const play=find('.play');
   const qc=teleportationCircuit(find('.network'));
   const input=qc.svg.querySelector('[data-input="0"]');
@@ -1303,7 +1248,7 @@ function compareDiagram(panel){
   const {a0,a1,b2,pair,operate,meter,needle,result,sending,packet,apply}=parts;
   const opacity=(node,value)=>node.style.opacity=Number(value);
 
-  let step,bits=id==='case11'?'11':'01', time=0, last=0, frame=0;
+  let step,bits='01', time=0, last=0, frame=0;
   const lengths=[3700,3100,3600,4900,4000];
   function select(k){
     step=(k+5)%5;
@@ -1313,6 +1258,7 @@ function compareDiagram(panel){
     opacity(underline,step===1);
     tabs.forEach((tab,i)=>tab.setAttribute('aria-pressed',i===step));
     choices.forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.bits===bits));
+    if(math) showMath();
     parts.m0.textContent=bits[0];
     parts.m1.textContent=bits[1];
     packet.querySelector('text').textContent=bits;
@@ -1379,7 +1325,10 @@ function compareDiagram(panel){
     packet.setAttribute('transform','translate('+(241+98*send)+' 142)');
     opacity(apply,step===4);
     apply.querySelector('text').textContent=!(x||z)?'補正なし':both?(t<.40?'X':done?'X → Z':'Z'):x?'X':'Z';
-    chain.forEach((node,i)=>node.classList.toggle('now',i===(t<.36?0:t<.75?1:2)));
+    if(step===4 && chain.length){
+      const current=done?chain.length-1:both&&t>=.36?1:0;
+      chain.forEach((node,i)=>node.classList.toggle('now',i===current));
+    }
   }
   function stop(){
     cancelAnimationFrame(frame); frame=0;
@@ -1406,21 +1355,110 @@ function compareDiagram(panel){
   slide.querySelectorAll('.sb').forEach((b,i)=>bind(b,()=>jump(step+(i?1:-1),!reduced.matches)));
   choices.forEach(btn=>bind(btn,()=>{
     bits=btn.dataset.bits;
-    jump(fixed,!reduced.matches);
-  }));
-  const initial=overview?0:fixed;
-  jump(initial,false);
-  onEnter[id]=()=>{
-    if(id==='correct') bits=$('[data-id=measure] button[aria-pressed=true]').dataset.bits;
     jump(step,!reduced.matches);
-  };
+  }));
+  jump(0,false);
+  onEnter[id]=()=>jump(step,!reduced.matches);
   stoppers.push(()=>{if(frame){stop();paint(1)}});
   addEventListener('beforeprint',()=>jump(step,false));
 }
 document.querySelectorAll('.paired').forEach(compareDiagram);
 
-/* 実振幅の3量子ビットをブラウザで計算。添字の下位から q₀, q₁, q₂。
-   2入力の比較では同じ乱数を使う。どちらでも各枝の確率は 1/4。 */
+/* 表示内容と保存する Python ファイルの出典を共通にする。 */
+{
+  const source=`# 00　回路を用意
+from qiskit import QuantumCircuit
+from qiskit_aer import AerSimulator
+
+qc = QuantumCircuit(3, 3)
+
+# 01　ベル対を共有
+qc.h(1)
+qc.cx(1, 2)
+
+# 02　入力を準備
+qc.x(0)
+
+# 03　アリスの操作
+qc.cx(0, 1)
+qc.h(0)
+
+# 04　測定と送信
+qc.measure(0, 0)
+qc.measure(1, 1)
+
+# 05　ボブが補正
+with qc.if_test((qc.clbits[1], 1)):
+    qc.x(2)
+with qc.if_test((qc.clbits[0], 1)):
+    qc.z(2)
+
+# 06　ボブの出力を測定して実行
+qc.measure(2, 2)
+sim = AerSimulator()
+job = sim.run(qc, shots=32)
+print(job.result().get_counts())
+`;
+  const snippets=source.trim().split(/^# .*\n/m).slice(1).map(part=>part.trim());
+  const descriptions=[
+    '量子ビット3個と古典ビット3個を用意',
+    'q₁ と q₂ でベル対を作る',
+    '今回は q₀ を |1⟩ にする',
+    'q₀ と q₁ を測定する準備',
+    'q₀ と q₁ の結果を c[0] と c[1] に保存',
+    'c[1] で X、c[0] で Z を制御',
+    'q₂ の結果を c[2] に保存して32回実行'
+  ];
+  const tabs=[...document.querySelectorAll('.code-tabs button')];
+  const ops=[
+    ...sharedPair,
+    {g:'X',q:0,col:2,k:1},
+    ...protocolOps.slice(2).map(op=>({...op,col:op.col+1})),
+    {g:'M',q:2,col:9.7,k:5}
+  ];
+  const qc=accessibleCircuit('#build-circuit',{
+    n:3, inputs:['|0⟩','|0⟩','|0⟩'], bobWire:2, colW:63, rowH:92, ops
+  },'Qiskit のコードと対応する部分を順に追加する回路');
+  const gates=[...qc.svg.querySelectorAll('.op')];
+  const wires=[...qc.svg.querySelectorAll('.w')];
+  const back=$('#back-code'), nextCode=$('#next-code');
+  let index=0;
+  function show(i){
+    index=i;
+    tabs.forEach((button,k)=>button.setAttribute('aria-pressed',i===k));
+    qc.set(i-1);
+    qc.svg.setAttribute('aria-label',descriptions[i]);
+    wires.forEach((wire,q)=>{
+      const m=ops.find(op=>op.g==='M' && op.q===q && op.k<i);
+      wire.setAttribute('x2',m?qc.X(m.col):qc.W-6);
+    });
+    gates.forEach((g,k)=>{
+      g.style.visibility=ops[k].k<i?'visible':'hidden';
+    });
+    $('#task').textContent=descriptions[i];
+    $('#python-code').textContent=snippets[i];
+    back.disabled=i===0;
+    nextCode.textContent=i===tabs.length-1?'実行結果へ ▶':'次へ ▶';
+  }
+  tabs.forEach((button,i)=>button.onclick=()=>{button.blur();show(i)});
+  back.onclick=()=>{back.blur();if(index>0)show(index-1)};
+  nextCode.onclick=()=>{
+    nextCode.blur();
+    if(index<tabs.length-1) show(index+1);
+    else go(slides.indexOf($('[data-id=auto]')));
+  };
+  $('#save-code').onclick=e=>{
+    e.currentTarget.blur();
+    const url=URL.createObjectURL(new Blob([source],{type:'text/plain;charset=utf-8'}));
+    const link=document.createElement('a');
+    link.download='teleportation.py';link.href=url;
+    document.body.append(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+  };
+  show(0);
+}
+
+/* 実振幅の3量子ビット。添字の下位から q₀, q₁, q₂。 */
 function simulate(theta,sample){
   let v=[Math.cos(theta/2), Math.sin(theta/2),0,0,0,0,0,0];
   function h(bit){
@@ -1445,77 +1483,40 @@ function fixState([a,b],x,z){
 }
 function correctionName(x,z){ return x?(z?'X → Z':'X'):(z?'Z':'補正なし'); }
 {
-  const scene=$('#manual-scene'), buttons=[...document.querySelectorAll('[data-gate]')];
-  scene.innerHTML=sphere(135,109,90,'alice','reference')+sphere(439,109,90,'bob','output')+
-    '<text x="287" y="119" font-size="44" class="sign"/>';
-  orient(scene.querySelector('.reference'),.6,0,.8,'測定前の入力 q₀');
-  let shot,chosen=[false,false];
-  function display(){
-    const [a,b]=fixState(shot.state,...chosen);
-    const same=Math.abs(2*a*b-.6)<1e-9 && Math.abs(a*a-b*b-.8)<1e-9;
-    orient(scene.querySelector('.output'),2*a*b,0,a*a-b*b,'ボブの q₂');
-    scene.querySelector('.sign').textContent=same?'＝':'≠';
-    $('#manual-report').textContent=same?'初期状態と一致':'入力と向きが違う';
-    $('#manual-bits').textContent=shot.bits;
-    $('#manual-action').textContent='適用中　'+correctionName(...chosen);
-    buttons.forEach((el,i)=>el.setAttribute('aria-pressed',chosen[i]));
-  }
-  function start(sample){
-    shot=simulate(Math.atan2(.6,.8),sample);
-    chosen=[false,false];
-    $('#manual-answer').textContent='';
-    display();
-  }
-  function answer(){
-    const [m0,m1]=shot.bits;
-    $('#manual-answer').textContent=`m₁ = ${m1}、m₀ = ${m0}　→　${correctionName(+m1,+m0)}`;
-  }
-  buttons.forEach((button,i)=>button.onclick=()=>{
-    button.blur(); chosen[i]=!chosen[i]; display();
-  });
-  $('#manual-check').onclick=e=>{e.currentTarget.blur();answer()};
-  $('#manual-new').onclick=e=>{e.currentTarget.blur();start(Math.random())};
-  start(.6); // 最初は導入と同じ 01
-  onEnter.try=()=>start(.6);
-  addEventListener('beforeprint',()=>{start(.6);chosen[0]=true;display();answer()});
-}
-{
-  const bars=$('#bars'), code=[...document.querySelectorAll('.snippet span')];
-  const labels=['00','01','10','11'];
-  bars.innerHTML=labels.map(l=>`<div><b>${l}</b><div><i></i></div><output></output></div>`).join('');
-  let counts,hits,n,bits,outputs;
+  const bars=$('#bars');
+  const digits=document.querySelectorAll('.read-bits output');
+  // 表示は Qiskit の古典レジスタ順 c[2] c[1] c[0]。
+  const labels=['100','101','110','111'];
+  bars.innerHTML=labels.map(l=>`<div><b><span class="bob">${l[0]}</span>${l.slice(1)}</b><div><i></i></div><output></output></div>`).join('');
+  let counts,n,bits,key;
   function render(){
-    $('#trials').textContent='各入力 '+n+' 回';
+    $('#trials').textContent=n+' 回';
     Array.from(bars.children).forEach((row,i)=>{
-      row.classList.toggle('recent',bits===labels[i]);
+      row.classList.toggle('recent',key===labels[i]);
       row.querySelector('i').style.width=(n?100*counts[i]/n:0)+'%';
       row.querySelector('output').textContent=counts[i]+' 回';
     });
-    code.forEach((el,i)=>el.classList.toggle('used',bits[1-i]==='1'));
+    digits.forEach((el,i)=>el.textContent=key[i]??'–');
     $('#last').textContent=n?bits+'　→　'+correctionName(+bits[1],+bits[0]):'—';
-    $('.readback').innerHTML=hits.map((hit,i)=>`<div>入力 |${i}⟩ → <b class="bob">出力 ${n?'|'+outputs[i]+'⟩':'—'}</b><strong>${n?hit+' / '+n+' 回一致':'実行待ち'}</strong></div>`).join('');
+    $('.readback').innerHTML='<div>入力 |1⟩　→　<b class="bob">出力 '+(n?'|'+key[0]+'⟩':'—')+'</b></div>';
   }
   function run(times,sample){
     for(let j=0;j<times;j++){
-      const r=sample??Math.random();
-      for(const i of [0,1]){
-        const shot=simulate(i*Math.PI,r);
-        bits=shot.bits;
-        const out=fixState(shot.state,+bits[1],+bits[0]);
-        outputs[i]=Math.abs(out[1])>1-1e-9?1:0;
-        if(Math.abs(out[i])>1-1e-9) hits[i]++;
-      }
-      counts[labels.indexOf(bits)]++;
+      const shot=simulate(Math.PI,sample??Math.random());
+      bits=shot.bits;
+      const out=fixState(shot.state,+bits[1],+bits[0]);
+      key=(Math.abs(out[1])>1-1e-9?'1':'0')+bits[1]+bits[0];
+      counts[labels.indexOf(key)]++;
       n++;
     }
     render();
   }
-  function reset(){ n=0; bits=''; counts=[0,0,0,0]; hits=[0,0]; outputs=[]; render() }
+  function reset(){ n=0; bits=''; key=''; counts=[0,0,0,0]; render() }
   document.querySelectorAll('[data-run]').forEach(btn=>btn.onclick=()=>{btn.blur();run(+btn.dataset.run)});
   $('#clear').onclick=e=>{e.currentTarget.blur();reset()};
   reset();
   onEnter.auto=reset;
-  addEventListener('beforeprint',()=>{reset();run(1,.8)});
+  addEventListener('beforeprint',()=>{if(!n)run(1,.6)});
 }
 
 /* 量子もつれ交換 */
