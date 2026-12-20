@@ -229,7 +229,7 @@ button.b.playing { background:var(--blue); color:white }
 #intro-scene { display:block; width:100%; fill:var(--ink); font-size:25px; font-weight:650; text-anchor:middle }
 #intro-scene .intro-name { font-size:29px; font-weight:800 }
 #intro-scene .intro-digit { font:700 48px var(--mono) }
-#intro-scene .intro-small { fill:var(--muted); font-size:21px }
+#intro-controls .dots { display:none }
 
 /* プログラム、まとめ、復習問題 */
 .tp-code { margin:0; font:20px/1.7 var(--mono); white-space:pre }
@@ -344,7 +344,7 @@ body.overview #ink,body.overview #penbar{display:none}
 
 <section class="slide" data-id="intro">
   <div class="chap">第9章 量子テレポーテーション ／ 9.3 量子テレポーテーションの方法</div>
-  <h2>アリスの量子状態をボブの量子ビットに移す<small>9.3（pp. 226–233）</small></h2>
+  <h2>アリスからボブへ量子状態を移す<small>9.3（pp. 226–233）</small></h2>
   <div class="body intro-body">
     <div class="intro-phases" role="group" aria-label="アニメーションの段階">
       <button type="button">初期状態</button>
@@ -353,7 +353,7 @@ body.overview #ink,body.overview #penbar{display:none}
       <button type="button">2ビットを送る</button>
       <button type="button">ボブが補正する</button>
     </div>
-    <svg id="intro-scene" viewBox="0 0 1160 366" role="img" aria-label="最初はアリスだけが入力の量子ビットを持つ。もつれを共有した後、アリスが入力と共有ペアの片方を測定し、結果が01だった例。ボブは古典通信で01を受け取り、Xで補正して元の状態を得る。矢印は量子状態を表す。">
+    <svg id="intro-scene" viewBox="0 0 1160 366" role="img" aria-label="最初はアリスだけが入力の量子ビットを持つ。もつれを共有した後、アリスが入力 q₀ と共有ペアの片方 q₁ を一緒に測定し、結果が01だった例。ボブは古典通信で01を受け取り、Xで補正して元の状態を得る。矢印は量子状態を表す。">
       <defs>
         <radialGradient id="intro-glass" cx=".32" cy=".22" r=".83">
           <stop stop-color="white"/><stop offset=".72" stop-color="white" stop-opacity=".55"/><stop offset="1" stop-color="white" stop-opacity=".08"/>
@@ -373,65 +373,59 @@ body.overview #ink,body.overview #penbar{display:none}
           <path d="M0 0L-17 -9V9Z"/>
         </g>
       </defs>
-      <g fill="var(--blue)">
-        <text class="intro-name" x="170" y="38">アリス</text>
-        <path d="M52 29H100 M240 29H288" stroke="currentColor" class="alice" stroke-width="2"/>
-      </g>
-      <g fill="var(--purple)">
-        <text class="intro-name" x="990" y="38">ボブ</text>
-        <path d="M872 29H930 M1050 29H1108" stroke="currentColor" class="bob" stroke-width="2"/>
-      </g>
-      <g data-frames="0">
-        <text x="580" y="162" class="intro-small">移したい量子状態</text>
-        <text x="580" y="219" fill="var(--blue)" style="font:600 36px var(--math)">|φ⟩ = a|0⟩ + b|1⟩</text>
-        <text x="990" y="194" fill="var(--purple)">まだ量子ビットを持たない</text>
-      </g>
-      <g data-frames="1234" transform="translate(990 185)" class="bob">
+      <text class="intro-name" x="280" y="38" fill="var(--blue)">アリス</text>
+      <text class="intro-name" x="954" y="38" fill="var(--purple)">ボブ</text>
+      <text data-frames="0" x="954" y="194" fill="var(--muted)">量子ビットなし</text>
+      <g data-frames="1234" transform="translate(954 185)" class="bob">
         <use href="#intro-sphere"/>
         <g id="intro-output"><line stroke="currentColor" stroke-width="6"/><use href="#intro-vector"/></g>
       </g>
-      <g data-frames="01">
-        <g transform="translate(170 185)" class="alice">
+      <text id="intro-bob-label" x="954" y="333" fill="var(--purple)"></text>
+      <g id="intro-alice" data-frames="012" class="alice">
+        <g id="intro-q0">
           <use href="#intro-sphere"/>
           <g id="intro-input"><line stroke="currentColor" stroke-width="6"/><use href="#intro-vector"/></g>
+          <text y="148" fill="currentColor">q₀　|φ⟩</text>
         </g>
-        <text x="170" y="339" fill="var(--blue)">入力 q₀　|φ⟩</text>
+        <g id="intro-q1" data-frames="12" transform="translate(410 185)">
+          <use href="#intro-sphere"/>
+          <text y="148" fill="currentColor">q₁</text>
+        </g>
       </g>
       <g data-frames="1">
-        <circle cx="380" cy="185" r="35" fill="var(--blue-l)" stroke="var(--blue)" stroke-width="2"/>
-        <text x="380" y="193" fill="var(--blue)">q₁</text>
         <path id="intro-wave" stroke="url(#intro-link)" stroke-width="3" fill="none"/>
-        <text x="649" y="126">量子もつれ</text>
-        <text x="649" y="268" class="intro-small">q₁ と q₂ をペアで用意</text>
-        <text x="990" y="339" fill="var(--purple)">ペアの片方 q₂</text>
+        <text x="682" y="130">量子もつれ</text>
       </g>
-      <g id="intro-results" data-frames="234">
+      <g id="intro-meter" data-frames="2" stroke="var(--amber)" fill="none">
+        <rect x="26" y="62" width="508" height="246" rx="18" stroke-width="3" fill="#ffdc58" fill-opacity=".11"/>
+        <g transform="translate(280 207)" stroke-linecap="round">
+          <path d="M-57 0A57 57 0 0 1 57 0" stroke-width="6"/>
+          <path d="M-46 0h7 M-32 -32l5 5 M0 -46v7 M32 -32l-5 5 M46 0h-7" stroke-width="3"/>
+          <path id="intro-needle" d="M0 0V-51" stroke-width="5"/>
+          <circle r="7" fill="var(--amber)"/>
+        </g>
+        <text x="280" y="255" stroke="none" fill="#874700">測定中</text>
+      </g>
+      <g id="intro-results" data-frames="234" transform="translate(280 185)">
         <g fill="var(--yellow)" stroke="var(--amber)" stroke-width="2">
-          <rect x="65" y="142" width="88" height="86" rx="6"/><rect x="187" y="142" width="88" height="86" rx="6"/>
+          <rect x="-96" y="-44" width="88" height="88" rx="7"/>
+          <rect x="8" y="-44" width="88" height="88" rx="7"/>
         </g>
-        <text x="109" y="117">m₀</text><text x="231" y="117">m₁</text>
-        <text class="intro-digit" x="109" y="201">0</text><text class="intro-digit" x="231" y="201">1</text>
-        <text x="170" y="281" fill="var(--blue)">測定結果の例</text>
-        <text x="170" y="339" class="intro-small">元の |φ⟩ は残らない</text>
+        <text class="intro-digit" x="-52" y="17">0</text>
+        <text class="intro-digit" x="52" y="17">1</text>
+        <text y="105" fill="var(--blue)">測定結果の例</text>
       </g>
-      <g data-frames="2">
-        <text x="580" y="164" fill="var(--blue)">q₀ と q₁ を一緒に測定</text>
-        <text x="580" y="218">測定結果は古典情報の2ビット</text>
-      </g>
-      <g data-frames="34">
-        <text x="580" y="112" fill="#874700">古典通信（2ビット）</text>
-        <path d="M316 181H825 M316 189H825" fill="none" stroke="var(--amber)" stroke-width="2.5"/>
-        <path d="M822 173L846 185L822 197Z" fill="var(--amber)"/>
-        <g id="intro-bits" transform="translate(755 185)">
-          <rect x="-55" y="-28" width="110" height="56" rx="6" fill="var(--yellow)" stroke="var(--amber)" stroke-width="2"/>
-          <text x="0" y="10" style="font:700 32px var(--mono)">0 1</text>
+      <g data-frames="3">
+        <path d="M406 181H805 M406 189H805" fill="none" stroke="var(--amber)" stroke-width="2.5"/>
+        <path d="M802 173L826 185L802 197Z" fill="var(--amber)"/>
+        <g id="intro-bits">
+          <rect x="-46" y="-27" width="92" height="54" rx="6" fill="var(--yellow)" stroke="var(--amber)" stroke-width="2"/>
+          <text y="10" style="font:700 30px var(--mono)">0 1</text>
         </g>
       </g>
-      <text id="intro-bob-label" x="990" y="339" fill="var(--purple)"></text>
       <g data-frames="4">
-        <rect x="490" y="243" width="180" height="44" rx="4" fill="var(--yellow)" stroke="var(--amber)"/>
-        <text x="580" y="273" font-size="22">01 なら X</text>
-        <text x="580" y="339" style="font:600 26px var(--math)">X (a|1⟩ + b|0⟩) = a|0⟩ + b|1⟩</text>
+        <rect x="531" y="154" width="170" height="62" rx="6" fill="var(--yellow)" stroke="var(--amber)"/>
+        <text x="616" y="194">X で補正</text>
       </g>
     </svg>
     <div id="intro-controls" class="tp-controls" data-manual></div>
@@ -784,7 +778,9 @@ function stepper(root, n, show, ms = 1700) {
   const phases = [...document.querySelectorAll('.intro-phases button')];
   const bits = $('#intro-bits'), wave = $('#intro-wave'), output = $('#intro-output');
   const label = $('#intro-bob-label');
-  const results = $('#intro-results');
+  const q0 = $('#intro-q0'), q1 = $('#intro-q1');
+  const alice = $('#intro-alice'), results = $('#intro-results');
+  const meter = $('#intro-meter'), needle = $('#intro-needle');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let frame, phase;
 
@@ -800,21 +796,35 @@ function stepper(root, n, show, ms = 1700) {
   }
   vector($('#intro-input'), 0);
 
+  // 2球を一つの計器で測定し、入力が消えた後にだけ結果を見せる。
+  function measure(progress) {
+    const fade = (from, to) => Math.max(0, Math.min(1, (progress - from) / (to - from)));
+    const sweep = fade(.16, .62);
+    // メーターを表示する前に、両方の球を同じ比率で小さくする。
+    const scale = 1 - .42 * fade(0, .16);
+    q0.setAttribute('transform', 'translate(150 185) scale(' + scale + ')');
+    q1.setAttribute('transform', 'translate(410 185) scale(' + scale + ')');
+    needle.setAttribute('transform', 'rotate(' + (-78 + 123 * (1 - Math.cos(Math.PI * sweep)) / 2) + ')');
+    meter.style.opacity = fade(.13, .22) * (1 - fade(.64, .80));
+    alice.style.opacity = 1 - fade(.27, .62);
+    results.style.opacity = fade(.78, 1);
+  }
+
   function draw(progress) {
     const t = progress * progress * (3 - 2 * progress);
     if (phase === 1) {
-      // 定在波の両端は q₁ と q₂ に固定する。
-      const a = 28 * Math.cos(t * 4 * Math.PI);
+      // q₁ と q₂ の球面を結ぶ。各量子ビット単独のブロッホベクトルはゼロ。
+      const a = 24 * Math.cos(t * 4 * Math.PI);
       wave.setAttribute('d', [a, -a].map(h =>
-        'M415 185q60 ' + 2*h + ' 120 0t120 0t120 0t120 0').join(' '));
+        'M506 185q44 ' + 2*h + ' 88 0t88 0t88 0t88 0').join(' '));
     }
-    results.style.opacity = phase === 2 ? t : 1;
-    if (phase === 3) bits.setAttribute('transform', 'translate(' + (375 + 380 * t) + ' 185)');
-    const received = phase === 3 && t === 1;
+    if (phase === 2) measure(progress);
+    if (phase === 3) bits.setAttribute('transform', 'translate(' + (452 + 296 * t) + ' 185)');
+    const received = phase === 3 && progress === 1;
     output.style.visibility = received || phase === 4 ? 'visible' : 'hidden';
     if (phase === 4 || received) vector(output, phase === 4 ? Math.PI * (1 + t) : Math.PI);
-    label.textContent = phase <= 1 ? '' : received ? '補正前　X|φ⟩' :
-      phase === 4 ? (t === 1 ? '出力 q₂　|φ⟩' : 'X で補正中') : 'q₂　結果を待つ';
+    label.textContent = phase === 0 ? '' : received ? '補正前　q₂' :
+      phase === 4 && progress === 1 ? '出力 q₂　|φ⟩' : 'q₂';
   }
   function finish() {
     cancelAnimationFrame(frame);
@@ -823,6 +833,10 @@ function stepper(root, n, show, ms = 1700) {
   const controls = stepper('#intro-controls', phases.length, step => {
     cancelAnimationFrame(frame);
     phase = step;
+    // タブを測定の途中で切り替えた場合も、次の図に透明度を引き継がない。
+    alice.style.opacity = results.style.opacity = 1;
+    q1.setAttribute('transform', 'translate(410 185)');
+    q0.setAttribute('transform', step === 0 ? 'translate(280 185)' : 'translate(150 185)');
     phases.forEach((item, i) => {
       if (i === step) item.setAttribute('aria-current', 'step');
       else item.removeAttribute('aria-current');
@@ -832,7 +846,7 @@ function stepper(root, n, show, ms = 1700) {
     });
     if (step === 0 || reduceMotion.matches || !scene.closest('.active')) return draw(1);
     const start = performance.now();
-    const duration = [0, 3200, 800, 1800, 1400][step];
+    const duration = [0, 3200, 2200, 1800, 1400][step];
     function animate(now) {
       const progress = Math.min(1, Math.max(0, (now - start) / duration));
       draw(progress);
