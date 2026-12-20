@@ -159,6 +159,7 @@ button.b.playing { background:var(--blue); color:white }
 .qcs .w,.qcs .vl,.qcs .mi { stroke:var(--ink); stroke-width:2.7; fill:none }
 .qcs .w { stroke:var(--blue) }
 .qcs .nm { font-size:24px; fill:var(--blue); font-weight:700; font-style:italic }
+.qcs .owner { font:700 24px "Hiragino Sans","Noto Sans CJK JP",sans-serif; text-anchor:middle; fill:currentColor }
 .qcs .init { font-size:22px }
 .qcs .input-focus { fill:var(--blue); font-weight:700 }
 .qcs .input-line { stroke:var(--amber); stroke-width:4; stroke-linecap:round }
@@ -514,7 +515,7 @@ body.overview #ink,body.overview #penbar{display:none}
       <button type="button" data-phase="correct">ボブが補正する</button>
       <button type="button" data-phase="compare">初期状態と一致</button>
     </div>
-    <svg id="intro-scene" viewBox="0 0 1160 366" role="img" aria-label="目標はアリスの初期状態をボブの量子ビットに再現すること。最初はアリスだけが入力の量子ビットを持つ。ベル対を共有した後、アリスが入力 q₀ と共有ペアの片方 q₁ を一緒に測定し、結果が01だった例。ボブは古典通信で01を受け取り、Xで補正する。測定前のアリスの入力と補正後のボブの出力が一致する。矢印は量子状態を表す。">
+    <svg id="intro-scene" viewBox="0 0 1160 366" role="img" aria-label="目標はアリスの初期状態をボブの量子ビットに再現すること。最初はアリスだけが入力の量子ビットを持つ。ベル対を共有した後、アリスが入力 q₀ と共有ペアの片方 q₁ を一緒に測定し、結果が01だった例。この測定でボブの q₂ は X|φ⟩ に確定する。ボブは古典通信で01を受け取ると、必要な補正が X だとわかり、q₂ に X をかける。測定前のアリスの入力と補正後のボブの出力が一致する。矢印は量子状態を表す。">
       <defs>
         <radialGradient id="intro-glass" cx=".32" cy=".22" r=".83">
           <stop stop-color="white"/><stop offset=".72" stop-color="white" stop-opacity=".55"/><stop offset="1" stop-color="white" stop-opacity=".08"/>
@@ -604,9 +605,13 @@ body.overview #ink,body.overview #penbar{display:none}
           <rect x="-96" y="-44" width="88" height="88" rx="7"/>
           <rect x="8" y="-44" width="88" height="88" rx="7"/>
         </g>
+        <g fill="var(--blue)">
+          <text x="-52" y="-65">q₀</text>
+          <text x="52" y="-65">q₁</text>
+        </g>
         <text class="intro-digit" x="-52" y="17">0</text>
         <text class="intro-digit" x="52" y="17">1</text>
-        <text y="105" fill="var(--blue)">q₀ と q₁ の測定例</text>
+        <text y="97" fill="var(--blue)">測定結果の例</text>
       </g>
       <g data-frames="send">
         <path d="M406 181H805 M406 189H805" fill="none" stroke="var(--amber)" stroke-width="2.5"/>
@@ -615,10 +620,15 @@ body.overview #ink,body.overview #penbar{display:none}
           <rect x="-46" y="-27" width="92" height="54" rx="6" fill="var(--yellow)" stroke="var(--amber)" stroke-width="2"/>
           <text y="10" style="font:700 30px var(--mono)">0 1</text>
         </g>
+        <g id="intro-received" fill="var(--purple)">
+          <text x="748" y="136" font-size="22">受信</text>
+          <text x="748" y="253" font-size="23">補正は X</text>
+        </g>
       </g>
-      <g id="intro-correction" data-frames="correct">
-        <rect x="531" y="154" width="170" height="62" rx="6" fill="var(--yellow)" stroke="var(--amber)"/>
-        <text x="616" y="194">X で補正</text>
+      <g id="intro-correction" data-frames="correct" transform="translate(748 185)">
+        <rect x="-73" y="-29" width="146" height="58" rx="6" fill="var(--yellow)" stroke="var(--amber)" stroke-width="2"/>
+        <text y="9">X で補正</text>
+        <path d="M73 0H96m-9 -8 9 8-9 8" stroke="var(--amber)" stroke-width="3" fill="none"/>
       </g>
     </svg>
     <div id="intro-controls" class="tp-controls stpr">
@@ -924,7 +934,8 @@ window.onEnter = window.onEnter || {};
 /* 回路は左から右に進む。量子ビットの所有者に合わせて線とラベルを色分けする。 */
 function drawQC(root, options) {
   const { n, ops, inputs = [], names = [], bobWire, colW, rowH = 56 } = options;
-  const left = inputs.length ? 98 : 48;
+  const ownerWidth = 100;
+  const left = ownerWidth + (inputs.length ? 98 : 48);
   const X = col => left + 18 + (col + .5) * colW;
   const Y = wire => 36 + wire * rowH;
   const W = X(Math.max(...ops.map(op => op.col))) + colW / 2 + 22;
@@ -932,9 +943,20 @@ function drawQC(root, options) {
   const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'qcs' }, $(root));
   const highlight = el('g', {}, svg);
   const groups = [];
+  // 同じ人が持つ連続した量子ビットを括弧でまとめる。
+  for (let start = 0; start < n;) {
+    const bob = start === bobWire;
+    let end = start;
+    while (end + 1 < n && (end + 1 === bobWire) === bob) end++;
+    const group = el('g', { class: bob ? 'bob' : 'alice' }, svg);
+    text(group, 39, (Y(start) + Y(end)) / 2 + 8, bob ? 'ボブ' : 'アリス', { class:'owner' });
+    el('path', { d:'M99 ' + (Y(start)-19) + 'h-10V' + (Y(end)+19) + 'h10',
+      stroke:'currentColor', 'stroke-width':2.5, fill:'none' }, group);
+    start = end + 1;
+  }
   for (let q = 0; q < n; q++) {
     const owner = q === bobWire ? 'bob' : 'alice';
-    text(svg, 6, Y(q) + 7, names[q] ?? `q_{${q}}`, { class: 'nm ' + owner });
+    text(svg, ownerWidth + 6, Y(q) + 7, names[q] ?? `q_{${q}}`, { class: 'nm ' + owner });
     if (inputs[q]) text(svg, left - 49, Y(q) + 7, inputs[q], { class: 'init', 'data-input': q });
     const measurement = ops.find(op => op.g === 'M' && op.q === q);
     const end = measurement ? X(measurement.col) : W - 6;
@@ -1023,7 +1045,7 @@ function stepper(root, n, show, ms = 1700) {
   const scene = $('#intro-scene');
   const phases = [...document.querySelectorAll('.intro-phases button')];
   const bits = $('#intro-bits'), wave = $('#intro-wave'), output = $('#intro-output');
-  const label = $('#intro-bob-label');
+  const label = $('#intro-bob-label'), receipt = $('#intro-received');
   const q0 = $('#intro-q0'), q1 = $('#intro-q1');
   const alice = $('#intro-alice'), results = $('#intro-results');
   const meter = $('#intro-meter'), needle = $('#intro-needle');
@@ -1053,7 +1075,10 @@ function stepper(root, n, show, ms = 1700) {
     needle.setAttribute('transform', 'rotate(' + (-78 + 123 * (1 - Math.cos(Math.PI * sweep)) / 2) + ')');
     meter.style.opacity = fade(.13, .22) * (1 - fade(.64, .80));
     alice.style.opacity = 1 - fade(.27, .62);
-    results.style.opacity = fade(.78, 1);
+    // 測定結果 01 に対応する状態を、古典通信より先に示す。
+    const read = fade(.78, 1);
+    results.style.opacity = output.style.opacity = read;
+    label.textContent = read > 0 ? 'q₂ の状態が確定' : 'q₂';
   }
 
   // 目的では、手順を進めずに、再現したい状態だけを先に示す。
@@ -1085,11 +1110,11 @@ function stepper(root, n, show, ms = 1700) {
     }
     if (phase === 'measure') measure(progress);
     if (phase === 'send') {
-      bits.setAttribute('transform', 'translate(' + (452 + 296 * t) + ' 185)');
-      const received = progress === 1;
-      output.style.visibility = received ? 'visible' : 'hidden';
-      label.textContent = received ? '補正前　q₂' : 'q₂';
-      if (received) vector(output, Math.PI);
+      // 受信でわかるのは入力との関係。q₂ の向きは補正するまで変えない。
+      const travel = portion(progress, 0, .76);
+      bits.setAttribute('transform', 'translate(' + (452 + 296 * travel) + ' 185)');
+      receipt.style.opacity = portion(progress, .76, .94);
+      label.textContent = travel === 1 ? '補正前の q₂　X|φ⟩' : '補正前の q₂';
     }
     if (phase === 'correct') {
       const rotation = portion(progress, .06, .94);
@@ -1144,7 +1169,10 @@ function stepper(root, n, show, ms = 1700) {
     q1.setAttribute('transform', 'translate(410 185)');
     q0.setAttribute('transform', phase === 'start' ? 'translate(280 185)' : 'translate(150 185)');
     const compare = phase === 'compare';
-    output.style.visibility = phase === 'correct' || compare ? 'visible' : 'hidden';
+    const measured = phase === 'measure' || phase === 'send';
+    output.style.visibility = measured || phase === 'correct' || compare ? 'visible' : 'hidden';
+    output.style.opacity = 1;
+    if (measured) vector(output, Math.PI);
     if (compare) vector(output, 0);
     label.textContent = compare ? '出力 q₂　|φ⟩' : phase === 'goal' || phase === 'start' ? '' : 'q₂';
     if (animate) loop();
@@ -1254,7 +1282,7 @@ function actors(){
     <g class="sending"><path d="M209 139H365 M209 145H365 M360 133L375 142L360 151" stroke="var(--amber)" stroke-width="2" fill="none"/>
       <g class="packet"><rect x="-30" y="-19" width="60" height="38" rx="4" stroke="var(--amber)" fill="var(--yellow)"/><text y="8"/></g>
     </g>
-    <g class="apply"><rect x="235" y="117" width="120" height="50" rx="4" stroke="var(--amber)" fill="var(--yellow)"/><text x="295" y="150"/></g>
+    <g class="apply"><rect x="265" y="117" width="108" height="50" rx="4" stroke="var(--amber)" fill="var(--yellow)"/><text x="319" y="150"/></g>
   </svg>`;
 }
 function compareDiagram(panel){
@@ -1363,7 +1391,7 @@ function compareDiagram(panel){
     if(step===3) orient(a0,.8,0,0,'q₀');
     const h=Math.PI/2*p(.02,.34);
     orient(a1,(1-link)*Math.sin(h)*(step===0),0,(1-link)*Math.cos(h)*(step===0),'q₁');
-    const visible=step===3?p(.83,.91):step===4?1:0;
+    const visible=read;
     let state=rotated((z?-.6:.6)*visible,(x?-.8:.8)*visible,Math.PI*rx,Math.PI*rz);
     if(step===0) state=[0,0,1-link];
     orient(b2,...state,done?'q₂  |φ⟩':step===3&&visible?'補正前 q₂':'q₂');
@@ -1479,7 +1507,7 @@ print(job.result().get_counts())
     index=i;
     tabs.forEach((button,k)=>button.setAttribute('aria-pressed',i===k));
     qc.set(i-1);
-    qc.svg.setAttribute('aria-label',descriptions[i]);
+    qc.svg.setAttribute('aria-label','q₀・q₁ はアリス、q₂ はボブ。'+descriptions[i]);
     wires.forEach((wire,q)=>{
       const m=ops.find(op=>op.g==='M' && op.q===q && op.k<i);
       wire.setAttribute('x2',m?qc.X(m.col):qc.W-6);
