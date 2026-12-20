@@ -346,6 +346,7 @@ button.b.playing { background:var(--blue); color:white }
 .duo .card+div h3 { color:var(--purple) }
 .duo .card { border-top:4px solid var(--blue); padding:20px 22px }
 .duo .card+div { border-top-color:var(--purple) }
+[data-id=retry] svg { fill:var(--ink); font-size:22px }
 .net-line { text-align:center; font-size:25px; font-weight:600 }
 @media (prefers-reduced-motion:no-preference) {
   .near,.joint,.far { transition:opacity .38s }
@@ -525,8 +526,65 @@ body.overview #ink,body.overview #penbar{display:none}
   <div class="door-wrap">
   <div class="door-num">1</div><div>
   <div class="door-label pop"><span class="door-book">第9章 量子テレポーテーション</span>SECTION 1</div>
-  <h1 class="pop">量子テレポーテーションの方法</h1><p class="door-lead pop">9.3（pp. 226–233）</p>
+  <h1 class="pop">量子テレポーテーションの方法</h1><p class="door-lead pop">9.2–9.3（pp. 224–233）</p>
   </div></div><div class="pageno"></div>
+</section>
+
+<section class="slide" data-id="retry">
+  <div class="chap">第9章 量子テレポーテーション ／ 9.2 量子テレポーテーションとは？</div>
+  <h2>送信中に失われたら、もう一度送れる？<small>9.2（p. 224）・量子複製不可能定理の例</small></h2>
+  <div class="body net">
+    <div class="duo">
+      <div class="card">
+        <h3>古典データ</h3>
+        <svg viewBox="0 0 520 313" role="img" aria-label="アリスが送った 1010 が途中で失われても、手元に残した元データをコピーしてボブに再送できる。">
+          <defs>
+            <g id="retry-people">
+              <use href="#portrait-alice" transform="translate(6 5) scale(.78)"/>
+              <text x="97" y="39" fill="var(--blue)">アリス</text>
+              <use href="#portrait-bob" transform="translate(390 5) scale(.78)"/>
+              <text x="478" y="39" fill="var(--purple)">ボブ</text>
+            </g>
+            <g id="retry-loss">
+              <path d="M284 123H390" stroke="var(--border)" stroke-width="2.5" stroke-dasharray="7 8"/>
+              <path d="M381 115L391 123L381 131" fill="none" stroke="var(--border)" stroke-width="2.5"/>
+              <text x="260" y="83" fill="#984400">途中で消失</text>
+              <circle cx="260" cy="123" r="21" fill="#fff3da" stroke="var(--amber)" stroke-width="2"/>
+              <path d="M251 114l18 18m0-18-18 18" stroke="#984400" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M8 184H512" stroke="#b6cbe6" stroke-width="1.5"/>
+            </g>
+            <g id="retry-data">
+              <rect x="-52" y="-27" width="104" height="54" rx="5" fill="white" stroke="currentColor" stroke-width="2.5"/>
+              <text y="10" fill="currentColor" font-family="var(--mono)" font-size="31">1010</text>
+            </g>
+          </defs>
+          <use href="#retry-people"/>
+          <use href="#retry-loss"/>
+          <use href="#retry-data" x="72" y="123" class="alice"/>
+          <path d="M125 120H237M125 126H237" fill="none" stroke="var(--blue)" stroke-width="2.5"/>
+          <use href="#retry-data" x="72" y="250" class="alice"/>
+          <path d="M125 247H394M125 253H394M382 239L396 250L382 261" stroke="var(--blue)" fill="none" stroke-width="2.5"/>
+          <text x="260" y="231" fill="var(--blue)">コピーを再送</text>
+          <use href="#retry-data" x="448" y="250" class="bob"/>
+        </svg>
+        <b>手元に元のデータを残せる</b>
+      </div>
+      <div class="card">
+        <h3>未知の量子状態</h3>
+        <svg viewBox="0 0 520 313" role="img" aria-label="アリスが持つ未知の状態の量子ビットは1個だけ。完全なコピーを残せないため、その量子ビットを直接送って失うと、同じ状態を再送できない。">
+          <use href="#retry-people"/>
+          <use href="#retry-loss"/>
+          <g transform="translate(72 123) scale(.43)" class="alice">
+            <use href="#intro-sphere"/><use href="#intro-state"/>
+          </g>
+          <path d="M123 123H237" stroke="var(--purple)" stroke-width="3.5"/>
+          <circle cx="72" cy="250" r="41" fill="none" stroke="var(--border)" stroke-width="2.5" stroke-dasharray="6 6"/>
+          <text x="260" y="258" fill="var(--purple)">再送できない</text>
+        </svg>
+        <b>完全なコピーを残せない</b>
+      </div>
+    </div>
+  </div><div class="pageno"></div>
 </section>
 
 <section class="slide" data-id="intro">
@@ -979,14 +1037,14 @@ body.overview #ink,body.overview #penbar{display:none}
 
 <section class="slide" data-id="summary">
   <div class="chap">第9章 量子テレポーテーション</div>
-  <h2>まとめ<small>9.3–9.5（pp. 226–242）</small></h2>
+  <h2>まとめ<small>9.2–9.5（pp. 224–242）</small></h2>
   <div class="body"><div class="tp-cols tp-summary"><div class="sumlist"><div class="sl"><span class="sl-n">1</span>元の状態を残さず、量子状態を移す</div><div class="sl"><span class="sl-n">2</span>測定結果は4通りで、各確率は1/4</div><div class="sl"><span class="sl-n">3</span>受け取ったビットで X と Z を選ぶ</div><div class="sl"><span class="sl-n">4</span>量子もつれ交換で離れた2台をつなぐ</div></div><div class="card"><svg class="tp-svg" viewBox="0 0 560 280" role="img" aria-label="測定前のアリスの入力が、補正後のボブの出力と一致する。アリスに元の状態は残らない。"><rect x="18" y="18" width="152" height="48" rx="5" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="2"/><text x="94.0" y="49.26" text-anchor="middle" font-size="22">アリス</text><rect x="390" y="18" width="152" height="48" rx="5" fill="var(--purple-l)" stroke="var(--ink)" stroke-width="2"/><text x="466.0" y="49.26" text-anchor="middle" font-size="22">ボブ</text><rect x="18" y="84" width="152" height="48" rx="5" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="2"/><text x="94.0" y="115.26" text-anchor="middle" font-size="20">測定前　|φ⟩₀</text><line x1="187" y1="108" x2="373" y2="108" stroke="var(--ink)" stroke-width="4" stroke-dasharray=""/><path d="M362 101l11 7l-11 7" fill="none" stroke="var(--ink)" stroke-width="4"/><text x="280" y="96" text-anchor="middle" font-size="19">測定 → 補正</text><rect x="390" y="84" width="152" height="48" rx="5" fill="var(--purple-l)" stroke="var(--ink)" stroke-width="2"/><text x="466.0" y="115.26" text-anchor="middle" font-size="20">補正後　|φ⟩₂</text><rect x="18" y="155" width="152" height="46" rx="5" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="2"/><text x="94.0" y="185.26" text-anchor="middle" font-size="22">q₁</text><line x1="170" y1="178" x2="390" y2="178" stroke="var(--blue)" stroke-width="4" stroke-dasharray="8 6"/><text x="280" y="168" text-anchor="middle" font-size="20">量子もつれ</text><rect x="390" y="155" width="152" height="46" rx="5" fill="var(--purple-l)" stroke="var(--ink)" stroke-width="2"/><text x="466.0" y="185.26" text-anchor="middle" font-size="22">q₂</text><path d="M70 252H490M70 257H490M480 246l11 8-11 9" fill="none" stroke="var(--amber)" stroke-width="2.5"/><text x="280" y="240" text-anchor="middle" font-size="20">測定結果 m₀m₁（古典2ビット）</text></svg></div></div></div>
   <div class="pageno"></div>
 </section>
 
 <section class="slide" data-id="quiz">
   <div class="chap">第9章 量子テレポーテーション</div>
-  <h2>復習問題<small>9.3–9.5</small><button class="b qz-all" data-quiz-all>答えをぜんぶ表示</button></h2>
+  <h2>復習問題<small>9.2–9.5</small><button class="b qz-all" data-quiz-all>答えをぜんぶ表示</button></h2>
   <div class="body quiz q3c tp-quiz"><button type="button" class="qz"><span class="qz-q"><span class="qz-no">1</span><span>q₀・q₁ の結果が「01」。ボブは何をする？</span></span><span class="qz-a"><span class="qz-hide">クリックで答え</span><span class="qz-ans"><b>X</b>。m₁ = 1、m₀ = 0 なので。</span></span></button><button type="button" class="qz"><span class="qz-q"><span class="qz-no">2</span><span>結果が「10」。ボブの補正前が <span class="tp-math">(2|0⟩ − i|1⟩)/√5</span> なら補正後は？</span></span><span class="qz-a"><span class="qz-hide">クリックで答え</span><span class="qz-ans"><span class="tp-math">(2|0⟩ + i|1⟩)/√5</span>。Z が |1⟩ の符号を反転するので。</span></span></button><button type="button" class="qz"><span class="qz-q"><span class="qz-no">3</span><span>入力が <span class="tp-math">(2|0⟩ + |1⟩)/√5</span>。結果「01」の確率は？</span></span><span class="qz-a"><span class="qz-hide">クリックで答え</span><span class="qz-ans"><b>1/4</b>。振幅の二乗を足すと (4/5 + 1/5) / 4 なので。</span></span></button><button type="button" class="qz"><span class="qz-q"><span class="qz-no">4</span><span>m₀m₁ が「11」。プログラムが実行する補正の順番は？</span></span><span class="qz-a"><span class="qz-hide">クリックで答え</span><span class="qz-ans"><b>X → Z</b>。m₁ と m₀ がともに 1 で、両方の条件が成立するので。</span></span></button><button type="button" class="qz"><span class="qz-q"><span class="qz-no">5</span><span>もつれを共有した時点で、ボブは入力を復元できる？</span></span><span class="qz-a"><span class="qz-hide">クリックで答え</span><span class="qz-ans">まだできない。補正を選ぶには古典2ビットの到着が必要なので。</span></span></button><button type="button" class="qz"><span class="qz-q"><span class="qz-no">6</span><span>リピーターをはさんだ2組のもつれを1組につなぐ技術は？</span></span><span class="qz-a"><span class="qz-hide">クリックで答え</span><span class="qz-ans"><b>量子もつれ交換</b>。中継点で操作し、端の装置どうしをもつれさせるので。</span></span></button></div>
   <div class="pageno"></div>
 </section>
