@@ -266,11 +266,14 @@ button.b.playing { background:var(--blue); color:white }
 .formula [data-equation="1"] h3 { margin:0 0 8px }
 .formula [data-equation="1"] .tp-eq+h3 { margin-top:22px }
 .formula .tp-eq+h3 { margin-top:35px }
-.formula [data-equation="2"] h3 { margin:0 0 4px; font-size:20px; line-height:1.3 }
-.formula [data-equation="2"] .tp-eq { font-size:26px; line-height:1.24; margin:0 0 9px }
-[data-gate="CX"] h3:first-child,[data-gate="H"] h3:nth-of-type(2) { background:var(--yellow) }
-.formula [data-equation="2"] h3 { width:max-content; padding:0 12px; margin-inline:auto }
-.formula [data-equation="2"] .expanded { margin-bottom:7px }
+.formula [data-equation="2"]:not([hidden]) {
+  display:grid; grid-template-columns:max-content 1fr; align-items:center;
+  width:100%; row-gap:9px; column-gap:10px;
+}
+.formula [data-equation="2"] h3 { font-size:20px; line-height:1.5; margin:0; padding:0 8px }
+.formula [data-equation="2"] .tp-eq { font-size:26px; line-height:1.2; margin:0; white-space:nowrap }
+[data-gate="CX"] .after-cx,[data-gate="H"] .after-h { background:var(--yellow) }
+.formula [data-equation="2"] .tp-branches { grid-column:2 }
 .formula .tp-branches { font-size:25px; line-height:1.53; padding:0 }
 .tp-branches .frac { font-size:.66em; line-height:1 }
 .tp-branches .tp-sign { display:inline-block; width:22px; text-align:center }
@@ -302,26 +305,19 @@ button.b.playing { background:var(--blue); color:white }
 [data-id=build] .sync { gap:10px }
 .lab { display:grid; grid-template-columns:46fr 54fr; gap:22px; align-items:stretch }
 #full-code span { white-space:pre }
-#full-code { margin:0; padding:10px 20px; background:white; border:1px solid var(--border); border-left:5px solid var(--blue); border-radius:4px; font:500 19px/21px var(--mono) }
+#full-code { margin:0; padding:10px 20px; background:white; border:1px solid var(--border); border-left:5px solid var(--blue); border-radius:4px; font:500 19px/20px var(--mono) }
 .lab .card { display:flex; flex-direction:column; justify-content:space-between; padding:12px 22px }
 .lab-head { display:flex; align-items:center; justify-content:space-between; font-size:20px; gap:12px }
-#last { color:var(--purple); font-weight:700 }
-.read-bits { display:flex; gap:12px; text-align:center; font:600 17px var(--mono) }
-.read-bits div { flex:1; display:flex; align-items:center; justify-content:space-evenly; background:var(--blue-l); padding:6px 0; border-bottom:2px solid }
-.read-bits output { font-size:29px }
-.read-bits .bob { background:var(--purple-l) }
-#bars>div { display:grid; grid-template-columns:52px 1fr 82px; align-items:center; gap:12px; padding:4px 10px; font:700 21px var(--mono); color:var(--blue) }
+#counts-output { padding:9px 12px; color:var(--ink); font:600 19px/1.4 var(--mono); background:#edf5ff; border-left:4px solid var(--blue); white-space:pre }
+#bars, #bob-totals { display:grid; grid-template-columns:1fr 1fr; column-gap:28px }
+#bars { grid-template-rows:repeat(4,auto); grid-auto-flow:column; row-gap:7px; padding:5px 0 }
+#bars>div { display:grid; grid-template-columns:45px 1fr 68px; align-items:center; gap:6px; font:700 21px var(--mono); color:var(--blue) }
 #bars>div>div { background:#eaf2ff; height:17px }
-#bars i { display:block; background:var(--blue); height:100%; transition:width .35s }
-#bars output { text-align:right; font-size:19px }
-#bars .recent { background:var(--yellow) }
-.readback { border-top:1px solid var(--border); padding-top:6px; font:23px var(--math); text-align:center }
-.run-buttons:not([hidden]) { display:flex; gap:12px }
-.run-buttons .b { font-size:19px }
-.lab p { color:var(--muted); font-size:15px }
-#counts-output { display:block; padding:7px 9px; color:var(--ink); font:600 19px/1.22 var(--mono); background:#edf5ff; border-left:4px solid var(--blue); overflow-wrap:anywhere }
-.lab #bars>div { padding:1px 10px }
-.lab .readback { padding-top:2px }
+#bars i { display:block; background:var(--blue); height:100% }
+#bars output { text-align:right; font-size:18px; font-weight:500; color:var(--ink) }
+.readback { border-top:1px solid var(--border); padding-top:8px; font-weight:650; font-size:20px; text-align:center }
+#bob-totals b { display:flex; justify-content:space-evenly; padding:6px; background:var(--purple-l); color:var(--purple); font-size:21px }
+#bob-totals span { font-family:var(--mono) }
 
 /* ストリング図式。ベル対・ベル効果は正規化したものを使う。 */
 .net.strings { gap:10px }
@@ -376,7 +372,7 @@ button.b.playing { background:var(--blue); color:white }
   .near,.joint,.far { transition:opacity .38s }
 }
 @media print {
-  .near,.joint,.far,#bars i { transition:none }
+  .near,.joint,.far { transition:none }
   .run-buttons { visibility:hidden }
 }
 
@@ -624,7 +620,7 @@ body.overview #ink,body.overview #penbar{display:none}
       <button type="button" data-phase="correct">ボブが補正する</button>
       <button type="button" data-phase="compare">初期状態と一致</button>
     </div>
-    <svg id="intro-scene" viewBox="0 0 1160 366" role="img" aria-label="共有したベル対を使い、古典情報を送信することで量子状態を写す。測定後、アリスの手元に元の状態は残らない。最初はアリスだけが入力の量子ビットを持つ。ベル対を共有した後、アリスが入力 q₀ と共有ペアの片方 q₁ を一緒に測定し、結果が01だった例。この測定でボブの q₂ は X|φ⟩ に確定する。ボブは古典通信で01を受け取ると、必要な補正が X だとわかり、q₂ に X をかける。測定前のアリスの入力と補正後のボブの出力が一致する。矢印は量子状態を表す。">
+    <svg id="intro-scene" viewBox="0 0 1160 366" role="img" aria-label="古典情報（測定結果）を送信することで量子状態を移す。測定後、アリスの手元に元の状態は残らない。最初はアリスだけが入力の量子ビットを持つ。ベル対を共有した後、アリスが入力 q₀ と共有ペアの片方 q₁ を一緒に測定し、結果が01だった例。この測定でボブの q₂ は X|φ⟩ に確定する。ボブは古典通信で01を受け取ると、必要な補正が X だとわかり、q₂ に X をかける。測定前のアリスの入力と補正後のボブの出力が一致する。矢印は量子状態を表す。">
       <defs>
         <radialGradient id="intro-glass" cx=".32" cy=".22" r=".83">
           <stop stop-color="white"/><stop offset=".72" stop-color="white" stop-opacity=".55"/><stop offset="1" stop-color="white" stop-opacity=".08"/>
@@ -670,9 +666,7 @@ body.overview #ink,body.overview #penbar{display:none}
       </g>
       <g data-frames="goal">
         <circle id="intro-empty" cx="280" cy="185" r="96" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="6 7"/>
-        <text x="617" y="106">古典情報を送信することで</text>
-        <text x="617" y="145" font-size="29">量子状態を写す</text>
-        <text x="617" y="259" fill="var(--muted)" font-size="21">ベル対は共有済み</text>
+        <text x="617" y="104" font-size="23">古典情報（測定結果）を送信することで<tspan x="617" y="148" font-size="29">量子状態を移す</tspan></text>
         <line id="intro-guide" x1="419" y1="185" x2="816" y2="185" stroke="url(#intro-direction)" stroke-width="5" stroke-linecap="round"/>
         <g id="goal-packet">
           <rect x="-34" y="-20" width="68" height="40" rx="5" fill="var(--yellow)" stroke="var(--amber)" stroke-width="2"/>
@@ -813,9 +807,11 @@ body.overview #ink,body.overview #penbar{display:none}
           <div class="tp-eq">= <span class="frac"><span>a|000⟩ + a|011⟩ + b|100⟩ + b|111⟩</span><span>√2</span></span></div>
         </div>
         <div data-equation="2">
-          <h3>CNOT₀,₁ の後</h3>
+          <h3>02 の結果</h3>
+          <div class="tp-eq"><span class="frac"><span>a|000⟩ + a|011⟩ + b|100⟩ + b|111⟩</span><span>√2</span></span></div>
+          <h3 class="after-cx">CNOT₀,₁ の後</h3>
           <div class="tp-eq"><span class="frac"><span>a|000⟩ + a|011⟩ + b|110⟩ + b|101⟩</span><span>√2</span></span></div>
-          <h3>H₀ の後</h3>
+          <h3 class="after-h">H₀ の後</h3>
           <div class="tp-eq expanded">
             <div>½ [ a(|0⟩ + |1⟩) ⊗ (|00⟩ + |11⟩)</div>
             <div>　+ b(|0⟩ − |1⟩) ⊗ (|10⟩ + |01⟩) ]</div>
@@ -863,7 +859,7 @@ body.overview #ink,body.overview #penbar{display:none}
 
 <section class="slide" data-id="build">
   <div class="chap">第9章 量子テレポーテーション ／ 9.4 量子テレポーテーションのプログラミング</div>
-  <h2>Qiskit で量子回路を組み立てて実行する<small>9.4（pp. 234–238）・リスト9.1、9.2</small></h2>
+  <h2>Qiskit で量子回路を組み立てて実行する<small>9.4（pp. 234–238）・リスト9.1、9.2 をもとに作成</small></h2>
   <div class="body sync">
     <div class="sync-tabs code-tabs" role="group" aria-label="実装の手順">
       <button><b>00</b>回路を用意</button><button><b>01</b>ベル対</button><button><b>02</b>入力</button><button><b>03</b>CNOT → H</button><button><b>04</b>測定</button><button><b>05</b>補正</button><button><b>06</b>実行</button><button><b>07</b>結果</button>
@@ -877,23 +873,16 @@ body.overview #ink,body.overview #penbar{display:none}
     <div class="lab" hidden>
       <pre id="full-code" aria-label="Python コード全体"></pre>
       <div class="card">
-        <div class="lab-head"><b>get_counts() の出力</b><span id="trials"></span></div>
-        <samp id="counts-output" aria-label="Python の出力形式"></samp>
-        <div id="bars" aria-label="ビット列ごとの回数"></div>
-        <div class="readback" aria-live="polite"></div>
-        <div class="read-bits" aria-label="直近の実行結果">
-          <div class="bob">ボブ <output>–</output> c[2]</div>
-          <div class="alice">m₁ <output>–</output> c[1]</div>
-          <div class="alice">m₀ <output>–</output> c[0]</div>
-        </div>
-        <div class="lab-head"><b>直近の測定結果 m₀m₁ と補正</b><output id="last"></output></div>
-        <p>ブラウザ内の理想シミュレーション</p>
+        <div class="lab-head"><b>get_counts() の出力例</b><span id="trials"></span></div>
+        <samp id="counts-output" aria-label="Python の出力"></samp>
+        <div id="bars" aria-label="ボブの測定結果ごとの内訳"></div>
+        <div class="readback">ボブの測定結果（計算基底）</div>
+        <div id="bob-totals"></div>
       </div>
     </div>
     <div class="stpr tp-controls build-controls">
       <button class="b" id="back-code">◀ 戻る</button>
       <button class="b playing" id="next-code">次へ ▶</button>
-      <div class="run-buttons" hidden><button class="b" data-run="1">▶ 1回実行</button><button class="b playing" data-run="32">▶ 32回実行</button><button class="b" id="clear">リセット</button></div>
     </div>
   </div><div class="pageno"></div>
 </section>
@@ -1263,7 +1252,7 @@ function drawQC(root, options) {
     el('line', { x1: left, y1: Y(q), x2: end, y2: Y(q), class: 'w ' + owner }, svg);
   }
   const ketOut = text(svg, verify ? X(verify.col) - 101 : endX + 8, Y(bobWire) + (verify ? -16 : 9),
-    verify ? '|φ⟩ = |0⟩' : '|φ⟩', { class:'ket-out', 'text-anchor':verify ? 'middle' : 'start' });
+    verify ? '|φ⟩ = |+⟩' : '|φ⟩', { class:'ket-out', 'text-anchor':verify ? 'middle' : 'start' });
   for (const op of ops) {
     const group = el('g', { class: 'op' }, svg);
     const x = X(op.col);
@@ -1848,7 +1837,7 @@ qc.h(1)
 qc.cx(1, 2)
 
 # 02　入力を準備
-# q₀ は |0⟩ のまま
+qc.h(0)
 
 # 03　アリスの操作
 qc.cx(0, 1)
@@ -1867,7 +1856,7 @@ with qc.if_test((qc.clbits[0], 1)):
 # 06　ボブの出力を測定して実行
 qc.measure(2, 2)
 sim = AerSimulator()
-job = sim.run(qc, shots=32)
+job = sim.run(qc, shots=1024)
 print(job.result().get_counts())
 `;
   const snippets=source.trim().split(/^# [0-9]{2}.*\n/m).slice(1).map(part=>part.trim());
@@ -1884,21 +1873,22 @@ print(job.result().get_counts())
   const descriptions=[
     '量子ビット3個と古典ビット3個を用意',
     '生成源でベル対を作り、q₁ をアリスに、q₂ をボブに配る',
-    'q₀ の初期状態 |0⟩ を入力にする',
+    'H で q₀ に入力状態 |+⟩ を準備',
     'q₀ と q₁ を測定する準備',
     'q₀ と q₁ の結果を c[0] と c[1] に保存',
     'c[1] で X、c[0] で Z を制御',
-    'q₂ の結果を c[2] に保存して32回実行'
+    'q₂ を計算基底で測り、1024ショット実行'
   ];
   const tabs=[...document.querySelectorAll('.code-tabs button')];
-  const ops=[...protocolOps, {g:'M',q:2,col:10.5,k:5}];
+  const ops=[...sharedPair, {g:'H',q:0,col:0,k:1}, ...protocolOps.slice(sharedPair.length),
+    {g:'M',q:2,col:10.5,k:5}];
   const qc=accessibleCircuit('#build-circuit',{
     n:3, inputs:['|0⟩','|0⟩','|0⟩'], bobWire:2, colW:63, rowH:92, ops
   },'Qiskit のコードと対応する部分を順に追加する回路');
   const gates=[...qc.svg.querySelectorAll('.op')];
   const wires=[...qc.svg.querySelectorAll('.w')];
-  const initial=qc.svg.querySelector('[data-input="0"]');
-  const underline=el('path',{d:'M'+initial.getAttribute('x')+' '+(qc.Y(0)+17)+'h32',class:'input-line'},qc.svg);
+  const plus=text(qc.svg,qc.X(1),qc.Y(0)-13,'|+⟩',
+    {class:'ket-in','text-anchor':'middle',fill:'var(--blue)','font-size':28,'font-weight':700});
   const back=$('#back-code'), nextCode=$('#next-code');
   let index=0;
   const resultIndex=tabs.length-1;
@@ -1907,23 +1897,18 @@ print(job.result().get_counts())
     const results=i===resultIndex;
     $('.build-layout').hidden=results;
     $('.lab').hidden=!results;
-    $('.run-buttons').hidden=!results;
     back.disabled=i===0;
     back.textContent=results?'◀ コードに戻る':'◀ 戻る';
     nextCode.hidden=results;
     nextCode.textContent=i===resultIndex-1?'実行結果へ ▶':'次へ ▶';
     index=i;
     tabs.forEach((button,k)=>button.setAttribute('aria-pressed',i===k));
-    if(results){
-      simulateBatch();
-      return;
-    }
+    if(results) return;
     qc.set(i-1);
     qc.svg.querySelector('.pair-preparation').style.visibility=i?'visible':'hidden';
-    qc.svg.setAttribute('aria-label','q₀・q₁ はアリス、q₂ はボブ。'+descriptions[i]+(i>=5?' 補正後の出力は |φ⟩ = |0⟩。':''));
+    qc.svg.setAttribute('aria-label','q₀・q₁ はアリス、q₂ はボブ。'+descriptions[i]+(i>=5?' 補正後の出力は |φ⟩ = |+⟩。':''));
     qc.ketOut.style.visibility=i>=5?'visible':'hidden';
-    initial.classList.toggle('input-focus',i===2);
-    underline.style.visibility=i===2?'visible':'hidden';
+    plus.style.visibility=i>=2?'visible':'hidden';
     wires.forEach((wire,q)=>{
       const m=ops.find(op=>op.g==='M' && op.q===q && op.k<i);
       wire.setAttribute('x2',m?qc.X(m.col):qc.W-6);
@@ -1942,67 +1927,25 @@ print(job.result().get_counts())
   show(0);
 }
 
-/* 実振幅の3量子ビット。添字の下位から q₀, q₁, q₂。 */
-function simulate(theta,sample){
-  let v=[Math.cos(theta/2), Math.sin(theta/2),0,0,0,0,0,0];
-  function h(bit){
-    v=v.map((a,i)=>((i&bit?-a:a)+v[i^bit])*Math.SQRT1_2);
-  }
-  function cx(c,t){
-    v=v.map((_,i)=>v[i&c?i^t:i]);
-  }
-  h(2); cx(2,4); cx(1,2); h(1);
-  for(let i=0;i<4;i++){
-    const norm=Math.hypot(v[i],v[i+4]);
-    sample-=norm**2;
-    if(sample<0 || i===3){
-      return {bits:String(i&1)+String(i>>1), state:[v[i]/norm,v[i+4]/norm]};
-    }
-  }
+/* 掲載コードを Qiskit Aer で一度実行。辞書とグラフは同じ集計値を使う。 */
+{
+  const counts={'101': 134, '110': 124, '100': 127, '111': 132, '011': 135, '010': 111, '000': 131, '001': 130};
+  const entries=Object.entries(counts);
+  const shots=entries.reduce((sum,[,n])=>sum+n,0);
+  $('#trials').textContent=shots+' ショット';
+  const pairs=entries.map(([bits,n])=>`'${bits}': ${n}`);
+  $('#counts-output').textContent='{'+pairs.slice(0,4).join(', ')+',\n '+pairs.slice(4).join(', ')+'}';
+  // Qiskit の表記順は c[2] c[1] c[0]。左端がボブの測定値。
+  const totals=[0,0];
+  const max=Math.max(...Object.values(counts));
+  const sorted=entries.sort(([a],[b])=>a.localeCompare(b));
+  $('#bars').innerHTML=sorted.map(([bits,n])=>{
+    totals[+bits[0]]+=n;
+    return `<div><b><span class="bob">${bits[0]}</span>${bits.slice(1)}</b><div><i style="width:${100*n/max}%"></i></div><output>${n} 回</output></div>`;
+  }).join('');
+  $('#bob-totals').innerHTML=totals.map((n,bit)=>
+    `<b><span>${bit}</span>${n} 回（${(100*n/shots).toFixed(1)}%）</b>`).join('');
 }
-function fixState([a,b],x,z){
-  if(x) [a,b]=[b,a];
-  if(z) b=-b;
-  return [a,b];
-}
-function correctionName(x,z){ return x?(z?'X → Z':'X'):(z?'Z':'補正なし'); }
-const simulateBatch=(()=>{
-  const bars=$('#bars');
-  const digits=document.querySelectorAll('.read-bits output');
-  // 表示は Qiskit の古典レジスタ順 c[2] c[1] c[0]。
-  const labels=['000','001','010','011'];
-  bars.innerHTML=labels.map(l=>`<div><b><span class="bob">${l[0]}</span>${l.slice(1)}</b><div><i></i></div><output></output></div>`).join('');
-  let counts,n,bits,key;
-  function render(){
-    $('#trials').textContent=n+' 回';
-    const entries=labels.flatMap((label,i)=>counts[i]?[`'${label}': ${counts[i]}`]:[]);
-    $('#counts-output').textContent='{'+entries.join(', ')+'}';
-    Array.from(bars.children).forEach((row,i)=>{
-      row.classList.toggle('recent',key===labels[i]);
-      row.querySelector('i').style.width=(n?100*counts[i]/n:0)+'%';
-      row.querySelector('output').textContent=counts[i]+' 回';
-    });
-    digits.forEach((el,i)=>el.textContent=key[i]??'–');
-    $('#last').textContent=n?bits+'　→　'+correctionName(+bits[1],+bits[0]):'—';
-    $('.readback').innerHTML='<div>入力 |0⟩　→　<b class="bob">出力 '+(n?'|'+key[0]+'⟩':'—')+'</b></div>';
-  }
-  function run(times,sample){
-    for(let j=0;j<times;j++){
-      const shot=simulate(0,sample??Math.random());
-      bits=shot.bits;
-      const out=fixState(shot.state,+bits[1],+bits[0]);
-      key=(Math.abs(out[1])>1-1e-9?'1':'0')+bits[1]+bits[0];
-      counts[labels.indexOf(key)]++;
-      n++;
-    }
-    render();
-  }
-  function reset(){ n=0; bits=''; key=''; counts=[0,0,0,0]; render() }
-  document.querySelectorAll('[data-run]').forEach(btn=>btn.onclick=()=>{btn.blur();run(+btn.dataset.run)});
-  $('#clear').onclick=e=>{e.currentTarget.blur();reset()};
-  reset();
-  return ()=>{reset(); run(32)};
-})();
 
 /* 量子もつれ交換 */
 {
