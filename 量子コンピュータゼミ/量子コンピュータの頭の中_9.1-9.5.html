@@ -253,8 +253,8 @@ button.b.playing { background:var(--blue); color:white }
 .sync-tabs [aria-pressed=true]:nth-child(n+4) { background:var(--yellow); box-shadow:inset 0 -4px var(--amber) }
 .sync-controls button { height:42px; min-width:54px }
 .sync-controls .play { width:112px }
-/* 6つの共通タブの下で、人物・回路と式を対応させる */
-.math-layout { display:grid; grid-template-columns:46% 54%; height:368px; align-items:stretch }
+/* タブごとに、人物・回路と式を対応させる */
+.math-layout { display:grid; grid-template-columns:44% 56%; height:382px; align-items:stretch }
 .math-layout .paired { display:flex; flex-direction:column; justify-content:space-evenly; padding:8px 14px }
 .math-layout .people { width:70%; padding:0 }
 .math-layout .wiring { width:100%; padding:8px 0 0; border:0; border-top:1px solid #aac5e8 }
@@ -268,12 +268,24 @@ button.b.playing { background:var(--blue); color:white }
 .formula .tp-eq+h3 { margin-top:35px }
 .formula [data-equation="2"]:not([hidden]) {
   display:grid; grid-template-columns:max-content 1fr; align-items:center;
-  width:100%; row-gap:9px; column-gap:10px;
+  width:100%; row-gap:8px; column-gap:6px;
 }
 .formula [data-equation="2"] h3 { font-size:20px; line-height:1.5; margin:0; padding:0 8px }
-.formula [data-equation="2"] .tp-eq { font-size:26px; line-height:1.2; margin:0; white-space:nowrap }
+.formula [data-equation="2"] .tp-eq { font-size:24px; line-height:1.2; margin:0; white-space:nowrap }
 [data-gate="CX"] .after-cx,[data-gate="H"] .after-h { background:var(--yellow) }
-.formula [data-equation="2"] .tp-branches { grid-column:2 }
+.formula [data-equation="2"] .tp-branches { font-size:24px; line-height:1.35 }
+.formula .expanded { font-variant-numeric:lining-nums }
+.formula .selected-term { background:var(--yellow) }
+.formula .previous h3 { margin:0 0 4px }
+.formula .previous .tp-branches>div { padding:0 16px }
+.formula .previous:not([hidden]) + .bits-row { margin:12px 0 }
+.formula [data-equation="3"]:not(.previous):not([hidden]) { display:grid; grid-template-columns:auto auto; align-items:center; gap:6px 20px }
+.formula [data-equation="3"] .tp-eq,.formula [data-equation="3"] h3 { margin:0 }
+.formula [data-equation="3"] .tp-eq { font-size:27px }
+.formula [data-equation="3"] h3 { font-size:20px }
+.formula [data-equation="4"] .tp-eq { font-size:26px; margin:0 0 10px }
+.formula [data-equation="4"] h3 { margin:0 0 6px }
+.formula [data-equation="4"] .correction-path { font-size:29px; line-height:1.5 }
 .formula .tp-branches { font-size:25px; line-height:1.53; padding:0 }
 .tp-branches .frac { font-size:.66em; line-height:1 }
 .tp-branches .tp-sign { display:inline-block; width:22px; text-align:center }
@@ -305,19 +317,24 @@ button.b.playing { background:var(--blue); color:white }
 [data-id=build] .sync { gap:10px }
 .lab { display:grid; grid-template-columns:46fr 54fr; gap:22px; align-items:stretch }
 #full-code span { white-space:pre }
-#full-code { margin:0; padding:10px 20px; background:white; border:1px solid var(--border); border-left:5px solid var(--blue); border-radius:4px; font:500 19px/20px var(--mono) }
-.lab .card { display:flex; flex-direction:column; justify-content:space-between; padding:12px 22px }
+#full-code { margin:0; padding:10px 20px; background:white; border:1px solid var(--border); border-left:5px solid var(--blue); border-radius:4px; font:500 18px/20px var(--mono) }
+.lab .card { display:flex; flex-direction:column; justify-content:space-between; padding:14px 18px }
 .lab-head { display:flex; align-items:center; justify-content:space-between; font-size:20px; gap:12px }
-#counts-output { padding:9px 12px; color:var(--ink); font:600 19px/1.4 var(--mono); background:#edf5ff; border-left:4px solid var(--blue); white-space:pre }
-#bars, #bob-totals { display:grid; grid-template-columns:1fr 1fr; column-gap:28px }
-#bars { grid-template-rows:repeat(4,auto); grid-auto-flow:column; row-gap:7px; padding:5px 0 }
-#bars>div { display:grid; grid-template-columns:45px 1fr 68px; align-items:center; gap:6px; font:700 21px var(--mono); color:var(--blue) }
-#bars>div>div { background:#eaf2ff; height:17px }
-#bars i { display:block; background:var(--blue); height:100% }
-#bars output { text-align:right; font-size:18px; font-weight:500; color:var(--ink) }
-.readback { border-top:1px solid var(--border); padding-top:8px; font-weight:650; font-size:20px; text-align:center }
-#bob-totals b { display:flex; justify-content:space-evenly; padding:6px; background:var(--purple-l); color:var(--purple); font-size:21px }
-#bob-totals span { font-family:var(--mono) }
+#counts-output { min-height:71px; display:flex; align-items:center; padding:9px 12px; color:var(--ink); font:600 19px/1.4 var(--mono); background:#edf5ff; border-left:4px solid var(--blue); white-space:pre }
+#comparison { display:grid; gap:6px }
+.compare-head,.sample-row { display:grid; grid-template-columns:60px 108px 1fr 78px 78px; gap:8px; align-items:center; text-align:center }
+.compare-head { color:var(--muted); font-size:18px; font-weight:700 }
+.compare-head span:nth-last-child(2) { color:var(--blue) }
+.compare-head span:last-child { color:var(--purple) }
+.sample-row { font:600 21px var(--mono); padding:8px 0; border:1px solid transparent; background:#f6faff; border-radius:4px }
+.sample-row[aria-pressed=true] { background:#fff7cb; border-color:var(--amber) }
+.sample-row strong { font:700 26px var(--math) }
+.sample-row code { font:500 18px var(--mono) }
+.sample-row .stack { height:19px; display:flex; background:var(--purple); border-radius:3px; overflow:hidden }
+.sample-row .stack i { background:var(--blue) }
+.sample-row output:first-of-type { color:var(--blue) }
+.sample-row output:last-of-type { color:var(--purple) }
+#full-code .prepare { background:var(--yellow); font-weight:bold }
 
 /* ストリング図式。ベル対・ベル効果は正規化したものを使う。 */
 .net.strings { gap:10px }
@@ -349,7 +366,15 @@ button.b.playing { background:var(--blue); color:white }
 .net .network-figure { align-self:center; width:820px; padding:12px 28px }
 [data-id=classical] .net,[data-id=independent] .net,[data-id=distributed] .net { justify-content:flex-start; padding-top:10px }
 .network-figure .dimension { text-align:center; font-size:22px; font-weight:650; color:var(--purple); border-top:1px solid var(--border); padding-top:6px }
-[data-id=swap] .network-figure { width:810px }
+[data-id=swap] .net { gap:22px }
+.swap-layout { display:grid; grid-template-columns:53% 1fr; align-items:center; gap:25px }
+.swap-layout .network-figure { width:100%; padding:14px 8px }
+.swap-math { font:29px/1.55 var(--math); text-align:center }
+.swap-math sub { font-size:65% }
+.swap-math h3 { font:700 23px/1.4 "Noto Sans CJK JP",sans-serif; color:var(--blue); margin-bottom:12px }
+.swap-math h3:not(:first-child) { margin-top:24px }
+.swap-math .answer { color:var(--purple); background:var(--purple-l); padding:6px 8px; margin-top:12px }
+.swap-math .key { background:var(--yellow); padding:0 5px }
 #exchange { gap:9px }
 #exchange .b { font-size:18px; padding:8px 14px }
 .blind-layout { display:grid; grid-template-columns:58% 1fr; gap:34px; align-items:center }
@@ -366,6 +391,12 @@ button.b.playing { background:var(--blue); color:white }
 .duo .card+div h3 { color:var(--purple) }
 .duo .card { border-top:4px solid var(--blue); padding:20px 22px }
 .duo .card+div { border-top-color:var(--purple) }
+[data-id=retry] .net,[data-id=distance] .net { gap:14px }
+[data-id=retry] .card { padding:14px 22px }
+[data-id=retry] h3 { margin-bottom:4px }
+[data-id=distance] .relay-map { width:1030px }
+.motion-controls button { min-width:128px; height:42px }
+.motion-controls input { width:310px; accent-color:var(--blue); cursor:pointer }
 [data-id=retry] svg { fill:var(--ink); font-size:22px }
 .net-line { text-align:center; font-size:25px; font-weight:600 }
 @media (prefers-reduced-motion:no-preference) {
@@ -488,8 +519,8 @@ body.overview #ink,body.overview #penbar{display:none}
     <ul class="agenda ag-t">
       <li class="agroup">章の構成</li>
       <li><span class="num">0</span>復習<em>量子状態とベル対</em></li>
-      <li><span class="num">1</span>量子テレポーテーションの方法<em>9.2–9.3</em></li>
-      <li><span class="num">2</span>プログラミング<em>9.4</em></li>
+      <li><span class="num">1</span>量子テレポーテーション<em>9.2–9.3</em></li>
+      <li><span class="num">2</span>量子テレポーテーションのコード<em>9.4</em></li>
       <li><span class="num">3</span>発展：量子インターネット<em>9.5</em></li>
       <li><span class="num">✓</span>まとめ・復習問題</li>
       <li><span class="num">＋</span>ストリング図式<em>補足</em></li>
@@ -546,13 +577,13 @@ body.overview #ink,body.overview #penbar{display:none}
   <div class="door-wrap">
   <div class="door-num">1</div><div>
   <div class="door-label pop"><span class="door-book">第9章 量子テレポーテーション</span>SECTION 1</div>
-  <h1 class="pop">量子テレポーテーションの方法</h1><p class="door-lead pop">9.2–9.3（pp. 224–233）</p>
+  <h1 class="pop">量子テレポーテーション</h1><p class="door-lead pop">9.2–9.3（pp. 224–233）</p>
   </div></div><div class="pageno"></div>
 </section>
 
 <section class="slide" data-id="retry">
   <div class="chap">第9章 量子テレポーテーション ／ 9.2 量子テレポーテーションとは？</div>
-  <h2>送信中に失われたら、もう一度送れる？<small>9.2（p. 224）・量子複製不可能定理の例</small></h2>
+  <h2>量子情報は再送できない<small>9.2（p. 224）・量子複製不可能定理の例</small></h2>
   <div class="body net">
     <div class="duo">
       <div class="card">
@@ -571,7 +602,7 @@ body.overview #ink,body.overview #penbar{display:none}
               <text x="260" y="83" fill="#984400">途中で消失</text>
               <circle cx="260" cy="123" r="21" fill="#fff3da" stroke="var(--amber)" stroke-width="2"/>
               <path d="M251 114l18 18m0-18-18 18" stroke="#984400" stroke-width="4.5" stroke-linecap="round"/>
-              <path d="M8 184H512" stroke="#b6cbe6" stroke-width="1.5"/>
+
             </g>
             <g id="retry-data">
               <rect x="-52" y="-27" width="104" height="54" rx="5" fill="white" stroke="currentColor" stroke-width="2.5"/>
@@ -579,30 +610,43 @@ body.overview #ink,body.overview #penbar{display:none}
             </g>
           </defs>
           <use href="#retry-people"/>
-          <use href="#retry-loss"/>
-          <use href="#retry-data" x="72" y="123" class="alice"/>
+          <path d="M8 184H512" stroke="#b6cbe6" stroke-width="1.5"/>
           <path d="M125 120H237M125 126H237" fill="none" stroke="var(--blue)" stroke-width="2.5"/>
-          <use href="#retry-data" x="72" y="250" class="alice"/>
-          <path d="M125 247H394M125 253H394M382 239L396 250L382 261" stroke="var(--blue)" fill="none" stroke-width="2.5"/>
-          <text x="260" y="231" fill="var(--blue)">コピーを再送</text>
-          <use href="#retry-data" x="448" y="250" class="bob"/>
+          <use href="#retry-data" x="72" y="123" class="alice"/>
+          <use href="#retry-data" class="copy-first alice"/>
+          <use href="#retry-loss" class="lost"/>
+          <g class="second">
+            <path d="M125 247H394M125 253H394M382 239L396 250L382 261" stroke="var(--blue)" fill="none" stroke-width="2.5"/>
+            <text x="260" y="212" fill="var(--blue)">コピーを再送</text>
+            <use href="#retry-data" x="72" y="250" class="alice"/>
+            <use href="#retry-data" class="copy-again"/>
+          </g>
         </svg>
         <b>手元に元のデータを残せる</b>
       </div>
       <div class="card">
-        <h3>未知の量子状態</h3>
+        <h3>未知の量子状態（1 個だけ）</h3>
         <svg viewBox="0 0 520 313" role="img" aria-label="アリスが持つ未知の状態の量子ビットは1個だけ。完全なコピーを残せないため、その量子ビットを直接送って失うと、同じ状態を再送できない。">
           <use href="#retry-people"/>
-          <use href="#retry-loss"/>
-          <g transform="translate(72 123) scale(.43)" class="alice">
+          <path d="M8 184H512" stroke="#b6cbe6" stroke-width="1.5"/>
+          <path d="M123 123H237" stroke="var(--purple)" stroke-width="3.5"/>
+          <circle cx="72" cy="123" r="41" fill="none" stroke="var(--border)" stroke-width="2.5" stroke-dasharray="6 6"/>
+          <g class="flying-qubit alice">
             <use href="#intro-sphere"/><use href="#intro-state"/>
           </g>
-          <path d="M123 123H237" stroke="var(--purple)" stroke-width="3.5"/>
-          <circle cx="72" cy="250" r="41" fill="none" stroke="var(--border)" stroke-width="2.5" stroke-dasharray="6 6"/>
-          <text x="260" y="258" fill="var(--purple)">再送できない</text>
+          <use href="#retry-loss" class="lost"/>
+          <g class="second">
+            <circle cx="72" cy="250" r="41" fill="none" stroke="var(--border)" stroke-width="2.5" stroke-dasharray="6 6"/>
+            <text x="260" y="258" fill="var(--purple)">再送できない</text>
+          </g>
         </svg>
         <b>完全なコピーを残せない</b>
       </div>
+    </div>
+    <div class="motion-controls stpr tp-controls">
+      <button class="b play">▶ 再生</button>
+      <input type="range" min="0" max="1000" value="0" aria-label="アニメーションの進み具合">
+      <button class="b replay">↺ もう一度</button>
     </div>
   </div><div class="pageno"></div>
 </section>
@@ -761,7 +805,7 @@ body.overview #ink,body.overview #penbar{display:none}
 
 <section class="slide" data-id="steps">
   <div class="chap">第9章 量子テレポーテーション ／ 9.3 量子テレポーテーションの方法</div>
-  <h2>量子状態の変化と回路を見比べる<small>9.3（pp. 226–232）・図9.2、9.3</small></h2>
+  <h2>量子テレポーテーションの回路<small>9.3（pp. 226–232）・図9.2、9.3</small></h2>
   <div class="body sync">
     <div class="sync-tabs" role="group" aria-label="回路のステップ"><button><b>01</b>ベル対を共有</button><button><b>02</b>入力を準備</button><button><b>03</b>CNOT → H</button><button><b>04</b>測定</button><button><b>05</b>送信</button><button><b>06</b>ボブが補正</button></div>
     <div class="paired card">
@@ -781,9 +825,9 @@ body.overview #ink,body.overview #penbar{display:none}
 
 <section class="slide" data-id="equations">
   <div class="chap">第9章 量子テレポーテーション ／ 9.3 量子テレポーテーションの方法</div>
-  <h2>量子状態の変化を式で追う<small>9.3（pp. 227–232）</small></h2>
+  <h2>量子テレポーテーションの計算<small>9.3（pp. 227–232）</small></h2>
   <div class="body sync">
-    <div class="sync-tabs" role="group" aria-label="回路のステップ"><button><b>01</b>ベル対を共有</button><button><b>02</b>入力を準備</button><button><b>03</b>CNOT → H</button><button><b>04</b>測定</button><button><b>05</b>送信</button><button><b>06</b>ボブが補正</button></div>
+    <div class="sync-tabs" role="group" aria-label="回路のステップ"><button><b>01</b>ベル対を共有</button><button><b>02</b>入力を準備</button><button><b>03</b>CNOT → H</button><button><b>04</b>測定</button><button><b>05</b>送信とボブの補正</button></div>
     <div class="math-layout">
       <div class="paired card">
         <div class="people"></div>
@@ -808,15 +852,24 @@ body.overview #ink,body.overview #penbar{display:none}
         </div>
         <div data-equation="2">
           <h3>02 の結果</h3>
-          <div class="tp-eq"><span class="frac"><span>a|000⟩ + a|011⟩ + b|100⟩ + b|111⟩</span><span>√2</span></span></div>
+          <div class="tp-eq">(a|000⟩ + a|011⟩ + b|100⟩ + b|111⟩) / √2</div>
           <h3 class="after-cx">CNOT₀,₁ の後</h3>
-          <div class="tp-eq"><span class="frac"><span>a|000⟩ + a|011⟩ + b|110⟩ + b|101⟩</span><span>√2</span></span></div>
+          <div class="tp-eq">(a|000⟩ + a|011⟩ + b|110⟩ + b|101⟩) / √2</div>
           <h3 class="after-h">H₀ の後</h3>
           <div class="tp-eq expanded">
             <div>½ [ a(|0⟩ + |1⟩) ⊗ (|00⟩ + |11⟩)</div>
             <div>　+ b(|0⟩ − |1⟩) ⊗ (|10⟩ + |01⟩) ]</div>
           </div>
+          <h3>8 項に展開</h3>
+          <div class="tp-eq expanded">
+            <div>= ½ [ a(|000⟩ + |011⟩ + |100⟩ + |111⟩)</div>
+            <div>　 + b(|010⟩ + |001⟩ − |110⟩ − |101⟩) ]</div>
+          </div>
+          <h3>q₀ q₁ で整理</h3>
           <div class="tp-branches"><div><span class="tp-sign">=</span> <span class="eq inline"><span class="frac"><span>1</span><span>2</span></span></span> <b>|00⟩₀₁</b> (a|0⟩₂ + b|1⟩₂)</div><div><span class="tp-sign">+</span> <span class="eq inline"><span class="frac"><span>1</span><span>2</span></span></span> <b>|01⟩₀₁</b> (a|1⟩₂ + b|0⟩₂)</div><div><span class="tp-sign">+</span> <span class="eq inline"><span class="frac"><span>1</span><span>2</span></span></span> <b>|10⟩₀₁</b> (a|0⟩₂ − b|1⟩₂)</div><div><span class="tp-sign">+</span> <span class="eq inline"><span class="frac"><span>1</span><span>2</span></span></span> <b>|11⟩₀₁</b> (a|1⟩₂ − b|0⟩₂)</div></div>
+        </div>
+        <div data-equation="3" class="previous">
+          <h3>03 の結果</h3>
         </div>
         <div class="bits-row" role="group" aria-label="測定結果を選ぶ">
           <b>測定結果　m₀m₁</b>
@@ -830,11 +883,8 @@ body.overview #ink,body.overview #penbar{display:none}
           <div class="tp-eq bob" id="post-measure"></div>
         </div>
         <div data-equation="4">
-          <h3>補正前のボブの状態</h3>
+          <h3>測定結果を送信 → ボブが補正</h3>
           <div class="tp-eq">X<sup>m₁</sup>Z<sup>m₀</sup>|φ⟩₂</div>
-          <div class="tp-eq bob" id="sent-state"></div>
-        </div>
-        <div data-equation="5">
           <div class="correction-path"></div>
         </div>
       </div>
@@ -853,7 +903,7 @@ body.overview #ink,body.overview #penbar{display:none}
   <div class="door-wrap">
   <div class="door-num">2</div><div>
   <div class="door-label pop"><span class="door-book">第9章 量子テレポーテーション</span>SECTION 2</div>
-  <h1 class="pop">プログラミング</h1><p class="door-lead pop">9.4（pp. 234–238）</p>
+  <h1 class="pop">量子テレポーテーションのコード</h1><p class="door-lead pop">9.4（pp. 234–238）</p>
   </div></div><div class="pageno"></div>
 </section>
 
@@ -873,11 +923,12 @@ body.overview #ink,body.overview #penbar{display:none}
     <div class="lab" hidden>
       <pre id="full-code" aria-label="Python コード全体"></pre>
       <div class="card">
-        <div class="lab-head"><b>get_counts() の出力例</b><span id="trials"></span></div>
-        <samp id="counts-output" aria-label="Python の出力"></samp>
-        <div id="bars" aria-label="ボブの測定結果ごとの内訳"></div>
-        <div class="readback">ボブの測定結果（計算基底）</div>
-        <div id="bob-totals"></div>
+        <div class="lab-head"><b>ボブの測定結果（計算基底）</b><span id="trials">各 1024 ショット</span></div>
+        <div id="comparison" role="group" aria-label="入力を選ぶと左のコードと下の出力例が切り替わります">
+          <div class="compare-head"><span>入力</span><span>q₀ の準備</span><span>測定値の割合</span><span>0（回）</span><span>1（回）</span></div>
+        </div>
+        <div class="lab-head"><b id="sample-label"></b><span>左端がボブの測定値</span></div>
+        <samp id="counts-output" aria-live="polite"></samp>
       </div>
     </div>
     <div class="stpr tp-controls build-controls">
@@ -985,23 +1036,51 @@ body.overview #ink,body.overview #penbar{display:none}
         <text x="900" y="44" fill="var(--purple)">量子コンピュータ B</text>
         <text x="500" y="84" class="major">長距離では光子が届きにくい</text>
         <path d="M142 126H858" stroke="url(#loss)" stroke-width="5" stroke-dasharray="12 8"/>
-        <g fill="var(--blue)">
-          <circle cx="222" cy="126" r="10"/><circle cx="335" cy="126" r="10" opacity=".72"/>
-          <circle cx="448" cy="126" r="10" opacity=".46"/><circle cx="561" cy="126" r="10" opacity=".22"/>
-          <circle cx="674" cy="126" r="10" opacity=".08"/>
+        <g class="photon" fill="var(--blue)">
+          <circle r="21" opacity=".15"/><circle r="10"/>
+        </g>
+        <g class="light-loss" transform="translate(581 126)">
+          <circle r="20" fill="#fff3da" stroke="var(--amber)" stroke-width="2"/>
+          <path d="M-8 -8L8 8M-8 8L8 -8" stroke="#984400" stroke-width="4" stroke-linecap="round"/>
+          <text y="50" fill="#984400">光子が消失</text>
         </g>
         <use href="#quantum-chip" x="100" y="126"/><use href="#quantum-chip" x="900" y="126"/>
         <path d="M30 211H447M553 211H970" stroke="var(--border)" stroke-width="1.5"/>
         <path d="M500 180V236M483 219L500 236L517 219" fill="none" stroke="var(--blue)" stroke-width="5"/>
         <use href="#quantum-chip" x="100" y="312"/><use href="#quantum-chip" x="900" y="312"/>
-        <text x="262" y="270" fill="var(--blue)">ベル対</text>
-        <text x="738" y="270" fill="var(--purple)">ベル対</text>
-        <use href="#short-link" class="wave alice" x="142" y="312"/>
-        <use href="#short-link" class="wave bob" x="618" y="312"/>
-        <rect x="382" y="275" width="236" height="74" rx="8" fill="var(--purple-l)" stroke="var(--purple)" stroke-width="2.5"/>
-        <text x="500" y="321" class="major" fill="var(--purple)">量子リピーター</text>
-        <text x="500" y="398" class="major">短い区間のもつれを中継点でつなぐ</text>
+        <text x="500" y="264" fill="var(--purple)">量子リピーター</text>
+        <g class="local-links">
+          <g class="wave alice">
+            <path id="relay-wave" transform="translate(142 312) scale(1.18 1)"/>
+          </g>
+          <g class="wave bob">
+            <use href="#relay-wave" transform="translate(1000 0) scale(-1 1)"/>
+          </g>
+          <text x="270" y="270" fill="var(--blue)">ベル対</text>
+          <text x="730" y="270" fill="var(--purple)">ベル対</text>
+        </g>
+        <g class="relay-node">
+          <rect x="402" y="277" width="196" height="70" rx="8" fill="var(--purple-l)" stroke="var(--purple)" stroke-width="2.5"/>
+          <path d="M402 312h21" stroke="var(--blue)" stroke-width="3"/>
+          <path d="M577 312h21" stroke="var(--purple)" stroke-width="3"/>
+          <g class="node alice"><circle cx="442" cy="312" r="19"/><text x="442" y="320">1</text></g>
+          <g class="node bob"><circle cx="558" cy="312" r="19"/><text x="558" y="320">2</text></g>
+          <g class="joint-read">
+            <rect x="402" y="277" width="196" height="70" rx="8" fill="var(--yellow)" stroke="var(--amber)" stroke-width="2.5"/>
+            <text x="500" y="321" class="major">ベル測定</text>
+          </g>
+        </g>
+        <g class="remote-link">
+          <path stroke="url(#intro-link)" fill="none" stroke-width="3.5"/>
+          <text x="500" y="361" fill="var(--purple)">A と B がもつれる</text>
+        </g>
+        <text x="500" y="408" class="major">短い区間のもつれを中継点でつなぐ</text>
       </svg>
+    </div>
+    <div class="motion-controls stpr tp-controls">
+      <button class="b play">▶ 再生</button>
+      <input type="range" min="0" max="1000" value="0" aria-label="アニメーションの進み具合">
+      <button class="b replay">↺ もう一度</button>
     </div>
   </div><div class="pageno"></div>
 </section>
@@ -1039,17 +1118,52 @@ body.overview #ink,body.overview #penbar{display:none}
 
 <section class="slide" data-id="swap">
   <div class="chap">第9章 量子テレポーテーション ／ 9.5 発展　量子インターネット</div>
-  <h2>量子もつれ交換の例　測定結果が 01 のとき<small>9.5（p. 242）・図9.7 をもとに作図</small></h2>
+  <h2>量子もつれ交換の例　測定結果が 01 のとき<small>9.5（p. 242）・図9.7 ／ 計算は補足</small></h2>
   <div class="body net">
-    <div class="card network-figure">
-      <svg viewBox="0 0 640 350" role="img" aria-label="初めに2組の Φ⁺ を共有。中継点のベル測定で 01 が出ると両端は Ψ⁺。B が X で補正すると Φ⁺ になる。"><text x="84" y="48" font-size="25" fill="var(--blue)">装置 A</text><text x="556" y="48" font-size="25" fill="var(--purple)">装置 B</text><text x="320" y="48" font-size="24" fill="var(--ink)">量子リピーター</text><rect x="215.0" y="74.0" width="210" height="152" rx="7" fill="var(--purple-l)" stroke="var(--purple)" stroke-width="2"/><circle cx="84" cy="150" r="23" fill="var(--blue-l)" stroke="var(--blue)" stroke-width="2.5"/><text x="84" y="157" font-size="20" fill="var(--blue)">A</text><circle cx="556" cy="150" r="23" fill="var(--purple-l)" stroke="var(--purple)" stroke-width="2.5"/><text x="556" y="157" font-size="20" fill="var(--purple)">B</text><g class="near"><text x="161" y="119" font-size="20" fill="var(--blue)">|Φ⁺⟩</text><text x="479" y="119" font-size="20" fill="var(--purple)">|Φ⁺⟩</text><g stroke="url(#intro-link)" stroke-width="3.2" fill="none"><path d="M107 150q16.75 19 33.5 0t33.5 0t33.5 0t33.5 0"/><path d="M107 150q16.75 -19 33.5 0t33.5 0t33.5 0t33.5 0"/></g><g stroke="url(#intro-link)" stroke-width="3.2" fill="none"><path d="M399 150q16.75 19 33.5 0t33.5 0t33.5 0t33.5 0"/><path d="M399 150q16.75 -19 33.5 0t33.5 0t33.5 0t33.5 0"/></g><circle cx="264" cy="150" r="23" fill="var(--blue-l)" stroke="var(--blue)" stroke-width="2.5"/><text x="264" y="157" font-size="20" fill="var(--blue)">1</text><circle cx="376" cy="150" r="23" fill="var(--purple-l)" stroke="var(--purple)" stroke-width="2.5"/><text x="376" y="157" font-size="20" fill="var(--purple)">2</text></g><g class="joint"><rect x="228.5" y="95.0" width="183" height="110" rx="7" fill="var(--yellow)" stroke="var(--amber)" stroke-width="2"/><text x="320" y="158" font-size="24" fill="var(--ink)">ベル測定</text></g><g class="far"><g stroke="url(#intro-link)" stroke-width="3.2" fill="none"><path d="M107 150q53.25 19 106.5 0t106.5 0t106.5 0t106.5 0"/><path d="M107 150q53.25 -19 106.5 0t106.5 0t106.5 0t106.5 0"/></g><text x="320" y="103" font-size="21" fill="var(--purple)" id="distant-state">|Ψ⁺⟩</text><path d="M320 240v32H556v-80m-8 10l8-10 8 10" stroke="var(--amber)" stroke-width="3" fill="none" /><path d="M313 240v39H563v-87" stroke="var(--amber)" stroke-width="2" fill="none" /><text x="420" y="315" font-size="21" fill="var(--amber)">測定結果 01 を通知</text></g>
+    <div class="swap-layout">
+      <div class="card network-figure">
+        <svg viewBox="0 0 640 350" role="img" aria-label="初めに2組の Φ⁺ を共有。中継点のベル測定で 01 が出ると両端は Ψ⁺。B が X で補正すると Φ⁺ になる。"><text x="84" y="48" font-size="25" fill="var(--blue)">装置 A</text><text x="556" y="48" font-size="25" fill="var(--purple)">装置 B</text><text x="320" y="48" font-size="24" fill="var(--ink)">量子リピーター</text><rect x="215.0" y="74.0" width="210" height="152" rx="7" fill="var(--purple-l)" stroke="var(--purple)" stroke-width="2"/><circle cx="84" cy="150" r="23" fill="var(--blue-l)" stroke="var(--blue)" stroke-width="2.5"/><text x="84" y="157" font-size="20" fill="var(--blue)">A</text><circle cx="556" cy="150" r="23" fill="var(--purple-l)" stroke="var(--purple)" stroke-width="2.5"/><text x="556" y="157" font-size="20" fill="var(--purple)">B</text><g class="near"><text x="161" y="119" font-size="20" fill="var(--blue)">|Φ⁺⟩</text><text x="479" y="119" font-size="20" fill="var(--purple)">|Φ⁺⟩</text><g stroke="url(#intro-link)" stroke-width="3.2" fill="none"><path d="M107 150q16.75 19 33.5 0t33.5 0t33.5 0t33.5 0"/><path d="M107 150q16.75 -19 33.5 0t33.5 0t33.5 0t33.5 0"/></g><g stroke="url(#intro-link)" stroke-width="3.2" fill="none"><path d="M399 150q16.75 19 33.5 0t33.5 0t33.5 0t33.5 0"/><path d="M399 150q16.75 -19 33.5 0t33.5 0t33.5 0t33.5 0"/></g><circle cx="264" cy="150" r="23" fill="var(--blue-l)" stroke="var(--blue)" stroke-width="2.5"/><text x="264" y="157" font-size="20" fill="var(--blue)">1</text><circle cx="376" cy="150" r="23" fill="var(--purple-l)" stroke="var(--purple)" stroke-width="2.5"/><text x="376" y="157" font-size="20" fill="var(--purple)">2</text></g><g class="joint"><rect x="228.5" y="95.0" width="183" height="110" rx="7" fill="var(--yellow)" stroke="var(--amber)" stroke-width="2"/><text x="320" y="158" font-size="24" fill="var(--ink)">ベル測定</text></g><g class="far"><g stroke="url(#intro-link)" stroke-width="3.2" fill="none"><path d="M107 150q53.25 19 106.5 0t106.5 0t106.5 0t106.5 0"/><path d="M107 150q53.25 -19 106.5 0t106.5 0t106.5 0t106.5 0"/></g><text x="320" y="103" font-size="21" fill="var(--purple)" id="distant-state">|Ψ⁺⟩</text><path d="M320 240v32H556v-80m-8 10l8-10 8 10" stroke="var(--amber)" stroke-width="3" fill="none" /><path d="M313 240v39H563v-87" stroke="var(--amber)" stroke-width="2" fill="none" /><text x="420" y="315" font-size="21" fill="var(--amber)">測定結果 01 を通知</text></g>
         <g class="swap-x">
           <rect x="485" y="73" width="135" height="40" rx="5" fill="var(--yellow)" stroke="var(--amber)" stroke-width="2"/>
           <text x="552" y="100" font-size="20">X で補正</text>
         </g>
       </svg>
-      <div class="tp-controls" id="exchange"></div>
+      </div>
+      <div class="swap-math" aria-live="polite">
+        <div>
+          <h3>2 組のベル対</h3>
+          <div>|Φ⁺⟩ = (|00⟩ + |11⟩) / √2</div>
+          <div>|Ω⟩ = <span class="alice">|Φ⁺⟩<sub>A1</sub></span> ⊗ <span class="bob">|Φ⁺⟩<sub>2B</sub></span></div>
+          <h3>A・1・2・B の順に展開</h3>
+          <div>|Ω⟩ = ½ ( |0000⟩ + |0011⟩</div>
+          <div>　　　　 + |1100⟩ + |1111⟩ )</div>
+        </div>
+        <div hidden>
+          <h3>中継点の 1・2 をベル測定</h3>
+          <div><span class="key">01</span>　↔　|Ψ⁺⟩<sub>12</sub> = (|01⟩ + |10⟩) / √2</div>
+          <div><sub>12</sub>⟨Ψ⁺| = (⟨01| + ⟨10|) / √2</div>
+          <h3>中央の 2 ビットが 01 または 10 の項</h3>
+          <div>|Ω⟩ = ½ ( |0000⟩ + |0<span class="key">01</span>1⟩</div>
+          <div>　　　　 + |1<span class="key">10</span>0⟩ + |1111⟩ )</div>
+        </div>
+        <div hidden>
+          <h3>測定結果 01 に対応する成分</h3>
+          <div><sub>12</sub>⟨Ψ⁺|Ω⟩ = (|01⟩<sub>AB</sub> + |10⟩<sub>AB</sub>) / (2√2)</div>
+          <div>= ½ |Ψ⁺⟩<sub>AB</sub></div>
+          <div>P(01) = (½)² = ¼</div>
+          <h3>正規化した両端の状態</h3>
+          <div class="answer">|Ψ⁺⟩<sub>AB</sub> = (|01⟩ + |10⟩) / √2</div>
+        </div>
+        <div hidden>
+          <h3>B の量子ビットだけに X を作用</h3>
+          <div>|Ψ⁺⟩<sub>AB</sub> = (|01⟩ + |10⟩) / √2</div>
+          <div>(I<sub>A</sub> ⊗ <span class="key">X<sub>B</sub></span>) |Ψ⁺⟩<sub>AB</sub></div>
+          <div>= (|0⟩ ⊗ X|1⟩ + |1⟩ ⊗ X|0⟩) / √2</div>
+          <div class="answer">= (|00⟩ + |11⟩) / √2 = |Φ⁺⟩<sub>AB</sub></div>
+        </div>
+      </div>
     </div>
+    <div class="tp-controls" id="exchange"></div>
   </div>
   <div class="pageno"></div>
 </section>
@@ -1640,6 +1754,7 @@ function compareDiagram(panel){
   const find=q=>slide.querySelector(q);
   const tabs=[...slide.querySelectorAll('.sync-tabs button')];
   const choices=[...slide.querySelectorAll('[data-bits]')];
+  if(math) find('.previous').append(find('.tp-branches').cloneNode(true));
   let chain=[];
   function showMath(){
     slide.querySelectorAll('[data-equation]').forEach(el=>el.hidden=Number(el.dataset.equation)!==step);
@@ -1647,7 +1762,9 @@ function compareDiagram(panel){
     const states={'00':'a|0⟩₂ + b|1⟩₂','01':'a|1⟩₂ + b|0⟩₂','10':'a|0⟩₂ − b|1⟩₂','11':'a|1⟩₂ − b|0⟩₂'};
     const initial=states[bits];
     find('#post-measure').textContent=initial;
-    find('#sent-state').textContent='= '+initial;
+    find('.previous').querySelectorAll('.tp-branches>div').forEach((row,i)=>{
+      row.classList.toggle('selected-term',i===parseInt(bits,2));
+    });
     const path=find('.correction-path');
     path.replaceChildren();
     function row(tag,label){
@@ -1680,8 +1797,8 @@ function compareDiagram(panel){
   const opacity=(node,value)=>node.style.opacity=Number(value);
 
   let step,bits='01', time=0, last=0, frame=0;
-  const lengths=[pairDuration,3100,3600,3400,2900,4000];
-  // 送信では古典通信の二重線だけを強調し、補正ゲートは次のタブで扱う。
+  const lengths=[pairDuration,3100,3600,3400,math?6900:2900,4000];
+  // 計算ページでは送信と補正を同じタブで順に再生する。
   const transmission=4, correctionStep=5;
   function select(k){
     step=(k+tabs.length)%tabs.length;
@@ -1695,7 +1812,7 @@ function compareDiagram(panel){
       'アリスが測定結果 ' + bits + ' を古典通信でボブに送る。',
       'ボブが測定結果 ' + bits + ' に応じて入力状態を再現する。'
     ];
-    scene.setAttribute('aria-label','アリスの q₀ と q₁、ボブの q₂。' + description[step]);
+    scene.setAttribute('aria-label','アリスの q₀ と q₁、ボブの q₂。' + description[step]+(math&&step===transmission?description[5]:''));
     input.classList.toggle('input-focus',step===1);
     input.classList.toggle('fut',step===0);
     opacity(underline,step===1);
@@ -1712,7 +1829,10 @@ function compareDiagram(panel){
   function paint(t){
     const p=(a,b)=>progressBetween(t,a,b);
     const x=Number(bits[1]),z=Number(bits[0]), both=x&&z;
-    const transmitting=step===transmission, correcting=step===correctionStep;
+    const combined=math && step===transmission;
+    const transmitting=step===transmission && (!combined || t<2900/6900);
+    const correcting=step===correctionStep || (combined && !transmitting);
+    if(combined) t=transmitting?t*6900/2900:(t*6900-2900)/4000;
     const send=transmitting?p(.08,.76):0, read=step>3?1:step===3?p(.51,.67):0;
     const rx=correcting?x*p(.05,both ? .36:.67):0;
     const rz=correcting?z*p(both ? .42:.05,.75):0;
@@ -1722,7 +1842,7 @@ function compareDiagram(panel){
     if(math && step===2) find('[data-equation="2"]').dataset.gate=aliceOp;
     const correction = both ? (t<.4 ? 'X' : 'Z') : x ? 'X' : z ? 'Z' : '';
     qc.ketOut.classList.toggle('pending',!done);
-    const active = [focus, null, aliceOp, 'M', null, correction][step];
+    const active = correcting?correction:[focus, null, aliceOp, 'M', null][step];
     gates.forEach((g,i)=>{
       const op=protocolOps[i];
       const skip=op.condition!==undefined && bits[op.condition]==='0';
@@ -1785,8 +1905,8 @@ function compareDiagram(panel){
     packet.setAttribute('transform','translate('+(241+98*send)+' 142)');
     opacity(apply,correcting);
     apply.querySelector('text').textContent=!(x||z)?'補正なし':both?(t<.40?'X':done?'X → Z':'Z'):x?'X':'Z';
-    if(correcting && chain.length){
-      const current=done?chain.length-1:both&&t>=.36?1:0;
+    if((correcting || combined) && chain.length){
+      const current=done?chain.length-1:correcting&&both&&t>=.36?1:0;
       chain.forEach((node,i)=>node.classList.toggle('now',i===current));
     }
   }
@@ -1866,6 +1986,7 @@ print(job.result().get_counts())
     if(!line || line.startsWith('#')) continue;
     const row=document.createElement('span');
     row.textContent=line+'\n';
+    if(line==='qc.h(0)' && !listing.querySelector('.prepare')) row.className='prepare';
     if(/^(from |with )/.test(line)) row.className='alice';
     if(/^    qc\.|^print/.test(line)) row.className='bob';
     listing.append(row);
@@ -1927,25 +2048,106 @@ print(job.result().get_counts())
   show(0);
 }
 
-/* 掲載コードを Qiskit Aer で一度実行。辞書とグラフは同じ集計値を使う。 */
+/* 同じ回路で入力の準備だけを変えた Qiskit Aer の実行例。 */
 {
-  const counts={'101': 134, '110': 124, '100': 127, '111': 132, '011': 135, '010': 111, '000': 131, '001': 130};
-  const entries=Object.entries(counts);
-  const shots=entries.reduce((sum,[,n])=>sum+n,0);
-  $('#trials').textContent=shots+' ショット';
-  const pairs=entries.map(([bits,n])=>`'${bits}': ${n}`);
-  $('#counts-output').textContent='{'+pairs.slice(0,4).join(', ')+',\n '+pairs.slice(4).join(', ')+'}';
-  // Qiskit の表記順は c[2] c[1] c[0]。左端がボブの測定値。
-  const totals=[0,0];
-  const max=Math.max(...Object.values(counts));
-  const sorted=entries.sort(([a],[b])=>a.localeCompare(b));
-  $('#bars').innerHTML=sorted.map(([bits,n])=>{
-    totals[+bits[0]]+=n;
-    return `<div><b><span class="bob">${bits[0]}</span>${bits.slice(1)}</b><div><i style="width:${100*n/max}%"></i></div><output>${n} 回</output></div>`;
-  }).join('');
-  $('#bob-totals').innerHTML=totals.map((n,bit)=>
-    `<b><span>${bit}</span>${n} 回（${(100*n/shots).toFixed(1)}%）</b>`).join('');
+  const samples = [
+    {ket:'|0⟩', gate:'操作なし', counts:{'011': 260, '001': 258, '010': 239, '000': 267}},
+    {ket:'|+⟩', gate:'qc.h(0)', counts:{'101': 134, '110': 124, '100': 127, '111': 132, '011': 135, '010': 111, '000': 131, '001': 130}},
+    {ket:'|1⟩', gate:'qc.x(0)', counts:{'111': 254, '100': 261, '101': 277, '110': 232}}
+  ];
+  const buttons=samples.map(({ket,gate,counts},i)=>{
+    const totals=[0,0];
+    for(const [bits,n] of Object.entries(counts)) totals[Number(bits[0])]+=n;
+    const share=100*totals[0]/(totals[0]+totals[1]);
+    const button=document.createElement('button');
+    button.className='sample-row';
+    button.innerHTML=`<strong>${ket}</strong><code>${gate}</code>
+      <span class="stack"><i style="width:${share}%"></i></span>
+      <output>${totals[0]}</output><output>${totals[1]}</output>`;
+    button.onclick=()=>{button.blur();selectSample(i)};
+    $('#comparison').append(button);
+    return button;
+  });
+  function selectSample(i){
+    const {ket,gate,counts}=samples[i];
+    buttons.forEach((b,k)=>b.setAttribute('aria-pressed',i===k));
+    $('#full-code .prepare').textContent=(i===0?'# q₀ = |0⟩':gate)+'\n';
+    $('#sample-label').textContent=ket+'　get_counts() の出力例';
+    const pairs=Object.entries(counts).sort().map(([bits,n])=>`'${bits}': ${n}`);
+    $('#counts-output').textContent='{'+pairs.slice(0,4).join(', ')+
+      (pairs.length>4?',\n '+pairs.slice(4).join(', '):'')+'}';
+  }
+  selectSample(1);
 }
+
+/* 送信と長距離通信。スライドを離れたら停止し、印刷では最終状態を使う。 */
+function illustrate(id,duration,draw){
+  const slide=$('[data-id="'+id+'"]');
+  const get=selector=>slide.querySelector(selector);
+  const play=get('.play'), slider=get('input');
+  let frame=0, time=0, last=0;
+  function render(t){
+    time=t;
+    slider.value=Math.round(t*1000);
+    draw(t,get,(selector,value)=>slide.querySelectorAll(selector).forEach(el=>el.style.opacity=value));
+  }
+  function stop(){
+    cancelAnimationFrame(frame);
+    frame=0;
+    play.classList.remove('playing');
+    play.textContent='▶ 再生';
+  }
+  function tick(now){
+    render((time+Math.max(0,now-last)/duration)%1);
+    last=now;
+    frame=requestAnimationFrame(tick);
+  }
+  function start(restart){
+    stop();
+    if(restart||time===1) render(0);
+    last=performance.now();
+    play.classList.add('playing');
+    play.textContent='■ 停止';
+    frame=requestAnimationFrame(tick);
+  }
+  function finish(){stop();render(1)}
+  play.onclick=()=>{play.blur();frame?stop():start(false)};
+  get('.replay').onclick=e=>{e.currentTarget.blur();start(true)};
+  slider.onpointerdown=stop;
+  slider.oninput=()=>{stop();render(Number(slider.value)/1000)};
+  onEnter[id]=()=>reduced.matches?finish():start(true);
+  stoppers.push(finish);
+  addEventListener('beforeprint',finish);
+  finish();
+}
+illustrate('retry',6900,(t,get,fade)=>{
+  const p=(a,b)=>progressBetween(t,a,b);
+  const first=72+188*p(.1,.36), lost=p(.34,.4), again=p(.57,.82);
+  get('.copy-first').setAttribute('transform',`translate(${first} 123)`);
+  get('.flying-qubit').setAttribute('transform',`translate(${first} 123) scale(.43)`);
+  fade('.copy-first,.flying-qubit',1-lost);
+  fade('.lost',lost);
+  fade('.second',p(.45,.53));
+  get('.copy-again').setAttribute('transform',`translate(${72+376*again} 250)`);
+  get('.copy-again').style.color=again>.96?'var(--purple)':'var(--blue)';
+});
+illustrate('distance',8500,(t,get,fade)=>{
+  const p=(a,b)=>progressBetween(t,a,b);
+  get('.photon').setAttribute('transform',`translate(${145+436*p(.04,.27)} 126)`);
+  fade('.photon',1-p(.26,.29));
+  fade('.light-loss',p(.27,.31));
+  const end=p(.68,.74);
+  fade('.relay-node',1-end);
+  fade('.local-links',p(.32,.45)*(1-end));
+  fade('.joint-read',p(.51,.57));
+  fade('.remote-link',end);
+  const wave=(a,b,y,n)=>Array.from({length:2},(_,i)=>{
+    const w=(b-a)/n, h=(i?1:-1)*(24+6*Math.cos(t*16*Math.PI));
+    return `M${a} ${y}q${w/2} ${h} ${w} 0`+`t${w} 0`.repeat(n-1);
+  }).join(' ');
+  get('#relay-wave').setAttribute('d',wave(0,240,0,8));
+  get('.remote-link path').setAttribute('d',wave(142,858,312,20));
+});
 
 /* 量子もつれ交換 */
 {
@@ -1965,6 +2167,7 @@ print(job.result().get_counts())
         button.setAttribute('aria-pressed',j===step+1);
       }
     });
+    [...$('.swap-math').children].forEach((panel,k)=>panel.hidden=step!==k);
     $('.near').style.opacity=step<2?1:0;
     $('.joint').style.opacity=step===1?1:0;
     $('.far').style.opacity=step>=2?1:0;
