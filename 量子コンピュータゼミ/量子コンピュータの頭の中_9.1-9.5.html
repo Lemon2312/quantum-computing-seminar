@@ -442,9 +442,25 @@ button.b.playing { background:var(--blue); color:white }
 .blind-frame td,.blind-frame th { padding:8px 6px; border-bottom:1px solid var(--border) }
 .blind-frame th { font-weight:700; color:var(--muted); font-size:19px }
 .blind-frame tr.selected { background:var(--yellow) }
-.blind-frame .steps { width:100%; display:grid; gap:8px; text-align:left; font-size:20px }
-.blind-frame .steps p { display:flex; align-items:center; gap:12px; min-height:44px }
-.blind-frame .steps b { display:grid; place-items:center; min-width:33px; height:33px; border-radius:50%; background:var(--blue-l); color:var(--blue); font-size:18px }
+/* 利用者・通信・サーバーの3列を固定し、手順ごとに強調を移す。 */
+.blind-frame[data-step="4"] { grid-template-columns:1fr; grid-template-rows:324px 54px; gap:10px }
+.blind-frame .card.protocol { padding:0; overflow:hidden }
+.protocol svg { height:100% }
+.protocol .formula { font:26px var(--math) }
+.protocol .values { font:22px var(--math) }
+.protocol .header { font-size:23px; font-weight:750 }
+.protocol .badge { font:700 18px var(--mono); fill:white }
+.protocol .highlight { fill:var(--yellow); opacity:0 }
+.protocol .active-op .highlight { opacity:.8 }
+.blind-frame .card.protocol-note { flex-direction:row; gap:16px; justify-content:center; padding:0 10px; font-size:21px; font-weight:650; white-space:nowrap }
+.protocol-note b { background:var(--yellow); padding:2px 12px; border-radius:4px; font-size:19px }
+.protocol-note .formula { font:25px var(--math) }
+.blind-settings .flow-steps { display:flex; gap:5px }
+.blind-settings .flow-steps button { width:40px; padding:0; font-family:var(--mono) }
+.blind-settings #flow-toggle { width:148px }
+.blind-settings #flow-time { width:178px; accent-color:var(--blue); cursor:pointer }
+.blind-settings #flow-toggle.playing,.blind-settings #flow-start { background:var(--blue); color:white }
+
 .blind-controls,.blind-settings,.blind-settings label { display:flex; align-items:center; justify-content:center; gap:12px; min-height:46px }
 .blind-settings:empty { display:none }
 .blind-settings label { font-size:19px; font-weight:650; gap:8px }
@@ -2474,7 +2490,7 @@ illustrate('distance',5600,(t,get,fade)=>{
 {
   const slide=$('[data-id=blind]'), tabs=$('#blind-tabs');
   const view=slide.querySelector('.blind-frame'), controls=slide.querySelector('.blind-settings');
-  const labels=['目的','測定型','測定角','導出','手順','準備','回転','指示角','復号','秘匿性'];
+  const labels=['目的','測定型','測定角','導出','全体像','準備','回転','指示角','復号','秘匿性'];
   const angles=Array.from({length:8},(_,i)=>i*45);
   const data={alpha:45,phi:45,theta:90,r:1,b:0,s:0};
   let step=0;
@@ -2487,7 +2503,6 @@ illustrate('distance',5600,(t,get,fade)=>{
   const card=(name,html)=>`<div class="card"><h3>${name}</h3>${html}</div>`;
   const answer=s=>`<div class="answer">${s}</div>`;
   const table=(headers,rows,chosen=-1)=>`<table class="numbers"><thead><tr>${headers.map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody>${rows.map((row,i)=>`<tr class="${i===chosen?'selected':''}">${row.map(s=>`<td>${s}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  const steps=items=>`<div class="steps">${items.map(([i,s])=>`<p><b>${i}</b>${s}</p>`).join('')}</div>`;
   const svg=(body,height,caption)=>`<svg viewBox="0 0 520 ${height}" role="img" aria-label="${caption}">${body}</svg>`;
   const xy=(a,r)=>[r*Math.cos(a*Math.PI/180),-r*Math.sin(a*Math.PI/180)];
   const axis=(a,stroke,kind)=>`<g transform="rotate(${-a})" stroke="${stroke}" fill="${stroke}">
@@ -2564,11 +2579,173 @@ illustrate('distance',5600,(t,get,fade)=>{
       eq('|ψ′⟩<sub>B</sub> = '+purple('X<sup>'+bit+'</sup>')+' H R<sub>z</sub>(−α)|ψ⟩')+
       answer((bit?'X で補正':'補正なし')+'　→　H R<sub>z</sub>(−α)|ψ⟩'));
   }
+  // UBQC の古典出力の例。ほかのタブで選んだ角度やビットを共有する。
+  const flowNames=['状態の準備','量子ビットの送信','もつれの生成','指示角の計算','指示と測定','測定結果の返送','復号','次の量子ビットへ'];
+  const flowTools=`<button id="flow-toggle">▶ 再生</button>
+    <input id="flow-time" type="range" min="0" max="8000" value="8000" aria-label="秘匿量子計算の再生位置">
+    <div class="flow-steps" role="group" aria-label="手順を選択">${flowNames.map((name,i)=>
+      `<button aria-label="手順 ${i+1}　${name}" title="${name}">${i+1}</button>`).join('')}</div>
+    <button id="flow-all">全体図</button>`;
+  const flowNodes=[[1062,106],[1062,143],[966,106],[966,143],[870,106],[870,143]];
   function flow(){
-    return card('利用者が計算を決め、サーバーが実行',steps([[1,'利用者が計算を測定角の列 φ₁, φ₂, … に変換'],[2,'各量子ビットを秘密の角度 θ だけ回して送る'],[3,'サーバーが CZ で決まった形につなぐ']])+graph())+
-      card('測定するたびに ④〜⑥ を繰り返す',steps([[4,'利用者が次の角度を補正し、隠した角度 δ を送る'],[5,'サーバーが測定し、結果 b を返す'],[6,'利用者が b を復号し、次の測定に反映する'],[7,'最後の測定を終え、利用者が結果を得る']])+
-      answer('同じもつれの構造でも、測定角の列で計算が変わる')+small('古典データを出力する場合'));
+    const {phi,theta,r,b}=data, delta=mod(phi+theta+180*r);
+    const blue='var(--blue)', violet='var(--purple)';
+    const label=(x,y,s,c='var(--ink)',cls='')=>`<text x="${x}" y="${y}" fill="${c}" class="${cls}">${s}</text>`;
+    const badge=(n,x,y,c=blue)=>`<circle cx="${x}" cy="${y}" r="15" fill="${c}"/>${label(x,y+6,n,'white','badge')}`;
+    const area=(n,x,y,w,h,body)=>`<g data-op="${n}"><rect class="highlight" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/>${body}</g>`;
+    const route=(n,y,name,reverse=false)=>{
+      const c=reverse?violet:blue;
+      return area(n,431,y-40,330,79,`${badge(n,477,y-15,c)}${label(606,y-8,name,c)}
+        <g transform="translate(596 ${y+16}) scale(${reverse?-1:1} 1)" fill="${c}">
+          <path d="${n===2?'M-152 0H140':'M-152 -3H140 M-152 3H140'}" fill="none" stroke="${c}" stroke-width="2.5"/>
+          <path d="M133 -10L154 0L133 10Z"/>
+        </g>`);
+    };
+    const ticks=angles.map(a=>{
+      const [x,y]=xy(a,30);
+      return `<circle cx="${x}" cy="${y}" r="4" fill="${a===theta?blue:'#9fb7d8'}"/>`;
+    }).join('');
+    const graphNodes=flowNodes.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="12" fill="white" stroke="${violet}" stroke-width="3"/>
+      <circle cx="${x}" cy="${y}" r="5" fill="${violet}"/>`).join('');
+    const packet=(name,val,color)=>`<g class="${name}" fill="${color}">
+      <rect x="-43" y="-17" width="86" height="34" rx="17"/>${label(0,7,val,'white')}</g>`;
+    return `<div class="card protocol"><svg viewBox="0 0 1158 322" role="img" aria-label="利用者がランダムな量子ビットを送り、サーバーが CZ で結ぶ。利用者が計算した角度でサーバーが測定し、結果を返す。利用者は復号して次の角度を決める。">
+      <rect width="417" height="322" fill="#f1f7ff"/><rect x="775" width="383" height="322" fill="#f7f4ff"/>
+      <use href="#portrait-alice" transform="translate(125 3) scale(.67)"/>
+      ${label(224,32,'利用者',blue,'header')}
+      ${label(596,32,'送受信','var(--muted)')}
+      <use href="#quantum-chip" transform="translate(864 24) scale(.54)"/>
+      ${label(992,32,'量子サーバー',violet,'header')}
+      <path d="M0 49H1158 M417 0V322 M775 0V322" stroke="#c1d2e6" fill="none"/>
+      ${area(1,9,55,399,93,`${badge(1,35,80)}${label(180,83,'位相 θ をランダムに選ぶ',blue)}
+        <g class="formula">
+          <text x="103" y="126">|+<tspan dy="5" font-size="17">θ</tspan><tspan dy="-5">⟩ =</tspan></text>
+          <text x="225" y="113">|0⟩ + e<tspan dy="-9" font-size="17">iθ</tspan><tspan dy="9">|1⟩</tspan></text>
+          <path d="M150 118H300" stroke="var(--ink)" stroke-width="1.6"/><text x="225" y="142">√2</text>
+        </g>
+        <g transform="translate(357 102)"><circle r="30" fill="white" stroke="#aec9eb" stroke-width="2"/>${ticks}
+          <g class="phase-arrow" fill="${blue}"><path d="M0 0H23" stroke="${blue}" stroke-width="3"/><path d="M19 -5L29 0L19 5Z"/></g>
+        </g>`)}
+      ${route(2,101,'量子ビットを送る')}
+      ${area(3,784,55,365,107,`${badge(3,811,74,violet)}${label(979,80,'CZ でグラフ状態を作る',violet)}
+        <g class="resource">
+          <path class="edges" d="M870 106H1062 M870 143H1062 M966 106V143" pathLength="100" fill="none" stroke="${violet}" stroke-width="3.5"/>
+          ${graphNodes}
+          <circle class="measuring" cx="870" cy="106" r="17" stroke="var(--amber)" stroke-width="4" fill="none"/>
+          <circle class="measured" cx="870" cy="106" r="14" fill="var(--yellow)" stroke="var(--amber)" stroke-width="2"/>
+          <circle class="next-node" cx="966" cy="106" r="17" stroke="var(--amber)" stroke-width="4" fill="none"/>
+        </g>`)}
+      ${area(4,62,151,346,94,`${badge(4,86,171)}${label(238,178,'指示角を計算',blue)}
+        ${label(235,207,'δ = φ′ + θ + rπ  (mod 2π)','var(--ink)','formula')}
+        ${label(235,236,`${deg(phi)} + ${deg(theta)} + ${r} × 180° ≡ ${deg(delta)}`,'var(--muted)','values')}`)}
+      ${route(5,193,'指示角 δ を送る')}
+      ${area(5,784,171,365,63,`<g transform="translate(850 210)">
+         <path d="M-25 0A25 25 0 0 1 25 0" stroke="${violet}" stroke-width="3" fill="none"/>
+         <path class="needle" d="M0 0V-31" stroke="var(--amber)" stroke-linecap="round" stroke-width="4"/>
+         <circle r="4" fill="${violet}"/></g>
+        ${label(1005,212,deg(delta)+' で測定',violet,'header')}`)}
+      ${area(6,784,243,365,70,label(966,286,'測定結果　b = '+b+'（例）',violet))}
+      ${route(6,279,'結果 b を返す',true)}
+      ${area(7,62,248,346,69,`${badge(7,86,267)}${label(238,275,'結果を復号',blue)}
+        ${label(236,306,`s = b ⊕ r = ${b} ⊕ ${r} = ${b^r}`,'var(--ink)','formula')}`)}
+      ${area(8,8,156,49,158,`<path d="M66 284H33V197H55" fill="none" stroke="${blue}" stroke-width="3"/>
+        <path d="M50 189L63 197L50 205Z" fill="${blue}"/>${badge(8,33,241)}
+        <circle class="feedback" r="6" fill="var(--amber)"/>`)}
+      <g class="flying-qubits" stroke="${blue}" stroke-width="2.6" fill="white">
+        ${flowNodes.map(()=>'<circle r="10"/>').join('')}
+      </g>
+      ${packet('angle-packet',deg(delta),blue)}${packet('result-packet','b = '+b,violet)}
+    </svg></div><div class="card protocol-note"></div>`;
   }
+
+  // 1 区間が手順 1 つ。スライダーと番号ボタンから同じ描画を呼ぶ。
+  let stopFlow=()=>{};
+  function setupFlow(autoplay){
+    const {phi,theta,r,b}=data, delta=mod(phi+theta+r*180);
+    const notes=[
+      '8 通りから等確率で選ぶ　<span class="formula">θ ∈ {0, π/4, π/2, 3π/4, π, 5π/4, 3π/2, 7π/4}</span>',
+      `量子ビットごとに選んだ θ の値（例　${deg(theta)}）は、利用者だけが知っている`,
+      'サーバーが受け取った量子ビットを、決められた形に CZ ゲートでつなぐ',
+      `φ′ は過去の結果で補正した角度。利用者が r を 0 と 1 からランダムに選ぶ`,
+      `サーバーは本来の角度 φ′ を知らずに、指示された ${deg(delta)} で測定できる`,
+      `サーバーが測定した 1 ビット b = ${b} を、古典通信で利用者に返す`,
+      `利用者は秘密のビット r と b の排他的論理和（XOR）を取り、s = ${b^r} を得る`,
+      `復号した s = ${b^r} で次の測定角を補正し、手順 4〜7 を繰り返す`
+    ];
+    const find=s=>view.querySelector(s);
+    const groups=[...view.querySelectorAll('[data-op]')], flying=[...view.querySelectorAll('.flying-qubits circle')];
+    const note=find('.protocol-note'), toggle=controls.querySelector('#flow-toggle');
+    const scrub=controls.querySelector('#flow-time'), buttons=[...controls.querySelectorAll('.flow-steps button')];
+    const loop=find('[data-op="8"] path'), length=loop.getTotalLength();
+    const fade=(el,val)=>el.style.opacity=val;
+    const move=(el,x,y)=>el.setAttribute('transform',`translate(${x} ${y})`);
+    let pos=8, frame=0, current=-1;
+    function draw(t){
+      pos=t;
+      scrub.value=Math.round(t*1000);
+      const index=Math.floor(t);
+      if(index!==current){
+        current=index;
+        for(const op of groups){
+          const i=Number(op.dataset.op)-1;
+          op.classList.toggle('active-op',i===index);
+          fade(op,i>index ? .28 : 1);
+        }
+        buttons.forEach((button,i)=>button.setAttribute('aria-pressed',i===index));
+        note.innerHTML=index===8?'<b>⑧ 次の量子ビットへ</b> 復号した結果 s で次の測定角を補正し、手順 4〜7 を繰り返す':
+          `<b>${index+1}　${flowNames[index]}</b>${notes[index]}`;
+        scrub.setAttribute('aria-valuetext',index===8?'全体図':flowNames[index]);
+      }
+      const p=(a,z)=>progressBetween(t,a,z);
+      find('.phase-arrow').setAttribute('transform',`rotate(${-(360+theta)*p(0,.67)})`);
+      flying.forEach((dot,k)=>{
+        const start=1+.08*k, v=p(start,start+.5);
+        const [x,y]=flowNodes[k];
+        move(dot,422+v*(x-422),117+v*(y-117));
+        fade(dot,p(start,start+.06)*(1-p(1.96,2)));
+      });
+      fade(find('.resource'),p(1.96,2));
+      find('.edges').setAttribute('stroke-dasharray',`${100*p(2.05,2.77)} 100`);
+      move(find('.angle-packet'),445+301*p(4.04,4.54),209);
+      fade(find('.angle-packet'),p(4,4.09)*(1-p(4.5,4.6)));
+      find('.needle').setAttribute('transform',`rotate(${-60+102*p(4.54,4.89)})`);
+      fade(find('.measuring'),p(4.45,4.55)*(1-p(4.9,5)));
+      fade(find('.measured'),p(4.87,5));
+      move(find('.result-packet'),744-300*p(5.14,5.85),295);
+      fade(find('.result-packet'),p(5.04,5.15)*(1-p(5.85,5.96)));
+      const point=loop.getPointAtLength(length*p(7.03,7.71));
+      move(find('.feedback'),point.x,point.y);
+      fade(find('.feedback'),p(7,7.06)*(1-p(7.72,7.79)));
+      fade(find('.next-node'),p(7.6,7.85));
+      if(index===7) find('[data-op="4"] .highlight').style.opacity=.8*p(7.62,7.82);
+      else find('[data-op="4"] .highlight').style.removeProperty('opacity');
+    }
+    function pause(){
+      cancelAnimationFrame(frame);frame=0;
+      toggle.textContent=pos===8?'▶ 通しで再生':'▶ 再生';
+      toggle.classList.remove('playing');
+    }
+    function run(){
+      if(pos===8)draw(0);
+      const interval=3100, start=performance.now()-interval*pos;
+      function tick(now){
+        draw(Math.min(8,Math.max(0,(now-start)/interval)));
+        if(pos===8)pause();else frame=requestAnimationFrame(tick);
+      }
+      toggle.textContent='Ⅱ 一時停止';toggle.classList.add('playing');
+      frame=requestAnimationFrame(tick);
+    }
+    toggle.onclick=()=>{toggle.blur();frame?pause():run()};
+    scrub.onpointerdown=pause;
+    scrub.oninput=()=>{draw(Number(scrub.value)/1000);pause()};
+    buttons.forEach((button,i)=>button.onclick=()=>{button.blur();draw(i+.93);pause()});
+    controls.querySelector('#flow-all').onclick=()=>{draw(8);pause()};
+    stopFlow=pause;
+    draw(8);pause();
+    if(autoplay)run();
+  }
+  stoppers.push(()=>stopFlow());
+
   function prepare(){
     return card('利用者が 8 方向から一つを選ぶ',dial(data.theta,0,'state')+
       eq('|+<sub>θ</sub>⟩ = '+frac('|0⟩ + e<sup>iθ</sup>|1⟩'))+small('θ は量子ビットごとに独立に、一様に選ぶ'))+
@@ -2639,14 +2816,16 @@ illustrate('distance',5600,(t,get,fade)=>{
   function binary(key,label){
     return `<label>${label}<select data-key="${key}">${[0,1].map(n=>`<option ${n===data[key]?'selected':''}>${n}</option>`).join('')}</select></label>`;
   }
-  function show(i){
+  function show(i,animate=!reduced.matches){
+    stopFlow();stopFlow=()=>{};
     step=(i+pages.length)%pages.length;
     view.dataset.step=step;
     [...tabs.children].forEach((button,k)=>button.setAttribute('aria-pressed',k===step));
     const phi=choose('phi','本来の φ′'), theta=choose('theta','秘密の θ'), r=binary('r','反転ビット r');
-    controls.innerHTML=['','',choose('alpha','測定角 α',[0,45,90,180]),binary('s','測定結果 s'),'',
+    controls.innerHTML=['<button id="flow-start">▶ 全体の流れを見る</button>','',choose('alpha','測定角 α',[0,45,90,180]),binary('s','測定結果 s'),flowTools,
       theta,phi+theta+`<button id="blind-proof" aria-pressed="${proof}">${proof?'図に戻る':'式で確認'}</button>`,phi+theta+r+'<button id="change-mask">別の乱数で試す</button>',binary('b','サーバーの返答 b')+r,''][step];
     view.innerHTML=pages[step]();
+    if(step===4)setupFlow(animate);
   }
   controls.onchange=e=>{
     if(!e.target.dataset.key)return;
@@ -2654,6 +2833,7 @@ illustrate('distance',5600,(t,get,fade)=>{
     view.innerHTML=pages[step]();
   };
   controls.onclick=e=>{
+    if(e.target.id==='flow-start'){show(4,true);return}
     if(e.target.id==='blind-proof'){proof=!proof;show(step);return}
     if(e.target.id!=='change-mask')return;
     const next=(angles.indexOf(data.theta)*2+data.r+1+Math.floor(Math.random()*15))%16;
@@ -2664,8 +2844,8 @@ illustrate('distance',5600,(t,get,fade)=>{
   slide.querySelectorAll('.sb').forEach((b,i)=>b.onclick=()=>{b.blur();show(step+(i?1:-1))});
   onEnter.blind=()=>{proof=false;show(0)};
   let prior=0;
-  addEventListener('beforeprint',()=>{prior=step;show(4)});
-  addEventListener('afterprint',()=>show(prior));
+  addEventListener('beforeprint',()=>{prior=step;show(4,false)});
+  addEventListener('afterprint',()=>show(prior,false));
   show(0);
 }
 
