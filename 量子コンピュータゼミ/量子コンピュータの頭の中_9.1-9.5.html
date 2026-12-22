@@ -322,7 +322,7 @@ button.b.playing { background:var(--blue); color:white }
 .lab-head { display:flex; align-items:center; justify-content:space-between; font-size:20px; gap:12px }
 #counts-output { min-height:71px; display:flex; align-items:center; padding:9px 12px; color:var(--ink); font:600 19px/1.4 var(--mono); background:#edf5ff; border-left:4px solid var(--blue); white-space:pre }
 #comparison { display:grid; gap:6px }
-.compare-head,.sample-row { display:grid; grid-template-columns:60px 108px 1fr 78px 78px; gap:8px; align-items:center; text-align:center }
+.compare-head,.sample-row { display:grid; grid-template-columns:1fr 1.5fr 1fr 1fr; gap:8px; align-items:center; text-align:center }
 .compare-head { color:var(--muted); font-size:18px; font-weight:700 }
 .compare-head span:nth-last-child(2) { color:var(--blue) }
 .compare-head span:last-child { color:var(--purple) }
@@ -330,8 +330,6 @@ button.b.playing { background:var(--blue); color:white }
 .sample-row[aria-pressed=true] { background:#fff7cb; border-color:var(--amber) }
 .sample-row strong { font:700 26px var(--math) }
 .sample-row code { font:500 18px var(--mono) }
-.sample-row .stack { height:19px; display:flex; background:var(--purple); border-radius:3px; overflow:hidden }
-.sample-row .stack i { background:var(--blue) }
 .sample-row output:first-of-type { color:var(--blue) }
 .sample-row output:last-of-type { color:var(--purple) }
 #full-code .prepare { background:var(--yellow); font-weight:bold }
@@ -611,9 +609,9 @@ body.overview #ink,body.overview #penbar{display:none}
           </defs>
           <use href="#retry-people"/>
           <path d="M8 184H512" stroke="#b6cbe6" stroke-width="1.5"/>
-          <path d="M125 120H237M125 126H237" fill="none" stroke="var(--blue)" stroke-width="2.5"/>
-          <use href="#retry-data" x="72" y="123" class="alice"/>
+          <path class="first-route" d="M125 120H237M125 126H237" fill="none" stroke="var(--blue)" stroke-width="2.5"/>
           <use href="#retry-data" class="copy-first alice"/>
+          <use href="#retry-data" x="72" y="123" class="alice"/>
           <use href="#retry-loss" class="lost"/>
           <g class="second">
             <path d="M125 247H394M125 253H394M382 239L396 250L382 261" stroke="var(--blue)" fill="none" stroke-width="2.5"/>
@@ -629,7 +627,7 @@ body.overview #ink,body.overview #penbar{display:none}
         <svg viewBox="0 0 520 313" role="img" aria-label="アリスが持つ未知の状態の量子ビットは1個だけ。完全なコピーを残せないため、その量子ビットを直接送って失うと、同じ状態を再送できない。">
           <use href="#retry-people"/>
           <path d="M8 184H512" stroke="#b6cbe6" stroke-width="1.5"/>
-          <path d="M123 123H237" stroke="var(--purple)" stroke-width="3.5"/>
+          <path class="first-route" d="M123 123H237" stroke="var(--purple)" stroke-width="3.5"/>
           <circle cx="72" cy="123" r="41" fill="none" stroke="var(--border)" stroke-width="2.5" stroke-dasharray="6 6"/>
           <g class="flying-qubit alice">
             <use href="#intro-sphere"/><use href="#intro-state"/>
@@ -878,7 +876,7 @@ body.overview #ink,body.overview #penbar{display:none}
         </div>
         <div data-equation="3">
           <h3>この結果が出る確率</h3>
-          <div class="tp-eq">(|a|² + |b|²) / 4 = 1/4</div>
+          <div class="tp-eq">1/4</div>
           <h3>測定後のボブの状態</h3>
           <div class="tp-eq bob" id="post-measure"></div>
         </div>
@@ -925,7 +923,7 @@ body.overview #ink,body.overview #penbar{display:none}
       <div class="card">
         <div class="lab-head"><b>ボブの測定結果（計算基底）</b><span id="trials">各 1024 ショット</span></div>
         <div id="comparison" role="group" aria-label="入力を選ぶと左のコードと下の出力例が切り替わります">
-          <div class="compare-head"><span>入力</span><span>q₀ の準備</span><span>測定値の割合</span><span>0（回）</span><span>1（回）</span></div>
+          <div class="compare-head"><span>入力</span><span>q₀ の準備</span><span>0（回）</span><span>1（回）</span></div>
         </div>
         <div class="lab-head"><b id="sample-label"></b><span>左端がボブの測定値</span></div>
         <samp id="counts-output" aria-live="polite"></samp>
@@ -1027,7 +1025,7 @@ body.overview #ink,body.overview #penbar{display:none}
   <h2>遠くの量子コンピュータをつなぐ量子リピーター<small>9.5（pp. 241–242）・図9.7</small></h2>
   <div class="body net">
     <div class="card relay-map">
-      <svg viewBox="0 0 1000 426" role="img" aria-label="量子コンピュータ A と B を光で直接つなぐと、距離が長いほど光子が届きにくい。中継点に量子リピーターを置き、短い区間ごとに作ったもつれをつなぐ。">
+      <svg viewBox="0 0 1000 426" role="img" aria-label="量子コンピュータ A と B を光で直接つなぐと、距離が長いほど光子が届きにくい。A と量子リピーター、量子リピーターと B がそれぞれベル対を共有している。">
         <defs>
           <linearGradient id="loss" gradientUnits="userSpaceOnUse" x1="142" x2="858"><stop stop-color="var(--blue)"/><stop offset="1" stop-color="var(--blue)" stop-opacity=".03"/></linearGradient>
           <path id="short-link" d="M0 0q15 -28 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0 M0 0q15 28 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0"/>
@@ -1035,7 +1033,7 @@ body.overview #ink,body.overview #penbar{display:none}
         <text x="100" y="44" fill="var(--blue)">量子コンピュータ A</text>
         <text x="900" y="44" fill="var(--purple)">量子コンピュータ B</text>
         <text x="500" y="84" class="major">長距離では光子が届きにくい</text>
-        <path d="M142 126H858" stroke="url(#loss)" stroke-width="5" stroke-dasharray="12 8"/>
+        <path d="M142 126H858" stroke="url(#loss)" stroke-width="4" stroke-opacity=".4" stroke-dasharray="12 8"/>
         <g class="photon" fill="var(--blue)">
           <circle r="21" opacity=".15"/><circle r="10"/>
         </g>
@@ -1051,7 +1049,7 @@ body.overview #ink,body.overview #penbar{display:none}
         <text x="500" y="264" fill="var(--purple)">量子リピーター</text>
         <g class="local-links">
           <g class="wave alice">
-            <path id="relay-wave" transform="translate(142 312) scale(1.18 1)"/>
+            <use href="#short-link" id="relay-wave" transform="translate(142 312) scale(1.18 1)"/>
           </g>
           <g class="wave bob">
             <use href="#relay-wave" transform="translate(1000 0) scale(-1 1)"/>
@@ -1065,16 +1063,8 @@ body.overview #ink,body.overview #penbar{display:none}
           <path d="M577 312h21" stroke="var(--purple)" stroke-width="3"/>
           <g class="node alice"><circle cx="442" cy="312" r="19"/><text x="442" y="320">1</text></g>
           <g class="node bob"><circle cx="558" cy="312" r="19"/><text x="558" y="320">2</text></g>
-          <g class="joint-read">
-            <rect x="402" y="277" width="196" height="70" rx="8" fill="var(--yellow)" stroke="var(--amber)" stroke-width="2.5"/>
-            <text x="500" y="321" class="major">ベル測定</text>
-          </g>
         </g>
-        <g class="remote-link">
-          <path stroke="url(#intro-link)" fill="none" stroke-width="3.5"/>
-          <text x="500" y="361" fill="var(--purple)">A と B がもつれる</text>
-        </g>
-        <text x="500" y="408" class="major">短い区間のもつれを中継点でつなぐ</text>
+        <text x="500" y="408" class="major">短い区間ごとにベル対を共有する</text>
       </svg>
     </div>
     <div class="motion-controls stpr tp-controls">
@@ -2058,11 +2048,9 @@ print(job.result().get_counts())
   const buttons=samples.map(({ket,gate,counts},i)=>{
     const totals=[0,0];
     for(const [bits,n] of Object.entries(counts)) totals[Number(bits[0])]+=n;
-    const share=100*totals[0]/(totals[0]+totals[1]);
     const button=document.createElement('button');
     button.className='sample-row';
     button.innerHTML=`<strong>${ket}</strong><code>${gate}</code>
-      <span class="stack"><i style="width:${share}%"></i></span>
       <output>${totals[0]}</output><output>${totals[1]}</output>`;
     button.onclick=()=>{button.blur();selectSample(i)};
     $('#comparison').append(button);
@@ -2122,31 +2110,26 @@ function illustrate(id,duration,draw){
 }
 illustrate('retry',6900,(t,get,fade)=>{
   const p=(a,b)=>progressBetween(t,a,b);
-  const first=72+188*p(.1,.36), lost=p(.34,.4), again=p(.57,.82);
+  const travel=p(.07,.4), first=72+188*travel, again=p(.59,.84);
+  // 手元の原本と再送分は残し、最初に送った分だけを移動とともに薄くする。
+  const lost=p(.4,.46);
   get('.copy-first').setAttribute('transform',`translate(${first} 123)`);
   get('.flying-qubit').setAttribute('transform',`translate(${first} 123) scale(.43)`);
-  fade('.copy-first,.flying-qubit',1-lost);
+  fade('.copy-first,.flying-qubit',1-travel**1.6);
+  fade('.first-route',lost);
   fade('.lost',lost);
-  fade('.second',p(.45,.53));
+  fade('.second',p(.49,.56));
   get('.copy-again').setAttribute('transform',`translate(${72+376*again} 250)`);
   get('.copy-again').style.color=again>.96?'var(--purple)':'var(--blue)';
 });
-illustrate('distance',8500,(t,get,fade)=>{
-  const p=(a,b)=>progressBetween(t,a,b);
-  get('.photon').setAttribute('transform',`translate(${145+436*p(.04,.27)} 126)`);
-  fade('.photon',1-p(.26,.29));
-  fade('.light-loss',p(.27,.31));
-  const end=p(.68,.74);
-  fade('.relay-node',1-end);
-  fade('.local-links',p(.32,.45)*(1-end));
-  fade('.joint-read',p(.51,.57));
-  fade('.remote-link',end);
-  const wave=(a,b,y,n)=>Array.from({length:2},(_,i)=>{
-    const w=(b-a)/n, h=(i?1:-1)*(24+6*Math.cos(t*16*Math.PI));
-    return `M${a} ${y}q${w/2} ${h} ${w} 0`+`t${w} 0`.repeat(n-1);
-  }).join(' ');
-  get('#relay-wave').setAttribute('d',wave(0,240,0,8));
-  get('.remote-link path').setAttribute('d',wave(142,858,312,20));
+illustrate('distance',5600,(t,get,fade)=>{
+  const travel=progressBetween(t,.05,.68);
+  get('.photon').setAttribute('transform',`translate(${145+436*travel} 126)`);
+  fade('.photon',1-travel);
+  fade('.light-loss',progressBetween(t,.68,.75));
+  // 左右のベル対は常に表示し、波の振幅だけを変える。
+  const amplitude=.88+.24*Math.cos(t*10*Math.PI);
+  get('#relay-wave').setAttribute('transform',`translate(142 312) scale(1.18 ${amplitude})`);
 });
 
 /* 量子もつれ交換 */
