@@ -410,15 +410,47 @@ button.b.playing { background:var(--blue); color:white }
 .swap-controls .pick[aria-pressed=true] { background:var(--yellow); box-shadow:inset 0 -4px var(--amber) }
 .swap-controls .options { display:flex; align-items:center; gap:12px; font-size:19px; font-weight:700 }
 .swap-controls .options[hidden] { display:none }
-.blind-layout { display:grid; grid-template-columns:58% 1fr; gap:34px; align-items:center }
-.blind-layout .card { padding:18px }
-.blind-layout svg { display:block; width:100%; font-size:23px; font-weight:650; text-anchor:middle }
-.blind-example { font-size:21px; line-height:1.5; font-weight:550 }
-.blind-example h3 { font-size:26px; color:var(--blue); margin-bottom:15px }
-.blind-example .mask-choice { margin:10px 0 18px; border-bottom:1px solid var(--border); padding-bottom:15px }
-.blind-example .mask-choice b { background:var(--yellow); padding:1px 6px }
-.blind-example output { display:block; margin:4px 0 18px; font-size:26px; font-weight:700; white-space:nowrap }
-.blind-example .b { font-size:18px }
+.swap-controls .swap-play { width:150px; height:42px }
+.swap-time { width:225px; accent-color:var(--blue); cursor:pointer }
+.swap-math .panel { position:relative }
+.swap-math .factoring { position:absolute; inset:4px; background:white; display:grid; align-content:center; pointer-events:none }
+.swap-math .factoring svg { font:35px var(--math) }
+.swap-math .permute { display:inline-block; width:24px; text-align:center; position:relative; font-weight:700 }
+.swap-math .factor { border:0!important; padding:0!important; border-radius:3px }
+/* 18枚目　利用者の秘密は青、サーバーに渡す指示は紫で示す。 */
+[data-id=blind] .sync { gap:12px }
+#blind-tabs button { font-size:18px; padding:12px 0; white-space:nowrap }
+#blind-tabs b { font-size:17px; margin-right:6px }
+#blind-tabs [aria-pressed=true]:nth-child(-n+6) { background:var(--blue-l); box-shadow:inset 0 -4px var(--blue) }
+.blind-frame { height:388px; display:grid; grid-template-columns:1fr 1fr; gap:22px; font-size:21px; font-weight:550 }
+.blind-frame .card { display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; padding:13px 16px; gap:6px; text-align:center; line-height:1.43; min-width:0 }
+.blind-frame h3 { font-size:24px; color:var(--blue); font-weight:750 }
+.blind-frame .card:last-child h3 { color:var(--purple) }
+.blind-frame .math { font:29px/1.38 var(--math); white-space:nowrap }
+.blind-frame .small { font-size:19px; font-weight:550; color:var(--muted) }
+.blind-frame sub,.blind-frame sup { font-size:65%; line-height:0 }
+.blind-frame .big { font-size:38px; font-weight:750 }
+.blind-frame .answer { background:var(--blue-l); padding:7px 15px; border-radius:4px; color:var(--blue); font-weight:650 }
+.blind-frame .card:last-child .answer { color:var(--purple); background:var(--purple-l) }
+.blind-frame svg { width:100%; display:block; fill:var(--ink); font-size:21px; font-weight:650; text-anchor:middle }
+.blind-frame .dial { width:280px; height:202px }
+.blind-frame[data-step="5"] .card:last-child svg { height:104px }
+.blind-frame .numbers { width:100%; border-collapse:collapse; font-size:22px; font-variant-numeric:tabular-nums }
+.blind-frame td,.blind-frame th { padding:8px 6px; border-bottom:1px solid var(--border) }
+.blind-frame th { font-weight:700; color:var(--muted); font-size:19px }
+.blind-frame tr.selected { background:var(--yellow) }
+.blind-frame .steps { width:100%; display:grid; gap:8px; text-align:left; font-size:20px }
+.blind-frame .steps p { display:flex; align-items:center; gap:12px; min-height:44px }
+.blind-frame .steps b { display:grid; place-items:center; min-width:33px; height:33px; border-radius:50%; background:var(--blue-l); color:var(--blue); font-size:18px }
+.blind-controls,.blind-settings,.blind-settings label { display:flex; align-items:center; justify-content:center; gap:12px; min-height:46px }
+.blind-settings:empty { display:none }
+.blind-settings label { font-size:19px; font-weight:650; gap:8px }
+.blind-settings select,.blind-settings button { background:white; padding:7px 10px; color:var(--blue); border:1px solid var(--border); font-size:19px; font-weight:650; border-radius:4px; height:42px; cursor:pointer }
+.blind-controls .sb { width:54px; height:42px }
+.blind-settings button[aria-pressed=true] { background:var(--yellow); box-shadow:inset 0 -3px var(--amber) }
+.blind-frame .swatch { display:inline-block; width:27px; height:4px; margin:0 7px 5px 0; background:currentColor }
+.blind-frame .math.condensed { font-size:25px }
+
 .duo { display:grid; grid-template-columns:1fr 1fr; gap:28px; text-align:center; font-size:23px }
 .duo h3 { font-size:25px; color:var(--blue); margin-bottom:12px }
 .duo .card+div h3 { color:var(--purple) }
@@ -1145,6 +1177,8 @@ body.overview #ink,body.overview #penbar{display:none}
     <div class="swap-math" aria-live="polite"></div>
     <div class="stpr tp-controls swap-controls">
       <button class="sb" aria-label="前の段階">◀</button>
+      <button class="swap-play b">▶ 動きで見る</button>
+      <input class="swap-time" type="range" min="0" max="1000" value="1000" aria-label="このタブのアニメーション位置">
       <div class="options" role="group" aria-label="ベル状態を選ぶ"></div>
       <button class="sb" aria-label="次の段階">▶</button>
     </div>
@@ -1154,35 +1188,14 @@ body.overview #ink,body.overview #penbar{display:none}
 
 <section class="slide" data-id="blind">
   <div class="chap">第9章 量子テレポーテーション ／ 9.5 発展　量子インターネット</div>
-  <h2>秘匿量子計算では測定角度をどう隠す？<small>9.5（p. 242）・方式の例は教科書外</small></h2>
-  <div class="body blind-layout">
-    <div class="card">
-      <svg viewBox="0 0 624 384" role="img" aria-label="測定型の秘匿量子計算の一例。利用者はランダムに回転した量子ビットを送り、サーバーはそれらをもつれさせる。利用者は測定ごとに角度を隠して指示し、サーバーから返った結果を手元で補正する。">
-        <use href="#portrait-alice" transform="translate(40 6) scale(1.2)"/>
-        <use href="#quantum-chip" transform="translate(545 45) scale(1.02)"/>
-        <text x="78" y="119" fill="var(--blue)" font-size="26">利用者</text>
-        <text x="545" y="119" fill="var(--purple)" font-size="23">量子サーバー</text>
-        <path d="M78 138V350M545 138V350" stroke="var(--border)" stroke-width="2" stroke-dasharray="5 6"/>
-        <text x="312" y="162" fill="var(--blue)">ランダムに回転した量子ビット</text>
-        <path d="M78 182H545m-14 -9 14 9-14 9" stroke="var(--blue)" stroke-width="3.5" fill="none"/>
-        <rect x="446" y="197" width="173" height="38" rx="5" fill="var(--purple-l)"/>
-        <text x="532" y="224" fill="var(--purple)" font-size="19">もつれを作る</text>
-        <text x="312" y="255" fill="var(--blue)">測定角度を指示　<tspan id="sent-angle"></tspan></text>
-        <path d="M78 271H543M78 277H543M531 265L545 274L531 283" stroke="var(--blue)" stroke-width="2.5" fill="none"/>
-        <text x="312" y="315" fill="var(--purple)">測定結果　<tspan id="reply-bit"></tspan></text>
-        <path d="M545 330H80M545 336H80M92 324L78 333L92 342" stroke="var(--purple)" stroke-width="2.5" fill="none"/>
-        <text x="80" y="378" fill="var(--blue)" font-size="20">結果を補正</text>
-      </svg>
-    </div>
-    <div class="blind-example">
-      <h3>利用者の手元での計算</h3>
-      <p>本来の測定角度 <b>45°</b>、結果 <b>1</b> の例</p>
-      <p class="mask-choice">秘密の回転角 <b id="mask-angle"></b>　反転ビット <b id="mask-bit"></b></p>
-      <p>サーバーに伝える角度</p>
-      <output id="angle-formula" class="alice"></output>
-      <p>返ってきたビットを補正</p>
-      <output id="bit-formula" class="bob"></output>
-      <button id="change-mask" class="b tp-controls">別の乱数で試す</button>
+  <h2>秘匿量子計算の仕組み<small>9.5（p. 242）／ 補足　Broadbent ほか（2009）</small></h2>
+  <div class="body sync">
+    <div id="blind-tabs" class="sync-tabs" role="group" aria-label="秘匿量子計算の手順"></div>
+    <div class="blind-frame" aria-live="polite"></div>
+    <div class="stpr tp-controls blind-controls">
+      <button class="sb" aria-label="前の段階">◀</button>
+      <div class="blind-settings"></div>
+      <button class="sb" aria-label="次の段階">▶</button>
     </div>
   </div><div class="pageno"></div>
 </section>
@@ -2187,9 +2200,11 @@ illustrate('distance',5600,(t,get,fade)=>{
       <text x="51" y="29">アリス</text><text x="265" y="29">量子リピーター</text><text x="479" y="29">ボブ</text>
       <rect x="166" y="48" width="198" height="88" rx="9" fill="${after?'var(--yellow)':'#eff6ff'}" stroke="${after?'var(--amber)':'var(--border)'}" stroke-width="2"/>
       ${node(51,'A',true)}${node(215,'B',false)}${node(315,'C',false)}${node(479,'D',true)}
-      ${after?`<text x="265" y="98" font-size="18" fill="#824200">測定</text>
-        <path d="M51 115V169H86M444 169H479V115" stroke="var(--end)" stroke-width="3" fill="none"/>
-        <use href="#short-link" transform="translate(86 169) scale(1.49 1)" fill="none" stroke="var(--end)" stroke-width="3"/>`:
+      ${after?`<g class="two-pairs">${wave(75,116,'var(--blue)')}${wave(339,116,'var(--blue)')}</g>
+        <g class="bell-read"><line x1="174" x2="356" stroke="var(--amber)" stroke-width="4"/>
+        <text x="265" y="98" font-size="18" fill="#824200">測定</text></g>
+        <g class="long-pair"><path d="M51 115V169H86M444 169H479V115" stroke="var(--end)" stroke-width="3" fill="none"/>
+        <use href="#short-link" transform="translate(86 169) scale(1.49 1)" fill="none" stroke="var(--end)" stroke-width="3"/></g>`:
         wave(75,116,'var(--blue)')+wave(339,116,'var(--blue)')+
         '<text x="128" y="165">ベル対</text><text x="402" y="165">ベル対</text>'}
       </svg>`;
@@ -2200,16 +2215,18 @@ illustrate('distance',5600,(t,get,fade)=>{
   }
   function initial(){
     const both=q=>ket('00',q)+' + '+ket('11',q);
+    const factors=q=>['00','11'].map(v=>`<i class="factor" style="font-style:normal">${ket(v,q)}</i>`).join(' + ');
     const single=q=>eq(ket('Φ⁺',q)+' = '+frac(both(q)));
     return panels(h('独立した 2 組のベル対')+single('AB')+single('CD')+
       h('全体の状態はテンソル積')+eq(omega()+' = '+product)+
-      eq('= '+frac(both('AB'))+' ⊗ '+frac(both('CD')),'compact'),
+      eq('= '+frac(factors('AB'))+' ⊗ '+frac(factors('CD')),'compact'),
       h('テンソル積を 4 項に展開')+sum(orderRows.map(([s])=>ket(s.slice(0,2),'AB')+' ⊗ '+ket(s.slice(2),'CD')))+
       eq(start,'compact focus'));
   }
   function reorder(){
-    const rows=orderRows.map(([old,now,parts])=>`<tr><td class="eq">${ket(old)}</td><td class="eq">|<span class="bc">${now.slice(0,2)}</span><span class="ad">${now.slice(2)}</span>⟩</td><td class="eq">${parts}</td></tr>`).join('');
-    return panels(h('ABCD → BCAD')+eq(start,'compact')+`<table><thead><tr><th>ABCD</th><th><span class="bc">BC</span><span class="ad">AD</span></th><th>BC と AD に分ける</th></tr></thead><tbody>${rows}</tbody></table>`,
+    const permute=values=>[1,2,0,3].map(i=>`<span class="permute ${i===1||i===2?'bc':'ad'}">${values[i]}</span>`).join('');
+    const rows=orderRows.map(([old,now,parts])=>`<tr><td class="eq">${ket(old)}</td><td class="eq">|${permute(old)}⟩</td><td class="eq">${parts}</td></tr>`).join('');
+    return panels(h('ABCD → BCAD')+eq(start,'compact')+`<table><thead><tr><th>ABCD</th><th>${permute("ABCD")}</th><th>BC と AD に分ける</th></tr></thead><tbody>${rows}</tbody></table>`,
       h('<span class="bc">測定する BC</span> を先に、<span class="ad">両端の AD</span> を後に')+ordered()+
       note('記述順だけを変更し、量子ビットは動かさない'));
   }
@@ -2271,6 +2288,158 @@ illustrate('distance',5600,(t,get,fade)=>{
       list([['09','結果を古典通信で伝え、必要なら D を補正']])+
       eq(ad('Φ⁺')+' = '+frac(definition(0)),'answer'));
   }
+  // 手動で選んだタブの中だけを再生する。時刻を指定すれば任意の位置から見直せる。
+  const play=slide.querySelector('.swap-play'), scrub=slide.querySelector('.swap-time');
+  let frame=0, position=1, draw=()=>{};
+  const durations=[5100,5400,4500,4900,6300,5100,5600,5100,4600,5500];
+  function makeMotion(){
+    const [left,right]=view.querySelectorAll('.panel');
+    const all=(root,sel)=>Array.from(root.querySelectorAll(sel));
+    const from=all(left,'.term'), to=all(right,'.term');
+    const fade=(node,v)=>node.style.opacity=v;
+    const pulse=(node,v)=>node.style.backgroundColor=v>0?`rgba(255,218,62,${.52*v})`:'';
+    const move=(node,x,y)=>node.style.transform=`translate(${x}px,${y}px)`;
+    const progress=(t,a,b)=>progressBetween(t,a,b);
+    const event=(t,a,b)=>progress(t,a,a+.05)*(1-progress(t,b-.05,b));
+    const stagger=(nodes,t,a,b)=>nodes.forEach((node,i)=>{
+      const at=a+(b-a)*i/nodes.length, v=progress(t,at,at+(b-a)/nodes.length);
+      fade(node,v); if(step!==9)move(node,0,12*(1-v));
+    });
+    if(step===0){
+      const diagram=right.querySelector('svg');
+      const area=diagram.querySelector('rect'), outer=diagram.querySelector('.long-pair');
+      const meter=diagram.querySelector('.bell-read'), local=diagram.querySelector('.two-pairs');
+      const edges=outer.querySelector('path'), link=outer.querySelector('use');
+      edges.setAttribute('pathLength','200');
+      return t=>{
+        const scan=progress(t,.19,.52), read=progress(t,.44,.54), reach=progress(t,.54,.83);
+        fade(local,1-read);
+        area.setAttribute('fill',scan>.02?'var(--yellow)':'#eff6ff');
+        fade(meter,progress(t,.15,.24));
+        meter.querySelector('line').setAttribute('y1',51+82*scan);
+        meter.querySelector('line').setAttribute('y2',51+82*scan);
+        fade(meter.querySelector('line'),event(t,.18,.56));
+        fade(outer,progress(t,.52,.61));
+        edges.setAttribute('stroke-dasharray',`${100*reach} ${100-100*reach}`);
+        link.setAttribute('transform',`translate(265 169) scale(${1.49*reach} ${1+.26*Math.sin(10*Math.PI*t)}) translate(-120 0)`);
+        fade(right.querySelector('.note'),progress(t,.78,.9));
+      };
+    }
+    if(step===1){
+      const factors=all(left,'.factor'), finish=right.querySelector('.focus');
+      return t=>{
+        factors.forEach((node,i)=>pulse(node,Math.max(...pairs.map((pair,j)=>
+          (Number(pair[Math.floor(i/2)])===i%2)?event(t,.04+j*.19,.25+j*.19):0))));
+        to.forEach((node,i)=>{
+          const at=.04+i*.19;
+          fade(node,.12+.88*progress(t,at,at+.12));
+          pulse(node,event(t,at,at+.21));
+        });
+        fade(finish,progress(t,.8,.94));
+      };
+    }
+    if(step===2){
+      // A の列が B と C をまたぐ。量子ビットの位置を変える操作ではない。
+      const letters=all(left,'.permute'), end=[2,0,1,3];
+      return t=>{
+        const q=progress(t,.14,.58);
+        letters.forEach((node,i)=>{
+          const j=[1,2,0,3][i%4];
+          move(node,24*(j-end[j])*(1-q),(j===0?-13:j===3?0:9)*Math.min(1,5*q,5*(1-q)));
+        });
+        all(left,'tbody tr').forEach((row,i)=>{
+          const a=.56+i*.08;
+          fade(row.lastElementChild,.12+.88*progress(t,a,a+.1));
+          pulse(row,event(t,a-.03,a+.14));
+          fade(to[i],.12+.88*progress(t,a,a+.1));
+        });
+        fade(right.querySelector('.note'),progress(t,.85,.97));
+      };
+    }
+    if(step===5){
+      // 選択した2項を取り出し、同じ因子を1か所に重ねてから式へ戻す。
+      const [v,a,b,sign]=bells[factor];
+      const how=document.createElement('div');
+      how.className='factoring';
+      how.setAttribute('aria-hidden','true');
+      how.innerHTML=`<h3>${ket(v,'BC')} でくくる</h3><svg viewBox="0 0 520 240" aria-hidden="true">
+        <g fill="var(--blue)"><text>${ket(v)}<tspan dy="7" font-size="18">BC</tspan></text><text>${ket(v)}<tspan dy="7" font-size="18">BC</tspan></text></g>
+        <g fill="var(--end)"><text>${ket(a)}<tspan dy="7" font-size="18">AD</tspan></text><text>${ket(b)}<tspan dy="7" font-size="18">AD</tspan></text></g>
+        <text>${sign}</text><g fill="var(--end)"><text x="167" y="123">(</text><text x="448" y="123">)</text></g></svg>`;
+      right.append(how);
+      const [v1,v2,a1,a2,op]=all(how,'text');
+      return t=>{
+        const q=progress(t,.23,.64), r=1-q, fadeOut=progress(t,.75,.87);
+        const set=(el,x,y)=>el.setAttribute('transform',`translate(${x} ${y})`);
+        set(v1,99+99*r,123-55*r);set(v2,99+99*r,123+55*r);
+        set(a1,230+90*r,123-55*r);set(a2,391-71*r,123+55*r);
+        set(op,305-184*r,123+55*r+43*Math.sin(q*Math.PI));
+        fade(v2,1-progress(q,.8,1));
+        fade(op.nextElementSibling,progress(q,.78,1));
+        fade(how,1-fadeOut);
+        for(const node of right.children) if(node!==how)fade(node,fadeOut);
+        from.forEach(node=>fade(node,node.classList.contains('chosen')?1:.24+.76*fadeOut));
+      };
+    }
+    if(step===7){
+      const other=from.filter((_,i)=>i!==outcome);
+      return t=>{
+        const read=progress(t,.12,.32);
+        from[outcome].style.backgroundColor=`rgba(255,230,108,${.75*read})`;
+        other.forEach(node=>fade(node,1-.66*read));
+        fade(left.querySelector('.note'),read);
+        stagger([...right.children],t,.28,.91);
+      };
+    }
+    if(step===8){
+      const row=left.querySelector('.result-row');
+      return t=>{
+        fade(row,.3+.7*progress(t,.04,.18));
+        stagger([...right.children].slice(1),t,.16,.91);
+      };
+    }
+    if(step===9){
+      const stages=[...all(left,'.flow div'),...all(right,'.flow div,.note,.answer')];
+      return t=>stagger(stages,t,.02,.92);
+    }
+    // ベル基底の加減、4項から8項への展開、AD の置き換えを行ごとに照合。
+    const source=step===3?all(left,'.basis .eq'):from;
+    const targets=step===3?all(right,'.eq'):to;
+    return t=>{
+      source.forEach((el,i)=>{
+        const rows=step===3?(i<2?[0,3]:[1,2]):[i];
+        pulse(el,Math.max(...rows.map(j=>event(t,.02+.22*j,.24+.22*j))));
+      });
+      targets.forEach((el,i)=>{
+        const j=step===4?Math.floor(i/2):i, at=.02+.22*j;
+        const v=progress(t,at+.04,at+.16);
+        fade(el,.1+.9*v);
+        move(el,-14*(1-v),step===4?(i%2?-10:10)*(1-v):0);
+        pulse(el,event(t,at,at+.22));
+      });
+    };
+  }
+  function seek(t){position=t;scrub.value=Math.round(t*1000);draw(t)}
+  function pause(){
+    cancelAnimationFrame(frame);frame=0;
+    play.textContent=position===1?'▶ 動きで見る':'▶ 再生';
+    play.classList.remove('playing');
+  }
+  function run(){
+    if(position===1)seek(0);
+    const duration=durations[step], start=performance.now()-position*duration;
+    function tick(now){
+      seek(Math.min(1,Math.max(0,(now-start)/duration)));
+      if(position===1)pause();else frame=requestAnimationFrame(tick);
+    }
+    play.textContent='Ⅱ 一時停止';play.classList.add('playing');
+    frame=requestAnimationFrame(tick);
+  }
+  play.onclick=()=>{play.blur();frame?pause():run()};
+  scrub.onpointerdown=pause;
+  scrub.oninput=()=>{seek(Number(scrub.value)/1000);pause()};
+  stoppers.push(()=>{if(position!==1||frame){seek(1);pause()}});
+
   const pages=[purpose,initial,reorder,basis,expand,collect,match,measure,correct,summary];
   tabs.innerHTML=names.map((name,i)=>`<button><b>${String(i+1).padStart(2,'0')}</b>${name}</button>`).join('');
   options.innerHTML='<span></span>'+bells.map(([v])=>`<button class="pick">${ket(v)}</button>`).join('');
@@ -2282,6 +2451,8 @@ illustrate('distance',5600,(t,get,fade)=>{
     options.firstElementChild.textContent=step===5?'くくるベル状態':'BC の測定結果';
     picks.forEach((button,k)=>button.setAttribute('aria-pressed',k===(step===5?factor:outcome)));
     view.innerHTML=pages[step]();
+    draw=makeMotion();
+    seek(1);pause();
   }
   [...tabs.children].forEach((button,i)=>button.onclick=()=>{button.blur();show(i)});
   picks.forEach((button,i)=>button.onclick=()=>{
@@ -2297,28 +2468,205 @@ illustrate('distance',5600,(t,get,fade)=>{
   addEventListener('afterprint',()=>show(prior));
 }
 
-/* 測定型の秘匿量子計算（UBQC）の1回分。補正した結果が 1 の場合。 */
+/* 測定型の秘匿量子計算（UBQC）。例は古典出力の場合。 */
 {
-  const masks=[[90,1],[45,0],[0,1],[180,0]];
-  let index=0;
-  function showMask(){
-    const [theta,r]=masks[index];
-    const angle=(45+theta+180*r)%360;
-    const reply=1^r;
-    $('#mask-angle').textContent=theta+'°';
-    $('#mask-bit').textContent=r;
-    $('#sent-angle').textContent=angle+'°';
-    $('#reply-bit').textContent=reply;
-    $('#angle-formula').textContent=`45° + ${theta}° + 180° × ${r} = ${angle}°`;
-    $('#bit-formula').textContent=`${reply} ⊕ ${r} = ${reply^r}`;
+  const slide=$('[data-id=blind]'), tabs=$('#blind-tabs');
+  const view=slide.querySelector('.blind-frame'), controls=slide.querySelector('.blind-settings');
+  const labels=['目的','測定型','測定角','導出','手順','準備','回転','指示角','復号','秘匿性'];
+  const angles=Array.from({length:8},(_,i)=>i*45);
+  const data={alpha:45,phi:45,theta:90,r:1,b:0,s:0};
+  let step=0;
+  const deg=a=>a+'°', mod=a=>(a%360+360)%360;
+  const z=a=>`<span class="alice">${a}</span>`;
+  const purple=a=>`<span class="bob">${a}</span>`;
+  const eq=(s,c='')=>`<div class="math ${c}">${s}</div>`;
+  const frac=(s,d='√2')=>`<span class="frac"><span>${s}</span><span>${d}</span></span>`;
+  const small=s=>`<div class="small">${s}</div>`;
+  const card=(name,html)=>`<div class="card"><h3>${name}</h3>${html}</div>`;
+  const answer=s=>`<div class="answer">${s}</div>`;
+  const table=(headers,rows,chosen=-1)=>`<table class="numbers"><thead><tr>${headers.map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody>${rows.map((row,i)=>`<tr class="${i===chosen?'selected':''}">${row.map(s=>`<td>${s}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const steps=items=>`<div class="steps">${items.map(([i,s])=>`<p><b>${i}</b>${s}</p>`).join('')}</div>`;
+  const svg=(body,height,caption)=>`<svg viewBox="0 0 520 ${height}" role="img" aria-label="${caption}">${body}</svg>`;
+  const xy=(a,r)=>[r*Math.cos(a*Math.PI/180),-r*Math.sin(a*Math.PI/180)];
+  const axis=(a,stroke,kind)=>`<g transform="rotate(${-a})" stroke="${stroke}" fill="${stroke}">
+    <path d="${kind==='basis'?'M-87 0H87':'M0 0H70'}" stroke-width="${kind==='basis'?3:5}"/>
+    ${kind==='basis'?'<circle cx="-87" r="6" fill="white" stroke-width="3"/><circle cx="87" r="6"/>':'<path d="M76 0L60 -8V8Z"/>'}</g>`;
+  function dial(state,basis,mode='compare'){
+    const ticks=angles.map(a=>{
+      const [x,y]=xy(a,87), [tx,ty]=xy(a,109);
+      return `<circle cx="${x}" cy="${y}" r="4.5" fill="${a===state?'var(--blue)':'#98b4d6'}"/>
+        <text x="${tx}" y="${ty+5}" font-size="16">${deg(a)}</text>`;
+    }).join('');
+    const gap=mod(basis-state), [ax,ay]=xy(state,38), [bx,by]=xy(basis,38);
+    const arc=gap&&mode==='compare'?`<path d="M0 0L${ax} ${ay} A38 38 0 ${gap>180?1:0} 0 ${bx} ${by}Z" fill="var(--yellow)" stroke="var(--amber)" stroke-width="1.6"/>`:'';
+    return `<svg class="dial" viewBox="-148 -128 296 256" role="img" aria-label="ブロッホ球の赤道面。${mode==='basis'?'':'状態の位相 '+deg(state)} ${mode==='state'?'':'測定角 '+deg(basis)}">
+      <circle r="87" fill="#f5faff" stroke="var(--border)" stroke-width="2"/>
+      <path d="M-87 0H87M0 -87V87" stroke="#b2c9e3" stroke-dasharray="4 5"/>
+      ${ticks}${arc}${mode==='state'?'':axis(basis,'var(--purple)','basis')}
+      ${mode==='basis'?'':axis(state,'var(--blue)','state')}<circle r="4" fill="var(--ink)"/></svg>`;
   }
-  $('#change-mask').onclick=e=>{
-    e.currentTarget.blur();
-    index=(index+1)%masks.length;
-    showMask();
+  function channel(top,bottom="",teleport=false){
+    return svg(`<use href="#portrait-alice" transform="translate(14 12) scale(1.03)"/>
+      ${teleport?'<use href="#portrait-bob" transform="translate(427 12) scale(1.03)"/>':'<use href="#quantum-chip" transform="translate(470 47) scale(.88)"/>'}
+      <text x="51" y="112" fill="var(--blue)">${teleport?'アリス':'利用者'}</text><text x="461" y="112" fill="var(--purple)">${teleport?'ボブ':'サーバー'}</text>
+      <text x="255" y="26" font-size="19">${top}</text>
+      <path d="M100 42H411L400 33M411 42L400 51" stroke="var(--blue)" fill="none" stroke-width="3"/>
+      ${bottom?`<path d="M411 74H100L111 65M100 74L111 83" stroke="var(--purple)" fill="none" stroke-width="3"/>
+      <text x="255" y="105" font-size="19">${bottom}</text>`:''}`,126,bottom?top+'を送り、'+bottom+'が返る':top);
+  }
+  function graph(){
+    return svg(`<g stroke="var(--purple)" stroke-width="3" fill="none"><path d="M50 33H470M50 99H470M155 33V99M365 33V99"/></g>
+      ${[33,99].map(y=>[50,155,260,365,470].map((x,i)=>`<circle cx="${x}" cy="${y}" r="18" fill="var(--purple-l)" stroke="var(--purple)" stroke-width="2"/>
+      <path d="M${x-10} ${y}h20" transform="rotate(${-(i*45+y)} ${x} ${y})" stroke="var(--purple)" stroke-width="3"/>`).join('')).join('')}`,132,'CZ でつないだグラフ状態の模式図');
+  }
+  function goal(){
+    return card('通常のクラウド量子計算',channel('入力と量子回路','計算結果')+
+      'サーバーが回路を実行する'+answer('入力・計算手順・結果が見える場合がある'))+
+      card('秘匿量子計算（BQC）',channel('量子ビットと測定の指示','秘匿された測定結果')+
+      '利用者が手元で結果を復号する'+answer('入力・計算手順・結果を隠して委託する')+
+      small('ここでは測定型の方式 UBQC を扱う'));
+  }
+  function model(){
+    const wire=svg(`<text x="62" y="34">A　|ψ⟩</text><text x="62" y="115">B　|+⟩</text>
+      <path d="M115 28H283M115 108H493M189 28V108" stroke="var(--ink)" fill="none" stroke-width="3"/>
+      <circle cx="189" cy="28" r="6"/><circle cx="189" cy="108" r="6"/><text x="157" y="74">CZ</text>
+      <rect x="260" y="6" width="106" height="44" rx="5" fill="var(--yellow)" stroke="var(--amber)" stroke-width="2"/>
+      <text x="313" y="35">測定 α</text>
+      <path d="M366 25H431V85M366 31H425V85" fill="none" stroke="var(--amber)" stroke-width="2.5"/>
+      <text x="397" y="64" fill="var(--amber)">s</text>
+      <rect x="405" y="85" width="46" height="46" fill="var(--blue-l)" stroke="var(--blue)" stroke-width="2"/><text x="428" y="115">Xˢ</text>`,141,'CZ で A と B を結び、A の測定結果 s に従い B を補正');
+    return card('量子テレポーテーション',channel('測定結果を 2 ビットで通知','',true)+
+      eq('|ψ⟩　⟶　|ψ⟩','big')+answer('測定と補正で、入力状態を別の場所に再現'))+
+      card('測定型量子計算（MBQC）の一歩',wire+eq('|ψ⟩　⟶　H R<sub>z</sub>(−α) |ψ⟩')+
+      answer('状態を移しながら、測定角 α で演算を選ぶ')+small('補正後の状態。全体にかかる位相は省略'));
+  }
+  function angle(){
+    const a=data.alpha;
+    const gates=[[0,'H','|0⟩'],[45,'H T†','H T† |+⟩'],[90,'H S†','H S† |+⟩'],[180,'H Z','|1⟩']];
+    return card('測定基底を角度 α で選ぶ',dial(0,a,'basis')+
+      eq('|±<sub>α</sub>⟩ = '+frac('|0⟩ ± e<sup>iα</sup>|1⟩'))+small('赤道面を上から見た図。● は ＋、○ は −'))+
+      card('入力が |+⟩ のときの補正後の出力',
+      table(['測定角 α','演算','出力'],gates.map(([n,g,u])=>[deg(n),g,u]),gates.findIndex(([n])=>n===a))+
+      answer('0° なら |0⟩、180° なら |1⟩')+small('0° は X 基底、90° は Y 基底'));
+  }
+  function derive(){
+    const bit=data.s, sign=bit?'−':'+', phase='e<sup>−iα</sup>';
+    return card('A と B を CZ で結ぶ',eq('|ψ⟩<sub>A</sub> = a|0⟩ + b|1⟩')+
+      eq('|+⟩<sub>B</sub> = '+frac('|0⟩ + |1⟩'))+eq('↓　CZ')+
+      eq('|Ψ⟩ = a|0⟩<sub>A</sub>|+⟩<sub>B</sub> + b|1⟩<sub>A</sub>|−⟩<sub>B</sub>','condensed')+
+      small('Z|+⟩ = |−⟩'))+
+      card('A の測定結果　s = '+bit+'（'+sign+'）',
+      eq('⟨'+sign+'<sub>α</sub>| = '+frac('⟨0| '+sign+' '+phase+'⟨1|'))+
+      eq('<sub>A</sub>⟨'+sign+'<sub>α</sub>|Ψ⟩ = '+frac('a|+⟩ '+sign+' b'+phase+'|−⟩'),'condensed')+
+      small('正規化し、全体にかかる位相を省略')+
+      eq('|ψ′⟩<sub>B</sub> = '+purple('X<sup>'+bit+'</sup>')+' H R<sub>z</sub>(−α)|ψ⟩')+
+      answer((bit?'X で補正':'補正なし')+'　→　H R<sub>z</sub>(−α)|ψ⟩'));
+  }
+  function flow(){
+    return card('利用者が計算を決め、サーバーが実行',steps([[1,'利用者が計算を測定角の列 φ₁, φ₂, … に変換'],[2,'各量子ビットを秘密の角度 θ だけ回して送る'],[3,'サーバーが CZ で決まった形につなぐ']])+graph())+
+      card('測定するたびに ④〜⑥ を繰り返す',steps([[4,'利用者が次の角度を補正し、隠した角度 δ を送る'],[5,'サーバーが測定し、結果 b を返す'],[6,'利用者が b を復号し、次の測定に反映する'],[7,'最後の測定を終え、利用者が結果を得る']])+
+      answer('同じもつれの構造でも、測定角の列で計算が変わる')+small('古典データを出力する場合'));
+  }
+  function prepare(){
+    return card('利用者が 8 方向から一つを選ぶ',dial(data.theta,0,'state')+
+      eq('|+<sub>θ</sub>⟩ = '+frac('|0⟩ + e<sup>iθ</sup>|1⟩'))+small('θ は量子ビットごとに独立に、一様に選ぶ'))+
+      card('サーバーは受け取った量子ビットを結ぶ',
+      channel('単一量子ビット |+θ⟩')+
+      answer('θ の値は利用者だけが知る')+graph()+small('CZ で作るグラフ状態の模式図'));
+  }
+  let proof=false;
+  function rotate(){
+    const {theta,phi}=data, delta=mod(phi+theta);
+    if(proof){
+      return card('準備した位相と測定角の差をとる',
+        eq('P(θ) = |0⟩⟨0| + e<sup>iθ</sup>|1⟩⟨1|','condensed')+
+        eq('⟨+<sub>δ</sub>| P(θ) = '+frac('⟨0| + e<sup>−i(δ−θ)</sup>⟨1|'),'condensed')+
+        small('P(θ) は CZ と交換できるので、もつれを作った後も同じ')+
+        answer('位相を θ だけ回すと、実効的な測定角は δ − θ'))+
+        card('δ = φ′ + θ を代入（r = 0）',
+        eq(`${deg(delta)} − ${deg(theta)} ≡ ${deg(phi)}　(mod 360°)`,'condensed')+
+        eq('⟨±<sub>δ</sub>| P(θ) = '+frac('⟨0| ± e<sup>−iφ′</sup>⟨1|'),'condensed')+
+        eq('= ⟨±<sub>φ′</sub>|','bob')+answer('どちらの結果でも本来の測定と同じ'));
+    }
+    const legend=`<div class="small">${z('<i class="swatch"></i>状態')}　${purple('<i class="swatch"></i>測定基底')}</div>`;
+    return card('本来の測定　φ′ = '+deg(phi),dial(0,phi)+legend+
+      answer('基準の状態から '+deg(phi)+' の方向を測る'))+
+      card('両方を θ = '+deg(theta)+' 回転（r = 0）',dial(theta,delta)+
+      eq('δ = '+deg(phi)+' + '+deg(theta)+' ≡ '+deg(delta),'condensed')+
+      answer('相対角度　δ − θ ≡ '+deg(phi)+'　（mod 360°）'));
+  }
+  function instruct(){
+    const {phi,theta,r}=data, delta=mod(phi+theta+180*r);
+    return card('利用者が手元で指示角を計算',
+      table(['φ′　補正後の角度','θ　秘密の回転','r　乱数 0 / 1'],[[deg(phi),deg(theta),r]])+
+      eq('δ = φ′ + θ + r × 180°')+
+      eq(`${deg(phi)} + ${deg(theta)} + ${r} × 180° ≡ ${deg(delta)}`,'condensed')+
+      small('角度は 360° で一周。φ′ は過去の測定結果で補正済み')+
+      answer('φ′ = (−1)ˣ φ + z × 180°')+small('x, z は前の測定から決まる X, Z 補正の有無'))+
+      card('サーバーが受け取る指示',channel('δ = '+deg(delta)+' で測定','測定結果 b')+
+      eq('δ = <span id="sent-angle">'+deg(delta)+'</span>','big bob')+
+      answer(r?'180° を加えると結果の 0 と 1 が逆になる':'r = 0 なら結果の 0 と 1 はそのまま')+
+      small('利用者だけが φ′、θ、r の内訳を知る'));
+  }
+  function decode(){
+    const {b,r}=data, result=b^r;
+    return card('180° のずれで ＋ と − が入れ替わる',
+      eq('|+<sub>α+π</sub>⟩ = |−<sub>α</sub>⟩　　|−<sub>α+π</sub>⟩ = |+<sub>α</sub>⟩','condensed')+
+      table(['返答 b','秘密の r','復号後 s'],[[0,0,0],[0,1,1],[1,0,1],[1,1,0]],2*b+r))+
+      card('利用者が結果を復号',channel('δ = '+deg(mod(data.phi+data.theta+180*r))+' で測定','返答 b = '+b+'（例）')+
+      eq('s = b ⊕ r = '+b+' ⊕ '+r+' = '+result,'bob')+
+      answer('s = '+result+' を次の測定角の補正に使う')+small('⊕ は XOR。r = 1 のときだけ b を反転する'));
+  }
+  function why(){
+    return card('同じ 315° でも本来の角度は異なる',
+      table(['本来の φ′','秘密の θ','r','指示 δ'],[['45°','90°',1,'315°'],['90°','225°',0,'315°'],['135°','180°',0,'315°'],['180°','135°',0,'315°']])+
+      answer('δ から φ′ を一つに絞れない'))+
+      card('量子ビットも合わせて見ると？',
+      small('例　δ = 315°、φ′ = 45° に対応する 2 通り')+
+      eq('r = 0　θ = 270°　　r = 1　θ = 90°','condensed')+
+      '直交する 2 状態が等確率で現れる'+
+      eq('ρ = ½ (|+<sub>θ</sub>⟩⟨+<sub>θ</sub>| + |−<sub>θ</sub>⟩⟨−<sub>θ</sub>|)','condensed')+
+      eq('= I / 2　','bob')+answer('どの φ′ でも同じ完全混合状態')+
+      small('理想的な UBQC でも、計算規模は分かり得る'));
+  }
+  const pages=[goal,model,angle,derive,flow,prepare,rotate,instruct,decode,why];
+  tabs.innerHTML=labels.map((name,i)=>`<button><b>${String(i+1).padStart(2,'0')}</b>${name}</button>`).join('');
+  function choose(key,label,values=angles){
+    return `<label>${label}<select data-key="${key}">${values.map(n=>`<option value="${n}" ${n===data[key]?'selected':''}>${deg(n)}</option>`).join('')}</select></label>`;
+  }
+  function binary(key,label){
+    return `<label>${label}<select data-key="${key}">${[0,1].map(n=>`<option ${n===data[key]?'selected':''}>${n}</option>`).join('')}</select></label>`;
+  }
+  function show(i){
+    step=(i+pages.length)%pages.length;
+    view.dataset.step=step;
+    [...tabs.children].forEach((button,k)=>button.setAttribute('aria-pressed',k===step));
+    const phi=choose('phi','本来の φ′'), theta=choose('theta','秘密の θ'), r=binary('r','反転ビット r');
+    controls.innerHTML=['','',choose('alpha','測定角 α',[0,45,90,180]),binary('s','測定結果 s'),'',
+      theta,phi+theta+`<button id="blind-proof" aria-pressed="${proof}">${proof?'図に戻る':'式で確認'}</button>`,phi+theta+r+'<button id="change-mask">別の乱数で試す</button>',binary('b','サーバーの返答 b')+r,''][step];
+    view.innerHTML=pages[step]();
+  }
+  controls.onchange=e=>{
+    if(!e.target.dataset.key)return;
+    data[e.target.dataset.key]=Number(e.target.value);
+    view.innerHTML=pages[step]();
   };
-  showMask();
+  controls.onclick=e=>{
+    if(e.target.id==='blind-proof'){proof=!proof;show(step);return}
+    if(e.target.id!=='change-mask')return;
+    const next=(angles.indexOf(data.theta)*2+data.r+1+Math.floor(Math.random()*15))%16;
+    data.theta=angles[next>>1];data.r=next%2;
+    show(step);
+  };
+  [...tabs.children].forEach((b,i)=>b.onclick=()=>{b.blur();show(i)});
+  slide.querySelectorAll('.sb').forEach((b,i)=>b.onclick=()=>{b.blur();show(step+(i?1:-1))});
+  onEnter.blind=()=>{proof=false;show(0)};
+  let prior=0;
+  addEventListener('beforeprint',()=>{prior=step;show(4)});
+  addEventListener('afterprint',()=>show(prior));
+  show(0);
 }
+
 
 /* 2つの図式を同時に伸ばす。元の線を端から順にたどり、対応する位置を動かす。 */
 {
@@ -2543,6 +2891,7 @@ slides.forEach((s, i) => s.addEventListener('click', () => {
 }));
 addEventListener('resize', () => { if (overview) layoutOverview(); });
 addEventListener('keydown', e => {
+  if (!overview && e.target.matches?.('input[type=range],select')) return;
   // 動画を操作しているときの Space・矢印キーは動画に任せる
   if (e.target.tagName === 'VIDEO' && [' ', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
   if (overview) {
