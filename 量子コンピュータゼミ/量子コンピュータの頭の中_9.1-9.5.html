@@ -238,7 +238,10 @@ button.b.playing { background:var(--blue); color:white }
 .pair-diagrams .meter { stroke:#945000; stroke-width:2.8; fill:none }
 .pair-diagrams .caption { font-size:22px; font-weight:700 }
 .pair-diagrams .before-only,.pair-diagrams.before .after-only { display:none }
-.pair-diagrams.before .before-only { display:inline }
+.pair-diagrams.before .before-only,.pair-diagrams.measuring .after-only { display:inline }
+.pair-diagrams.measuring .after-only > :not(.meter) { display:none }
+.pair-diagrams .pair-focus { fill:var(--yellow); stroke:var(--amber); stroke-width:2 }
+.pair-diagrams .bob .state-focus { fill:var(--purple-l); stroke:var(--purple); stroke-width:3 }
 
 /* 測定結果ごとに、両方の状態で同じ枝を強調する。 */
 .bell-review .sync-tabs button { padding:8px 0 }
@@ -942,7 +945,7 @@ body.overview #ink,body.overview #penbar{display:none}
         <button class="b" value="0">0 が出たとき</button>
         <button class="b" value="1">1 が出たとき</button>
       </div>
-      <div class="duo pair-diagrams" aria-live="polite">
+      <div class="duo pair-diagrams before" aria-live="polite">
         <div class="card">
           <h3>積状態</h3>
           <div class="tp-eq">|ψ⟩ ⊗ |φ⟩ = <b data-term="0">a|0⟩|φ⟩</b> + <b data-term="1">b|1⟩|φ⟩</b></div>
@@ -958,10 +961,12 @@ body.overview #ink,body.overview #penbar{display:none}
             <g class="after-only">
               <g class="meter">
                 <rect x="319" y="17" width="58" height="54" rx="5" fill="var(--yellow)"/>
-                <path d="M329 55a19 19 0 0 1 38 0M348 55L362 27"/>
+                <path d="M329 55a19 19 0 0 1 38 0"/>
+                <path class="pair-needle" d="M348 55V26" stroke-linecap="round"/>
                 <circle cx="348" cy="55" r="2" fill="#945000"/>
               </g>
               <path class="classical" d="M377 40H432M377 48H432"/>
+              <circle class="pair-focus" cx="472" cy="44" r="24" opacity="0"/>
               <text class="bit" x="472" y="55"></text>
               <path class="lines" d="M415 134H432"/>
               <text class="out" x="472" y="145"></text>
@@ -989,12 +994,15 @@ body.overview #ink,body.overview #penbar{display:none}
             <g class="after-only">
               <g class="meter">
                 <rect x="319" y="17" width="58" height="54" rx="5" fill="var(--yellow)"/>
-                <path d="M329 55a19 19 0 0 1 38 0M348 55L362 27"/>
+                <path d="M329 55a19 19 0 0 1 38 0"/>
+                <path class="pair-needle" d="M348 55V26" stroke-linecap="round"/>
                 <circle cx="348" cy="55" r="2" fill="#945000"/>
               </g>
               <path class="classical" d="M377 40H432M377 48H432"/>
+              <circle class="pair-focus" cx="472" cy="44" r="24" opacity="0"/>
               <text class="bit" x="472" y="55"></text>
               <path class="lines" d="M415 134H432"/>
+              <circle class="pair-focus state-focus" cx="472" cy="134" r="24" opacity="0"/>
               <text class="out" x="472" y="145"></text>
             </g>
           </svg>
@@ -4111,9 +4119,13 @@ let exampleSphere;
   const review=$('[data-id=review-bell]');
   const tabs=review.querySelectorAll('.sync-tabs button');
   const panels=review.querySelectorAll('.recap9');
-  tabs.forEach((tab,i)=>tab.onclick=()=>{
+  function selectTab(i){
     tabs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
     panels.forEach((p,j)=>p.hidden=i!==j);
+  }
+  tabs.forEach((tab,i)=>tab.onclick=()=>{
+    if(tab.getAttribute('aria-pressed')!=='true') stopMeasurement();
+    selectTab(i);
     tab.blur();
   });
   const diagrams=review.querySelector('.pair-diagrams');
@@ -4124,6 +4136,8 @@ let exampleSphere;
   function compare(value){
     const before=value==='';
     diagrams.classList.toggle('before',before);
+    const angle=before?0:value==='0'?-33:33;
+    needles.forEach(n=>n.setAttribute('transform','rotate('+angle+' 348 55)'));
     [...controls,...branches].forEach(b=>b.setAttribute('aria-pressed',b.value===value));
     terms.forEach(t=>t.classList.toggle('picked',t.dataset.term===value));
     [product,bell].forEach(card=>{
@@ -4140,12 +4154,75 @@ let exampleSphere;
         (before?'測定前。':'q₀ の測定結果は '+value+'。q₁ は未測定。')+note);
     });
   }
-  controls.forEach(b=>b.onclick=()=>{compare(b.value);b.blur()});
+  // 結果が出るまではベル対の括弧を保ち、結果と条件付き状態を同じフレームで示す。
+  const meters=diagrams.querySelectorAll('.meter');
+  const needles=diagrams.querySelectorAll('.pair-needle');
+  const highlights=diagrams.querySelectorAll('.pair-focus');
+  let frame=0, pending='';
+  function stopMeasurement(){
+    cancelAnimationFrame(frame);
+    frame=0;
+    diagrams.classList.remove('measuring');
+    diagrams.removeAttribute('aria-busy');
+    meters.forEach(m=>m.removeAttribute('opacity'));
+    highlights.forEach(h=>h.setAttribute('opacity',0));
+    if(pending) compare(pending);
+    pending='';
+  }
+  function measure(value){
+    stopMeasurement();
+    if(!value || reduced.matches){
+      compare(value);
+      return;
+    }
+    compare('');
+    pending=value;
+    controls.forEach(button=>button.setAttribute('aria-pressed',button.value===value));
+    diagrams.classList.add('measuring');
+    diagrams.setAttribute('aria-busy','true');
+    const started=performance.now();
+    function tick(now){
+      const t=now-started;
+      if(t<1400){
+        const sweep=progressBetween(t,160,1100);
+        const angle=39*Math.sin(sweep*3*Math.PI)*(1-sweep*.35)
+          + (value==='0'?-33:33)*progressBetween(t,1090,1370);
+        needles.forEach(n=>n.setAttribute('transform','rotate('+angle+' 348 55)'));
+        meters.forEach(m=>m.setAttribute('opacity',progressBetween(t,0,210)));
+      }else{
+        if(pending){
+          pending='';
+          diagrams.classList.remove('measuring');
+          meters.forEach(m=>m.removeAttribute('opacity'));
+          compare(value);
+          diagrams.removeAttribute('aria-busy');
+        }
+        const burst=progressBetween(t,1400,1740);
+        const fade=progressBetween(t,1810,2370);
+        highlights.forEach(h=>{
+          h.setAttribute('r',24+14*burst);
+          h.setAttribute('opacity',1-fade);
+        });
+      }
+      if(t<2370) frame=requestAnimationFrame(tick);
+      else stopMeasurement();
+    }
+    tick(started);
+  }
+  controls.forEach(b=>b.onclick=()=>{measure(b.value);b.blur()});
   branches.forEach(b=>b.onclick=()=>{
     compare(b.getAttribute('aria-pressed')==='true'?'':b.value);
     b.blur();
   });
-  compare('0');
+  function resetComparison(){
+    stopMeasurement();
+    selectTab(0);
+    compare('');
+  }
+  onEnter['review-bell']=resetComparison;
+  stoppers.push(stopMeasurement);
+  addEventListener('beforeprint',stopMeasurement);
+  resetComparison();
 })();
 
 /* 固定した測定結果 b の枝。上端の赤は ⟨b|、直下の H と合わせると緑の効果になる。
