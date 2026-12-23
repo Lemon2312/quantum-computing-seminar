@@ -2304,8 +2304,8 @@ illustrate('distance',5600,(t,get,fade)=>{
     }
     return panels(h('BC の測定結果を古典通信でボブに通知')+
       `<table class="corrections"><thead><tr><th>BC の結果</th><th>補正前の AD</th><th>確率</th><th>D の補正</th></tr></thead><tbody>${rows}</tbody></table>`+
-      note('次のテレポーテーションで行うベル測定は同じ。<br>'+ket('Φ⁺')+' にそろえれば、同じ補正規則を使える。'),
-      h('ボブが D を補正して '+ket('Φ⁺')+' にそろえる（任意）')+path+stateLine(0));
+      note(ket('Φ⁺')+' にそろえれば、同じ補正規則を使える。'),
+      h('ボブが D を補正して '+ket('Φ⁺')+' にそろえる')+path+stateLine(0));
   }
   const refs=[[initial],[reorder],[basis,expand],[collect],[match],[measure],[correct]];
   const number=i=>String(i+1).padStart(2,'0');
