@@ -221,7 +221,7 @@ button.b.playing { background:var(--blue); color:white }
 /* プログラム、まとめ、復習問題 */
 .tp-summary { --cols9:1.1fr 1fr }
 .sumlist { display:grid; gap:6px }
-.sl { display:flex; align-items:center; gap:14px; font-size:24px; font-weight:600; padding:18px 0; border-bottom:1px solid #a7c1e0 }
+.sl { display:flex; align-items:center; gap:14px; font-size:24px; font-weight:600; padding:12px 0; border-bottom:1px solid #a7c1e0 }
 .quiz { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; align-content:center }
 .qz { display:flex; flex-direction:column; text-align:left; padding:16px; min-height:208px }
 .qz:hover { border-color:var(--blue) }
@@ -454,23 +454,7 @@ button.b.playing { background:var(--blue); color:white }
 .swap-math .pair-states { display:grid; grid-template-columns:1fr 1fr; width:100% }
 .swap-math .pair-states .eq { font-size:24px }
 .swap-math .pair-product { width:100%; border-top:1px solid var(--border); padding-top:12px }
-/* 19枚目　回路の CZ とグラフの辺を静止図で比較する。 */
-.graph-intro { display:grid; grid-template-rows:auto 342px auto; align-content:space-evenly; text-align:center }
-.graph-intro > p { font-size:24px; font-weight:600; line-height:1.45 }
-.graph-intro .tp-math { font-size:1.2em }
-.graph-intro .duo .card { padding:11px 18px; display:grid; grid-template-rows:38px 1fr; align-items:center }
-.graph-intro .card h3 { margin:0 }
-.graph-intro svg { width:100%; height:255px; display:block; font:700 22px var(--mono); text-anchor:middle }
-.graph-intro .input-ket { font:26px var(--math); fill:var(--ink) }
-.graph-wires { color:var(--blue) }
-.graph-nodes { color:var(--purple) }
-.graph-nodes .edge { stroke:currentColor; stroke-width:5; stroke-linecap:round }
-
-.graph-controls .graph-play { width:210px; white-space:nowrap; color:white; background:var(--blue) }
-.graph-controls .graph-play:hover { background:var(--accent) }
-.graph-controls button[aria-pressed=true] { background:var(--yellow); box-shadow:inset 0 -3px var(--amber) }
-
-/* 20枚目　同じグラフ状態で測定角だけを変え、補正後の状態と比較する。 */
+/* 19枚目　もつれた2量子ビットで測定角だけを変え、補正後の状態と比較する。 */
 .mb { display:grid; grid-template-rows:64px 342px 46px 44px; align-content:space-evenly; text-align:center; font-size:24px; font-weight:600 }
 .mb-intro,.mb-pair { display:flex; align-items:center; justify-content:center }
 .mb-intro svg { width:222px; height:64px; text-anchor:middle; font-weight:700 }
@@ -499,7 +483,35 @@ button.b.playing { background:var(--blue); color:white }
 .mb-rule { line-height:42px }
 .mb-intro { gap:12px }
 
-/* 21枚目　利用者の秘密は青、サーバーに渡す指示は紫で示す。 */
+/* 20枚目　回路の CZ とグラフの辺を静止図で比較する。 */
+.graph-intro { display:grid; grid-template-rows:auto 342px auto; align-content:space-evenly; text-align:center }
+.graph-intro > p { font-size:24px; font-weight:600; line-height:1.45 }
+.graph-intro .tp-math { font-size:1.2em }
+.graph-intro .duo .card { padding:11px 18px; display:grid; grid-template-rows:38px 1fr; align-items:center }
+.graph-intro .card h3 { margin:0 }
+.graph-intro svg { width:100%; height:255px; display:block; font:700 22px var(--mono); text-anchor:middle }
+.graph-intro .input-ket { font:26px var(--math); fill:var(--ink) }
+.graph-wires { color:var(--blue) }
+.graph-nodes { color:var(--purple) }
+.graph-nodes .edge { stroke:currentColor; stroke-width:5; stroke-linecap:round }
+
+.graph-controls .graph-play { width:210px; white-space:nowrap; color:white; background:var(--blue) }
+.graph-controls .graph-play:hover { background:var(--accent) }
+.graph-controls button[aria-pressed=true] { background:var(--yellow); box-shadow:inset 0 -3px var(--amber) }
+
+/* 21枚目　同じ鎖を並べて、二次元の格子で加わる結合を示す。 */
+.cluster { display:grid; grid-template-rows:auto 312px auto; align-content:space-evenly; text-align:center; font-size:23px; font-weight:600 }
+.cluster .duo .card { display:grid; grid-template-rows:38px 178px 66px; align-items:center; padding:12px 18px }
+.cluster .duo h3 { margin:0 }
+.cluster .card > svg { display:block; width:100%; height:174px }
+.cluster-gate { display:flex; align-items:center; justify-content:center; gap:18px; padding-top:5px; border-top:1px solid #cadcf0 }
+.cluster-gate svg { width:118px; height:58px; stroke:currentColor; fill:none; stroke-width:3 }
+.cluster-gate text { stroke:none; fill:currentColor; font:700 27px var(--math); text-anchor:middle }
+.cluster-gate span { color:var(--ink); font-size:22px; font-weight:650 }
+.cluster-proof { line-height:1.8 }
+.cluster-proof p:first-child { font-size:21px; color:var(--muted) }
+
+/* 22枚目　利用者の秘密は青、サーバーに渡す指示は紫で示す。 */
 [data-id=blind] .sync { gap:12px }
 #blind-tabs button { font-size:18px; padding:12px 0; white-space:nowrap }
 #blind-tabs b { font-size:17px; margin-right:6px }
@@ -1314,24 +1326,6 @@ body.overview #ink,body.overview #penbar{display:none}
   </div></div><div class="pageno"></div>
 </section>
 
-<section class="slide" data-id="graph">
-  <div class="chap">第9章 量子テレポーテーション ／ 9.5 秘匿量子計算</div>
-  <h2>グラフ状態<small>9.5 の補足 ／ 測定型量子計算の準備</small></h2>
-  <div class="body graph-intro">
-    <p>各点に <span class="tp-math alice">|+⟩</span> の量子ビットを用意し、辺で結ばれた組ごとに <b class="kb">CZ ゲート</b>をかける。</p>
-    <div class="duo">
-      <div class="card"><h3>量子回路</h3>
-        <svg class="graph-wires" viewBox="0 0 520 252" role="img" aria-label="6個の量子ビットにCZゲートを順にかける"></svg>
-      </div>
-      <div class="card"><h3>グラフで表したもつれの構造</h3>
-        <svg class="graph-nodes" viewBox="0 0 520 252" role="img" aria-label="各点は量子ビット、各辺はCZをかけた組"></svg>
-      </div>
-    </div>
-    <p>測定型量子計算では、グラフ状態の量子ビットを<span class="bob">順に測定して計算を進める。</span></p>
-  </div>
-  <div class="pageno"></div>
-</section>
-
 <section class="slide" data-id="mbqc">
   <div class="chap">第9章 量子テレポーテーション ／ 9.5 秘匿量子計算</div>
   <h2>測定型量子計算<small>9.5 の補足 ／ ブロッホ球で見る MBQC</small></h2>
@@ -1344,7 +1338,7 @@ body.overview #ink,body.overview #penbar{display:none}
         <text x="50" y="43" fill="var(--blue)">A</text><text x="172" y="43" fill="var(--purple)">B</text>
         <text x="111" y="26" font-size="19">CZ</text>
       </svg>
-      <p>同じグラフ状態でも、<b class="alice">A の測定角を変える</b>と<b class="bob">演算が変わる</b>。</p>
+      <p>もつれた量子ビットを測定して計算する。<b class="alice">A の測定角を変える</b>と<b class="bob">B の演算が変わる</b>。</p>
     </div>
     <div class="duo">
       <div class="card">
@@ -1390,6 +1384,71 @@ body.overview #ink,body.overview #penbar{display:none}
   </div><div class="pageno"></div>
 </section>
 
+<section class="slide" data-id="graph">
+  <div class="chap">第9章 量子テレポーテーション ／ 9.5 秘匿量子計算</div>
+  <h2>グラフ状態<small>9.5 の補足 ／ 量子もつれの作り方</small></h2>
+  <div class="body graph-intro">
+    <p>各点に <span class="tp-math alice">|+⟩</span> を用意し、辺ごとに <b class="kb">CZ ゲート</b>をかけると、グラフ状態ができる。</p>
+    <div class="duo">
+      <div class="card"><h3>量子回路</h3>
+        <svg class="graph-wires" viewBox="0 0 520 252" role="img" aria-label="6個の量子ビットにCZゲートを順にかける"></svg>
+      </div>
+      <div class="card"><h3>グラフで表したもつれの構造</h3>
+        <svg class="graph-nodes" viewBox="0 0 520 252" role="img" aria-label="各点は量子ビット、各辺はCZをかけた組"></svg>
+      </div>
+    </div>
+    <p>測定前の A と B は、<span class="bob">2点を1本の辺で結んだグラフ状態</span>にあたる。</p>
+  </div>
+  <div class="pageno"></div>
+</section>
+
+<section class="slide" data-id="cluster">
+  <div class="chap">第9章 量子テレポーテーション ／ 9.5 秘匿量子計算</div>
+  <h2>クラスター状態<small>9.5 の補足 ／ Raussendorf &amp; Briegel（2001）</small></h2>
+  <div class="body cluster">
+    <p>格子上で隣り合う量子ビットを <b class="kb">CZ ゲート</b>で結んだグラフ状態を、クラスター状態と呼ぶ。</p>
+    <div class="duo">
+      <div class="card alice">
+        <h3>一次元の鎖</h3>
+        <svg viewBox="0 0 510 182" role="img" aria-label="一列の6点で、隣り合う点を5本の辺で結ぶ">
+          <defs><g id="cluster-row" stroke="currentColor" stroke-width="3" fill="white">
+            <path d="M80 0H430" stroke-width="4"/>
+            <circle cx="80" r="14"/><circle cx="150" r="14"/><circle cx="220" r="14"/>
+            <circle cx="290" r="14"/><circle cx="360" r="14"/><circle cx="430" r="14"/>
+          </g></defs>
+          <use href="#cluster-row" y="91"/>
+        </svg>
+        <div class="cluster-gate">
+          <svg viewBox="0 0 120 62" aria-hidden="true">
+            <path d="M4 31H116"/><rect x="39" y="10" width="42" height="42" rx="3" fill="var(--blue-l)"/>
+            <text x="60" y="40">U</text>
+          </svg>
+          <span>任意の1量子ビット演算</span>
+        </div>
+      </div>
+      <div class="card bob">
+        <h3>二次元の正方格子</h3>
+        <svg viewBox="0 0 510 182" role="img" aria-label="3行6列の格子で、上下左右に隣り合う点を結ぶ">
+          <path d="M80 21V161M150 21V161M220 21V161M290 21V161M360 21V161M430 21V161" stroke="currentColor" stroke-width="4"/>
+          <use href="#cluster-row" y="21"/><use href="#cluster-row" y="91"/><use href="#cluster-row" y="161"/>
+        </svg>
+        <div class="cluster-gate">
+          <svg viewBox="0 0 120 62" aria-hidden="true">
+            <path d="M4 11H116M4 47H116M60 11V60"/>
+            <circle cx="60" cy="11" r="5" fill="currentColor"/><circle cx="60" cy="47" r="13"/>
+          </svg>
+          <span>さらに、CNOT も実現できる</span>
+        </div>
+      </div>
+    </div>
+    <div class="cluster-proof">
+      <p>測定結果に応じて次の測定基底を選び、最後に出力を補正する。</p>
+      <p>十分に大きな二次元クラスター状態で、<b class="k">任意の量子回路を実現できる</b>ことが証明されている。</p>
+    </div>
+  </div>
+  <div class="pageno"></div>
+</section>
+
 <section class="slide" data-id="blind">
   <div class="chap">第9章 量子テレポーテーション ／ 9.5 秘匿量子計算</div>
   <h2>秘匿量子計算の仕組み<small>9.5（p. 242）／ 補足　Broadbent ほか（2009）</small></h2>
@@ -1407,7 +1466,7 @@ body.overview #ink,body.overview #penbar{display:none}
 <section class="slide" data-id="summary">
   <div class="chap">第9章 量子テレポーテーション</div>
   <h2>まとめ<small>9.2–9.5（pp. 224–242）</small></h2>
-  <div class="body"><div class="tp-cols tp-summary"><div class="sumlist"><div class="sl"><span class="sl-n">1</span>元の状態を残さず、量子状態を移す</div><div class="sl"><span class="sl-n">2</span>測定結果は4通りで、各確率は1/4</div><div class="sl"><span class="sl-n">3</span>受け取ったビットで X と Z を選ぶ</div><div class="sl"><span class="sl-n">4</span>量子もつれ交換で離れた2台をつなぐ</div><div class="sl"><span class="sl-n">5</span>測定角を変えると演算が変わる</div><div class="sl"><span class="sl-n">6</span>本来の測定角と計算結果を隠せる</div></div><div class="card"><svg class="tp-svg" viewBox="0 0 560 280" role="img" aria-label="測定前のアリスの入力が、補正後のボブの出力と一致する。アリスに元の状態は残らない。"><rect x="18" y="18" width="152" height="48" rx="5" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="2"/><text x="94.0" y="49.26" text-anchor="middle" font-size="22">アリス</text><rect x="390" y="18" width="152" height="48" rx="5" fill="var(--purple-l)" stroke="var(--ink)" stroke-width="2"/><text x="466.0" y="49.26" text-anchor="middle" font-size="22">ボブ</text><rect x="18" y="84" width="152" height="48" rx="5" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="2"/><text x="94.0" y="115.26" text-anchor="middle" font-size="20">測定前　|φ⟩₀</text><line x1="187" y1="108" x2="373" y2="108" stroke="var(--ink)" stroke-width="4" stroke-dasharray=""/><path d="M362 101l11 7l-11 7" fill="none" stroke="var(--ink)" stroke-width="4"/><text x="280" y="96" text-anchor="middle" font-size="19">測定 → 補正</text><rect x="390" y="84" width="152" height="48" rx="5" fill="var(--purple-l)" stroke="var(--ink)" stroke-width="2"/><text x="466.0" y="115.26" text-anchor="middle" font-size="20">補正後　|φ⟩₂</text><rect x="18" y="155" width="152" height="46" rx="5" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="2"/><text x="94.0" y="185.26" text-anchor="middle" font-size="22">q₁</text><line x1="170" y1="178" x2="390" y2="178" stroke="var(--blue)" stroke-width="4" stroke-dasharray="8 6"/><text x="280" y="168" text-anchor="middle" font-size="20">量子もつれ</text><rect x="390" y="155" width="152" height="46" rx="5" fill="var(--purple-l)" stroke="var(--ink)" stroke-width="2"/><text x="466.0" y="185.26" text-anchor="middle" font-size="22">q₂</text><path d="M70 252H490M70 257H490M480 246l11 8-11 9" fill="none" stroke="var(--amber)" stroke-width="2.5"/><text x="280" y="240" text-anchor="middle" font-size="20">測定結果 m₀m₁（古典2ビット）</text></svg></div></div></div>
+  <div class="body"><div class="tp-cols tp-summary"><div class="sumlist"><div class="sl"><span class="sl-n">1</span>元の状態を残さず、量子状態を移す</div><div class="sl"><span class="sl-n">2</span>測定結果は4通りで、各確率は1/4</div><div class="sl"><span class="sl-n">3</span>受け取ったビットで X と Z を選ぶ</div><div class="sl"><span class="sl-n">4</span>量子もつれ交換で離れた2台をつなぐ</div><div class="sl"><span class="sl-n">5</span>測定角を変えると演算が変わる</div><div class="sl"><span class="sl-n">6</span>二次元クラスター状態で任意の回路を実現</div><div class="sl"><span class="sl-n">7</span>本来の測定角と計算結果を隠せる</div></div><div class="card"><svg class="tp-svg" viewBox="0 0 560 280" role="img" aria-label="測定前のアリスの入力が、補正後のボブの出力と一致する。アリスに元の状態は残らない。"><rect x="18" y="18" width="152" height="48" rx="5" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="2"/><text x="94.0" y="49.26" text-anchor="middle" font-size="22">アリス</text><rect x="390" y="18" width="152" height="48" rx="5" fill="var(--purple-l)" stroke="var(--ink)" stroke-width="2"/><text x="466.0" y="49.26" text-anchor="middle" font-size="22">ボブ</text><rect x="18" y="84" width="152" height="48" rx="5" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="2"/><text x="94.0" y="115.26" text-anchor="middle" font-size="20">測定前　|φ⟩₀</text><line x1="187" y1="108" x2="373" y2="108" stroke="var(--ink)" stroke-width="4" stroke-dasharray=""/><path d="M362 101l11 7l-11 7" fill="none" stroke="var(--ink)" stroke-width="4"/><text x="280" y="96" text-anchor="middle" font-size="19">測定 → 補正</text><rect x="390" y="84" width="152" height="48" rx="5" fill="var(--purple-l)" stroke="var(--ink)" stroke-width="2"/><text x="466.0" y="115.26" text-anchor="middle" font-size="20">補正後　|φ⟩₂</text><rect x="18" y="155" width="152" height="46" rx="5" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="2"/><text x="94.0" y="185.26" text-anchor="middle" font-size="22">q₁</text><line x1="170" y1="178" x2="390" y2="178" stroke="var(--blue)" stroke-width="4" stroke-dasharray="8 6"/><text x="280" y="168" text-anchor="middle" font-size="20">量子もつれ</text><rect x="390" y="155" width="152" height="46" rx="5" fill="var(--purple-l)" stroke="var(--ink)" stroke-width="2"/><text x="466.0" y="185.26" text-anchor="middle" font-size="22">q₂</text><path d="M70 252H490M70 257H490M480 246l11 8-11 9" fill="none" stroke="var(--amber)" stroke-width="2.5"/><text x="280" y="240" text-anchor="middle" font-size="20">測定結果 m₀m₁（古典2ビット）</text></svg></div></div></div>
   <div class="pageno"></div>
 </section>
 
@@ -2723,7 +2782,7 @@ illustrate('distance',5600,(t,get,fade)=>{
   addEventListener('afterprint',()=>show(prior));
 }
 
-// グラフ状態の導入と、次の UBQC の例で同じ6頂点・5辺を使う。
+// グラフ状態の導入と、UBQC の例で同じ6頂点・5辺を使う。
 const graphPairs=[[0,1],[1,2],[3,4],[4,5],[1,4]];
 {
   const slide=$('[data-id=graph]');
