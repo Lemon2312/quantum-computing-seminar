@@ -476,17 +476,19 @@ button.b.playing { background:var(--blue); color:white }
 .graph-controls sub { margin-left:2px; font-size:75% }
 
 /* 20枚目　同じグラフ状態で測定角だけを変え、補正後の状態と比較する。 */
-.mb { display:grid; grid-template-rows:64px 316px 46px 44px; align-content:space-evenly; text-align:center; font-size:24px; font-weight:600 }
+.mb { display:grid; grid-template-rows:64px 342px 46px 44px; align-content:space-evenly; text-align:center; font-size:24px; font-weight:600 }
 .mb-intro,.mb-pair { display:flex; align-items:center; justify-content:center }
 .mb-intro svg { width:222px; height:64px; text-anchor:middle; font-weight:700 }
-.mb .duo .card { padding:12px 14px; display:grid; grid-template-rows:36px 213px 40px; align-items:center }
+.mb .duo .card { padding:12px 14px; display:grid; grid-template-rows:36px 239px 40px; align-items:center }
 .mb .duo h3 { margin:0 }
-.mb-dial { height:213px; width:250px; text-anchor:middle; font-size:23px; fill:var(--ink) }
-.mb-dial circle { stroke:currentColor; stroke-width:2.5 }
-.mb-dial .tp-math { font-size:28px }
-.mb-basis,.mb-state,.mb-state + circle { fill:currentColor }
-.mb-axes { stroke:var(--border); stroke-width:2; stroke-dasharray:5 4 }
-.mb-pair > div { width:255px; line-height:1.45 }
+.mb-sphere { height:239px; width:280px; text-anchor:middle; font-size:19px; font-weight:700 }
+.mb-axes { stroke:var(--muted); stroke-width:1.4; fill:none }
+.mb-axes text { fill:var(--ink); stroke:none }
+.mb-axes .tp-math { font-size:22px }
+.mb-basis,.mb-state { stroke:currentColor; stroke-width:4.5; stroke-linecap:round }
+.mb-state { fill:currentColor }
+.mb-key .tp-math { display:inline-block; width:92px; font-size:24px }
+.mb-pair > div { width:250px; line-height:1.45 }
 .mb-pair strong { display:block; font-variant-numeric:tabular-nums; font-size:36px; line-height:1.6 }
 .mb-key { margin-top:12px; font-size:19px; line-height:1.65 }
 .mb-out { font-size:20px; font-variant-numeric:tabular-nums; line-height:1.45 }
@@ -1341,7 +1343,7 @@ body.overview #ink,body.overview #penbar{display:none}
 
 <section class="slide" data-id="mbqc">
   <div class="chap">第9章 量子テレポーテーション ／ 9.5 秘匿量子計算</div>
-  <h2>測定型量子計算<small>9.5 の補足 ／ MBQC</small></h2>
+  <h2>測定型量子計算<small>9.5 の補足 ／ ブロッホ球で見る MBQC</small></h2>
   <div class="body mb">
     <div class="mb-intro">
       <svg viewBox="0 0 222 64" role="img" aria-label="A と B をプラス状態に準備し、CZ で結ぶ">
@@ -1357,22 +1359,17 @@ body.overview #ink,body.overview #penbar{display:none}
       <div class="card">
         <h3>A の測定基底</h3>
         <div class="mb-pair">
-          <svg viewBox="-138 -126 276 252" class="mb-dial alice" role="img" aria-label="赤道面で測定基底のプラスとマイナスの向きを示す">
-            <circle r="91" fill="var(--blue-l)"/>
-            <path class="mb-sector" fill="#b0d1ff"/>
-            <path class="mb-axes" d="M-103 0H103M0 -103V103"/>
-            <text x="119" y="7">X</text><text y="-111">Y</text>
-            <g class="mb-basis">
-              <path d="M-91 0H91" stroke="currentColor" stroke-width="4"/>
-              <circle cx="-91" r="12" fill="white"/><circle cx="91" r="12"/>
-              <path class="mb-plus" d="M-7 0H7M0 -7V7" stroke="white" stroke-width="3"/>
-              <path class="mb-minus" d="M-7 0H7" stroke="currentColor" stroke-width="3"/>
-            </g>
+          <svg viewBox="-142 -125 284 250" class="mb-sphere mb-basis-sphere alice" role="img" aria-label="ブロッホ球の赤道上で向かい合う2点が A の測定基底">
+            <line class="mb-basis"/>
+            <g class="mb-plus"><circle r="11" fill="currentColor" stroke="white" stroke-width="1.5"/>
+              <path d="M-6 0H6M0 -6V6" stroke="white" stroke-width="2.8"/></g>
+            <g class="mb-minus"><circle r="10" fill="white" stroke="currentColor" stroke-width="2.5"/>
+              <path d="M-6 0H6" stroke="currentColor" stroke-width="2.8"/></g>
           </svg>
           <div>
             <strong class="mb-alpha alice"></strong>
             <p class="mb-name"></p>
-            <p class="mb-key"><span class="alice">●</span> ＋ の結果　s = 0<br><span class="alice">○</span> − の結果　s = 1</p>
+            <p class="mb-key"><span class="alice tp-math">● |+<sub>α</sub>⟩</span> s = 0<br><span class="alice tp-math">○ |−<sub>α</sub>⟩</span> s = 1</p>
           </div>
         </div>
         <p class="mb-foot">測定前の準備　<span class="tp-math">CZ ( |+⟩<sub>A</sub> ⊗ |+⟩<sub>B</sub> )</span></p>
@@ -1380,12 +1377,8 @@ body.overview #ink,body.overview #penbar{display:none}
       <div class="card">
         <h3>B の出力（補正後）</h3>
         <div class="mb-pair">
-          <svg viewBox="-138 -126 276 252" class="mb-dial bob" role="img" aria-label="ブロッホ球の YZ 断面に補正後の状態を示す">
-            <circle r="91" fill="var(--purple-l)"/>
-            <path class="mb-axes" d="M-103 0H103M0 -91V91"/>
-            <text y="-103" class="tp-math">|0⟩</text><text y="120" class="tp-math">|1⟩</text><text x="120" y="7">Y</text>
-            <g class="mb-state"><path d="M0 0V-78" stroke="currentColor" stroke-width="5"/><path d="M0 -92L-10 -70H10Z"/></g>
-            <circle r="5"/>
+          <svg viewBox="-142 -125 284 250" class="mb-sphere mb-output-sphere bob" role="img" aria-label="補正後の B のブロッホベクトルが北極から正の Y 軸を通り南極へ向かう">
+            <g class="mb-state"><line/><path d="M0 0L-16 -7V7Z" stroke="none"/></g>
           </svg>
           <div>
             <p>等価な演算</p>
@@ -2820,24 +2813,86 @@ const graphPairs=[[0,1],[1,2],[3,4],[4,5],[1,4]];
 {
   const root=$('[data-id=mbqc]'), find=s=>root.querySelector(s);
   const play=find('.graph-play'), slider=find('input'), buttons=root.querySelectorAll('[data-angle]');
-  const basis=find('.mb-basis'), state=find('.mb-state'), sector=find('.mb-sector');
+  // 両方の球を同じ視点から正射影する。画面の下向きが正、奥行きは手前が正。
+  const deg=Math.PI/180, radius=99;
+  const az=34*deg, elevation=26*deg;
+  function project(x,y,z){
+    const depth=x*Math.cos(az)+y*Math.sin(az);
+    return [
+      radius*(y*Math.cos(az)-x*Math.sin(az)),
+      radius*(depth*Math.sin(elevation)-z*Math.cos(elevation)),
+      depth*Math.cos(elevation)+z*Math.sin(elevation)
+    ];
+  }
+  const xy=t=>project(Math.cos(t),Math.sin(t),0);
+  const yz=t=>project(0,Math.sin(t),Math.cos(t));
+  const xz=t=>project(Math.sin(t),0,Math.cos(t));
+  const point=([x,y])=>x.toFixed(2)+' '+y.toFixed(2);
+  function sphere(selector,orbit){
+    const svg=find(selector);
+    // 大円の裏側を破線にし、角度の変化に合わせて表面の軌跡を伸ばす。
+    function greatCircle(curve){
+      const front=[], back=[];
+      let last;
+      for(let i=0;i<=360;i+=3){
+        const p=curve(i*deg), side=p[2]>=0?front:back;
+        if(last&&side!==last)side.push('M'+point(curve((i-3)*deg)));
+        side.push((i?'L':'M')+point(p));
+        last=side;
+      }
+      return `<g opacity="${curve===orbit ? .75 : .26}" stroke-width="${curve===orbit ? 2.2 : 1.4}">
+        <path d="${back.join('')}" stroke-dasharray="4 4"/><path d="${front.join('')}"/></g>`;
+    }
+    function axis(p,label){
+      const [x,y]=p, k=Math.hypot(x,y);
+      const u=x/k, v=y/k, length=110;
+      return `<path d="M${-x} ${-y} L0 0" stroke-dasharray="4 4"/>
+        <g transform="rotate(${Math.atan2(y,x)/deg})"><path d="M0 0H${length}"/>
+        <path d="M101 -4L110 0L101 4"/></g>
+        <text x="${u*124}" y="${v*124+6}">${label}</text>`;
+    }
+    svg.insertAdjacentHTML('afterbegin',`
+      <circle r="${radius}" fill="currentColor" fill-opacity=".13" stroke="currentColor" stroke-width="1.8"/>
+      <circle r="${radius}" fill="url(#intro-glass)"/>
+      <g fill="none" stroke="currentColor">${[xy,xz,yz].map(greatCircle).join('')}</g>
+      <g class="mb-axes">${axis(project(1,0,0),'X')}${axis(project(0,1,0),'Y')}
+        <path d="M0 91V-111M-4 -103L0 -111L4 -103"/>
+        <text x="-16" y="-102">Z</text>
+        <text x="26" y="-102" class="tp-math">|0⟩</text>
+        <text y="119" class="tp-math">|1⟩</text>
+      </g>
+      <path class="mb-track" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" opacity=".66"/>
+      <circle r="4" fill="currentColor"/>`);
+    const track=svg.querySelector('.mb-track');
+    const path=Array.from({length:181},(_,i)=>point(orbit(i*deg)));
+    return a=>{
+      track.setAttribute('d',a?'M'+path.slice(0,a+1).join('L'):'');
+      return orbit(a*deg);
+    };
+  }
+  const measurement=sphere('.mb-basis-sphere',xy), output=sphere('.mb-output-sphere',yz);
+  const plus=find('.mb-plus'), minus=find('.mb-minus'), basis=find('.mb-basis'), state=find('.mb-state');
   const examples=new Map([
     [0,['X 基底','H','= H |+⟩ = |0⟩']],
     [45,['X と Y の中間','H T†','= cos(22.5°) |0⟩ + i sin(22.5°) |1⟩']],
     [90,['Y 基底','H S†','= (|0⟩ + i |1⟩) / √2']],
     [180,['X 基底（± が逆）','H Z','= i |1⟩　（全体位相を除くと |1⟩）']]
   ]);
-  const plus=find('.mb-plus'), minus=find('.mb-minus');
   let angle,frame=0,position=0;
   function draw(a){
     if(angle===a)return;
     angle=a;
     const rad=a*Math.PI/180;
-    basis.setAttribute('transform','rotate('+(-a)+')');
-    plus.setAttribute('transform','translate(91 0) rotate('+a+')');
-    minus.setAttribute('transform','translate(-91 0) rotate('+a+')');
-    state.setAttribute('transform','rotate('+a+')');
-    sector.setAttribute('d',a?`M0 0H90A90 90 0 0 0 ${90*Math.cos(rad)} ${-90*Math.sin(rad)}Z`:'');
+    // A は測定基底をなす直交する二つの状態を示す。B の矢印は補正後の純粋状態を示す。
+    const [x,y]=measurement(a), [u,v]=output(a);
+    basis.setAttribute('x1',-x); basis.setAttribute('y1',-y);
+    basis.setAttribute('x2',x); basis.setAttribute('y2',y);
+    plus.setAttribute('transform',`translate(${x} ${y})`);
+    minus.setAttribute('transform',`translate(${-x} ${-y})`);
+    state.setAttribute('transform',`rotate(${Math.atan2(v,u)/deg})`);
+    const length=Math.hypot(u,v);
+    state.querySelector('line').setAttribute('x2',length-10);
+    state.querySelector('path').setAttribute('transform',`translate(${length} 0)`);
     slider.value=a;
     slider.setAttribute('aria-valuetext',a+'度');
     buttons.forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.angle)===a));
