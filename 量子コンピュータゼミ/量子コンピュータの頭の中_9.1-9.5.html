@@ -229,6 +229,8 @@ button.b.playing { background:var(--blue); color:white }
 .bell-review .duo.bell { height:411px }
 .bell-review .duo.compare-pairs { height:408px; --pair:var(--blue) }
 .compare-pairs .card+div { --pair:var(--purple) }
+.compare-pairs .pair-before { font-size:20px; color:var(--muted); line-height:1.4 }
+.compare-pairs .pair-before span { font-weight:500 }
 .compare-pairs .pair-split { display:grid; width:100%; grid-template-columns:1fr 1fr; gap:12px; padding-top:26px; position:relative }
 .pair-split::before,.pair-split::after { content:""; position:absolute; left:50%; height:12px; border-left:2px solid var(--pair) }
 .pair-split::after { left:calc(25% - 3px); right:calc(25% - 3px); top:12px; border:2px solid var(--pair); border-bottom:0; border-radius:6px 6px 0 0 }
@@ -239,7 +241,7 @@ button.b.playing { background:var(--blue); color:white }
 .pair-split button .tp-math { font-size:30px }
 .pair-split [aria-pressed=true],.compare-pairs .picked { background:var(--yellow); border-color:var(--amber) }
 .compare-pairs .tp-eq .frac > span > b { font-weight:500; padding:1px 4px; border-radius:4px }
-.compare-pairs .caption { color:var(--pair) }
+.compare-pairs .caption { color:var(--pair); padding-top:9px; font-size:21px }
 
 /* 導入：入力と出力を同じ縮尺のブロッホ球で示す */
 .intro-body { display:grid; align-content:center; gap:16px }
@@ -901,45 +903,47 @@ body.overview #ink,body.overview #penbar{display:none}
   <h2>ベル対と積状態<small>9.3（pp. 226–232）</small></h2>
   <div class="body bell-review">
     <div class="sync-tabs" role="group" aria-label="ベル対の復習">
-      <button aria-pressed="true"><b>01</b>測定結果の比較</button>
+      <button aria-pressed="true"><b>01</b>q₀ を測る前と後</button>
       <button aria-pressed="false"><b>02</b>ベル対の作り方と共有</button>
     </div>
     <div class="recap9">
-      <p>第0量子ビット（q₀）を測ると、q₁ はどうなる？　（計算基底で測定）</p>
+      <p><b class="k">q₀ だけ</b>を測った直後、まだ測っていない q₁ はどうなる？（計算基底）</p>
       <div class="duo compare-pairs">
         <div class="card">
           <h3>積状態</h3>
-          <div class="tp-eq">|+⟩ ⊗ |0⟩ = <span class="frac"><span><b data-term="0">|0⟩|0⟩</b> + <b data-term="1">|1⟩|0⟩</b></span><span>√2</span></span></div>
+          <div class="tp-eq">|+⟩ ⊗ |+⟩ = <span class="frac"><span><b data-term="0">|0⟩|+⟩</b> + <b data-term="1">|1⟩|+⟩</b></span><span>√2</span></span></div>
+          <p class="pair-before">q₀ の測定前　<span>q₁ の予測は 0 と 1 が各 50%</span></p>
           <div class="pair-split" role="group" aria-label="積状態での第0量子ビットの測定結果を強調">
             <button value="0" aria-pressed="false">
               <b>q₀ の結果　0<small>（50%）</small></b>
-              <span>q₁ の状態　<span class="tp-math">|0⟩</span></span>
-              <span>q₁ の測定　0 が 100%</span>
+              <span>q₁ の状態　<span class="tp-math">|+⟩</span></span>
+              <span>q₁ の予測　0・1 各50%</span>
             </button>
             <button value="1" aria-pressed="false">
               <b>q₀ の結果　1<small>（50%）</small></b>
-              <span>q₁ の状態　<span class="tp-math">|0⟩</span></span>
-              <span>q₁ の測定　0 が 100%</span>
+              <span>q₁ の状態　<span class="tp-math">|+⟩</span></span>
+              <span>q₁ の予測　0・1 各50%</span>
             </button>
           </div>
-          <div class="caption">q₁ はどちらの場合も |0⟩ のまま</div>
+          <div class="caption">q₁ は <span class="tp-math">|+⟩</span> のまま。測定結果はまだ決まらない</div>
         </div>
         <div class="card">
           <h3>量子もつれ状態（ベル対）</h3>
           <div class="tp-eq">|Φ⁺⟩ = <span class="frac"><span><b data-term="0">|0⟩|0⟩</b> + <b data-term="1">|1⟩|1⟩</b></span><span>√2</span></span></div>
+          <p class="pair-before">q₀ の測定前　<span>q₁ の予測は 0 と 1 が各 50%</span></p>
           <div class="pair-split" role="group" aria-label="量子もつれ状態（ベル対）での第0量子ビットの測定結果を強調">
             <button value="0" aria-pressed="false">
               <b>q₀ の結果　0<small>（50%）</small></b>
               <span>q₁ の状態　<span class="tp-math">|0⟩</span></span>
-              <span>q₁ の測定　0 が 100%</span>
+              <span>q₁ の予測　0 が 100%</span>
             </button>
             <button value="1" aria-pressed="false">
               <b>q₀ の結果　1<small>（50%）</small></b>
               <span>q₁ の状態　<span class="tp-math">|1⟩</span></span>
-              <span>q₁ の測定　1 が 100%</span>
+              <span>q₁ の予測　1 が 100%</span>
             </button>
           </div>
-          <div class="caption">q₁ の測定結果は q₀ と必ず一致する</div>
+          <div class="caption">q₀ を測った時点で、q₁ は <span class="tp-math">|0⟩</span> か <span class="tp-math">|1⟩</span> に確定</div>
         </div>
       </div>
     </div>
