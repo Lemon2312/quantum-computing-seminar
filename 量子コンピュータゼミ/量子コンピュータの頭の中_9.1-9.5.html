@@ -404,6 +404,8 @@ button.b.playing { background:var(--blue); color:white }
 .swap-math th { color:var(--muted); font-size:18px; padding:6px 3px; white-space:nowrap }
 .swap-math td { border-top:1px solid var(--border); padding:8px 4px }
 .swap-math td.eq { font-size:26px }
+.swap-math .corrections td { padding:5px 4px }
+.swap-math .corrections + .note { font-size:19px; line-height:1.5; padding:8px 12px }
 .swap-math .basis { display:grid; grid-template-columns:1fr 1fr; gap:6px; width:100%; align-items:center }
 .swap-math .basis .eq { font-size:26px }
 .swap-math .result-row,.swap-math .related,#exchange .related { background:var(--yellow); border-radius:4px }
@@ -2285,15 +2287,15 @@ illustrate('distance',5600,(t,get,fade)=>{
     return panels(h('BC のベル測定で '+ket(v)+' が出た場合')+correspondence(outcome)+
       note('この結果が出る確率　1/4'),
       h('選ばれた項')+eq('½ '+state,'related')+h('正規化した測定後の状態')+
-      eq(ket('Ω′')+' = '+state,'related')+h('両端の A と D がもつれる')+
+      eq(ket('Ω′')+' = '+state,'related')+h('A と D がベル対になり、量子もつれ交換が完了')+
       eq(ad(v)+' = '+frac(definition(outcome)),'answer'));
   }
   function correct(){
-    const [v,,,,operations]=bells[outcome];
+    const [,,,,operations]=bells[outcome];
     const rows=bells.map(([value,,,,ops],i)=>`<tr class="${i===outcome?'result-row':''}"><td class="eq bc">${ket(value)}</td><td class="eq ad">${ket(value)}</td><td>25%</td><td>${ops.join(' → ')||'なし'}</td></tr>`).join('');
     // I ⊗ X は Ψ± を Φ± に、I ⊗ Z は Φ− を Φ+ に移す。
     const stateLine=i=>eq(ad(bells[i][0])+' = '+frac(definition(i)),i===0?'answer':'compact');
-    let path=outcome===0?eq('補正なし','compact related'):stateLine(outcome);
+    let path=outcome===0?eq('すでに '+ket('Φ⁺')+' なので補正なし','compact related'):stateLine(outcome);
     let current=outcome;
     for(const gate of operations){
       current=gate==='X'?current-2:0;
@@ -2301,8 +2303,9 @@ illustrate('distance',5600,(t,get,fade)=>{
       if(current!==0) path+=stateLine(current);
     }
     return panels(h('BC の測定結果を古典通信でボブに通知')+
-      `<table><thead><tr><th>BC の結果</th><th>補正前の AD</th><th>確率</th><th>D の補正</th></tr></thead><tbody>${rows}</tbody></table>`,
-      h('ボブが D に施す補正')+path+stateLine(0));
+      `<table class="corrections"><thead><tr><th>BC の結果</th><th>補正前の AD</th><th>確率</th><th>D の補正</th></tr></thead><tbody>${rows}</tbody></table>`+
+      note('次のテレポーテーションで行うベル測定は同じ。<br>'+ket('Φ⁺')+' にそろえれば、同じ補正規則を使える。'),
+      h('ボブが D を補正して '+ket('Φ⁺')+' にそろえる（任意）')+path+stateLine(0));
   }
   const refs=[[initial],[reorder],[basis,expand],[collect],[match],[measure],[correct]];
   const number=i=>String(i+1).padStart(2,'0');
@@ -2310,9 +2313,9 @@ illustrate('distance',5600,(t,get,fade)=>{
     const list=items=>`<div class="flow">${items.map(([n,title])=>`<div><b>${refs[n].map(page=>number(pages.indexOf(page))).join('–')}</b>${title}</div>`).join('')}</div>`;
     return panels(h('測定前　状態は変わらない')+
       list([[0,'AB と CD のベル対をテンソル積で表す'],[1,'記述順を ABCD から BCAD に変更'],[2,'BC をベル基底で表して展開'],[3,'同じベル状態でくくる'],[4,'BC と AD の対応を確認']]),
-      h('測定と補正　状態が変わる')+list([[5,'中央の B と C をベル測定']])+
-      note('測定結果に応じて A と D がもつれる')+
-      list([[6,'結果を古典通信で伝え、必要なら D を補正']])+
+      h('ベル測定で交換が完了し、補正は任意')+list([[5,'中央の B と C をベル測定']])+
+      note('どの測定結果でも A と D はベル対になる')+
+      list([[6,'結果を伝え、必要なら D を補正して '+ket('Φ⁺')+' にそろえる']])+
       eq(ad('Φ⁺')+' = '+frac(definition(0)),'answer'));
   }
   // 同じ番号の項を結ぶ。展開は展開前の項、整理は共通のベル状態で分類する。
