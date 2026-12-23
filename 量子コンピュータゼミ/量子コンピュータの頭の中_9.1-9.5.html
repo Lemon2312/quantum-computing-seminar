@@ -483,7 +483,37 @@ button.b.playing { background:var(--blue); color:white }
 .mb-rule { line-height:42px }
 .mb-intro { gap:12px }
 
-/* 20枚目　回路の CZ とグラフの辺を静止図で比較する。 */
+/* 20枚目　測定角 90° の計算。二つの測定結果を左右に並べる。 */
+.mb-calc { gap:12px }
+.mb-calc .sync-tabs button { padding:12px 0 }
+.calc-frame { height:390px; display:grid; gap:12px; grid-template-rows:auto 1fr; font-size:21px; font-weight:600; text-align:center }
+.calc-frame .duo { gap:22px; min-height:0 }
+.calc-frame .duo .card { display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; padding:9px 11px; min-width:0; gap:4px }
+.calc-frame .duo h3 { margin:0; font-size:23px }
+.calc-frame .eq { font:30px/1.3 var(--math); white-space:nowrap }
+.calc-frame[data-step="1"] .eq { line-height:1.55 }
+.calc-frame .eq sub,.calc-frame .eq sup { font-size:65%; line-height:0 }
+.calc-frame .frac { font-size:.94em }
+.calc-frame .given { align-self:center; line-height:1.45 }
+.calc-frame .aside { font-size:19px; font-weight:550; color:var(--muted) }
+.calc-frame .result { color:var(--purple); background:var(--purple-l); border-radius:4px; padding:5px 12px }
+.calc-frame .term { padding:2px 3px; background:none; border:none; border-radius:4px }
+.calc-frame .term:hover,.calc-frame .term[aria-pressed=true] { background:var(--yellow) }
+.calc-frame .calc-circuit { width:98%; height:143px; text-anchor:middle; fill:var(--ink); font-size:21px; font-weight:650 }
+.calc-frame .mb-sphere { height:138px; width:170px; display:block }
+.calc-frame .calc-choice { font:inherit; color:inherit; background:none; border:none; border-radius:4px; padding:3px 14px }
+.calc-frame .calc-choice:hover,.calc-frame .calc-choice[aria-pressed=true],.calc-frame .selected { background:var(--yellow) }
+.mb-calc .stpr { min-height:42px; font-size:19px; font-weight:600; gap:22px }
+.mb-calc .sb { width:54px; height:42px }
+.mb-calc .sb:disabled { opacity:.36; cursor:default }
+
+.calc-frame[data-step="3"] .eq,.calc-frame[data-step="5"] .eq { font-size:27px }
+.calc-frame[data-step="5"] .aside { font-size:18px }
+.calc-frame[data-step="3"] .given,.calc-frame[data-step="5"] .given { font-size:28px }
+.calc-frame .eq [data-branch] { padding:0 2px; font-weight:inherit }
+.calc-frame .eq .selected { box-shadow:inset 0 -2px #efc03b }
+
+/* 21枚目　回路の CZ とグラフの辺を静止図で比較する。 */
 .graph-intro { display:grid; grid-template-rows:auto 342px auto; align-content:space-evenly; text-align:center }
 .graph-intro > p { font-size:24px; font-weight:600; line-height:1.45 }
 .graph-intro .tp-math { font-size:1.2em }
@@ -499,7 +529,7 @@ button.b.playing { background:var(--blue); color:white }
 .graph-controls .graph-play:hover { background:var(--accent) }
 .graph-controls button[aria-pressed=true] { background:var(--yellow); box-shadow:inset 0 -3px var(--amber) }
 
-/* 21枚目　同じ鎖を並べて、二次元の格子で加わる結合を示す。 */
+/* 22枚目　同じ鎖を並べて、二次元の格子で加わる結合を示す。 */
 .cluster { display:grid; grid-template-rows:auto 312px auto; align-content:space-evenly; text-align:center; font-size:23px; font-weight:600 }
 .cluster .duo .card { display:grid; grid-template-rows:38px 178px 66px; align-items:center; padding:12px 18px }
 .cluster .duo h3 { margin:0 }
@@ -511,7 +541,7 @@ button.b.playing { background:var(--blue); color:white }
 .cluster-proof { line-height:1.8 }
 .cluster-proof p:first-child { font-size:21px; color:var(--muted) }
 
-/* 22枚目　利用者の秘密は青、サーバーに渡す指示は紫で示す。 */
+/* 23枚目　利用者の秘密は青、サーバーに渡す指示は紫で示す。 */
 [data-id=blind] .sync { gap:12px }
 #blind-tabs button { font-size:18px; padding:12px 0; white-space:nowrap }
 #blind-tabs b { font-size:17px; margin-right:6px }
@@ -1383,6 +1413,22 @@ body.overview #ink,body.overview #penbar{display:none}
     </div>
   </div><div class="pageno"></div>
 </section>
+
+<section class="slide" data-id="mbcalc">
+  <div class="chap">第9章 量子テレポーテーション ／ 9.5 秘匿量子計算</div>
+  <h2>測定型量子計算の具体例<small>9.5 の補足 ／ 測定角 α = 90°（Y 基底）</small></h2>
+  <div class="body sync mb-calc">
+    <div class="sync-tabs" role="group" aria-label="測定型量子計算の計算手順"></div>
+    <div class="calc-frame" aria-live="polite"></div>
+    <div class="stpr tp-controls">
+      <button class="sb" aria-label="前の段階">◀</button>
+      <span class="calc-note"></span>
+      <button class="sb" aria-label="次の段階">▶</button>
+    </div>
+  </div>
+  <div class="pageno"></div>
+</section>
+
 
 <section class="slide" data-id="graph">
   <div class="chap">第9章 量子テレポーテーション ／ 9.5 秘匿量子計算</div>
@@ -2803,6 +2849,7 @@ const graphPairs=[[0,1],[1,2],[3,4],[4,5],[1,4]];
   graph.setAttribute('aria-label','CZ をかけた組　'+graphPairs.map(([a,b])=>(a+1)+' と '+(b+1)).join('、'));
 }
 
+let exampleSphere;
 /* A を |±α⟩ で測定。X^s 補正後の B は、全体位相を除き
    cos(α/2)|0⟩ + i sin(α/2)|1⟩。ブロッホベクトルは (0, sin α, cos α)。 */
 {
@@ -2936,11 +2983,112 @@ const graphPairs=[[0,1],[1,2],[3,4],[4,5],[1,4]];
   slider.oninput=()=>select(+slider.value);
   slider.onpointerup=()=>slider.blur();
   buttons.forEach(b=>b.onclick=()=>{b.blur();select(+b.dataset.angle)});
+  // 計算例には 90° のときの出力を固定して表示する。
+  draw(90);
+  exampleSphere=find('.mb-output-sphere').cloneNode(true);
+  exampleSphere.setAttribute('aria-label','補正後の B のブロッホベクトルは正の Y 軸を向く');
   function reset(){select(0)}
   stoppers.push(reset);
   addEventListener('beforeprint',pause);
   reset();
 }
+
+/* 測定型量子計算の具体例。A の Y 測定の固有状態を |±ᵧ⟩ と書く。 */
+{
+  const root=$('[data-id=mbcalc]'), tabs=root.querySelector('.sync-tabs');
+  const view=root.querySelector('.calc-frame'), [prev,next]=root.querySelectorAll('.sb');
+  const labels=['初期状態','CZ で結ぶ','A を測定','B を補正','出力を確認'];
+  const notes=['A と B をともに |+⟩ に準備','CZ で符号が変わるのは |11⟩ だけ',
+    'A の測定結果は 0、1 ともに確率 1/2','どちらの結果でも、補正後の B は同じ状態','Z 基底で測定すると、0 と 1 はそれぞれ 50%'];
+  const frac=(n,d='√2')=>`<span class="frac"><span>${n}</span><span>${d}</span></span>`;
+  const eq=(s,cls='')=>`<div class="eq ${cls}">${s}</div>`;
+  const card=(name,body)=>`<div class="card"><h3>${name}</h3>${body}</div>`;
+  const pair=(a,b)=>`<div class="duo">${a}${b}</div>`;
+  const aside=s=>`<p class="aside">${s}</p>`;
+  const joint=frac('|0⟩<sub>A</sub>|+⟩<sub>B</sub> + |1⟩<sub>A</sub>|−⟩<sub>B</sub>');
+  const yPlus=frac('|0⟩ + i |1⟩');
+  const sign=s=>s?'−':'+', imag=s=>s?'+':'−';
+  const branch=(s,d)=>frac('|+⟩ '+imag(s)+' i |−⟩',d);
+  const term=(k,t)=>`<button class="term" data-term="${k}">${t}</button>`;
+  const expand=cz=>frac(['00','01','10','11'].map((bits,i)=>
+    term(i,(i===0?'':cz&&i===3?'− ':'+ ')+'|'+bits+'⟩')).join(' '),'2');
+  const circuit=`<svg class="calc-circuit" viewBox="0 0 520 145" role="img" aria-label="A と B を CZ で結び、A を Y 基底で測定。結果 s を使って B に X の s 乗を適用">
+    <path d="M92 31H273" stroke="var(--blue)" stroke-width="3"/>
+    <path d="M92 113H505" stroke="var(--purple)" stroke-width="3"/>
+    <text x="30" y="39" fill="var(--blue)">A</text><text x="30" y="121" fill="var(--purple)">B</text>
+    <g class="tp-math" font-size="25"><text x="67" y="39">|+⟩</text><text x="67" y="121">|+⟩</text></g>
+    <path d="M147 31V113" stroke="var(--ink)" stroke-width="3"/>
+    <circle cx="147" cy="31" r="7"/><circle cx="147" cy="113" r="7"/><text x="112" y="80">CZ</text>
+    <rect x="240" y="7" width="115" height="48" rx="4" fill="var(--yellow)" stroke="var(--amber)" stroke-width="2"/>
+    <text x="297" y="39">Y 測定</text>
+    <path d="M355 28H435V89M355 34H429V89" fill="none" stroke="var(--amber)" stroke-width="2.5"/>
+    <text x="405" y="66" fill="var(--amber)">s</text>
+    <rect x="406" y="88" width="52" height="50" rx="3" fill="var(--purple-l)" stroke="var(--purple)" stroke-width="2"/>
+    <text x="432" y="122" font-size="26">Xˢ</text>
+  </svg>`;
+  const choice=s=>`<button class="calc-choice" data-s="${s}">s = ${s}　${sign(s)} の結果</button>`;
+  const mark=(s,t)=>`<b data-branch="${s}">${t}</b>`;
+  function measure(s){
+    const bra='⟨'+sign(s)+'<sub>Y</sub>|';
+    return card(choice(s),
+      eq(bra+' = '+frac('⟨0| '+mark(s,imag(s)+' i')+' ⟨1|'))+
+      eq('<sub>A</sub>'+bra+'Ψ⟩ = '+frac('|+⟩ '+mark(s,imag(s)+' i')+' |−⟩','2'))+
+      aside('正規化した B の状態')+eq('|ψ<sub>'+s+'</sub>⟩ = '+frac('|+⟩ '+mark(s,imag(s)+' i')+' |−⟩')));
+  }
+  function correct(s){
+    return card(choice(s),eq('|ψ<sub>'+s+'</sub>⟩ = '+frac('|+⟩ '+mark(s,imag(s)+' i')+' |−⟩'))+
+      (s?eq('X|+⟩ = |+⟩　X|−⟩ = '+mark(s,'−')+'|−⟩'):aside('補正なし'))+
+      eq((s?'X':'I')+' |ψ<sub>'+s+'</sub>⟩ = '+branch(0),'result'));
+  }
+  const panels=[
+    ()=>'<p class="given">A を <b class="alice">Y 基底</b>で測定すると、<b class="bob">B はどの状態になるか？</b></p>'+
+      pair(card('2量子ビットの回路',circuit+eq('|+⟩ = '+frac('|0⟩ + |1⟩'))),
+        card('初期状態を展開する',eq('|Ψ₀⟩ = |+⟩<sub>A</sub> ⊗ |+⟩<sub>B</sub>')+
+        eq('= '+frac('(|0⟩ + |1⟩) ⊗ (|0⟩ + |1⟩)','2'))+eq('= '+expand(false))+aside('左の桁が A、右の桁が B'))),
+    ()=>eq('|Ψ₀⟩ = '+expand(false),'given')+
+      pair(card('CZ をかける',eq('CZ |11⟩ = −|11⟩')+eq('|Ψ⟩ = CZ |Ψ₀⟩')+eq('= '+expand(true))),
+        card('A の値でまとめる',eq('|Ψ⟩ = '+frac('|0⟩ ('+term(0,'|0⟩')+term(1,'+ |1⟩')+') + |1⟩ ('+term(2,'|0⟩')+term(3,'− |1⟩')+')','2'))+
+        eq('|±⟩ = '+frac('|0⟩ ± |1⟩'))+eq('|Ψ⟩ = '+joint,'result'))),
+    ()=>eq('|Ψ⟩ = '+joint+'　　 |±<sub>Y</sub>⟩ = '+frac('|0⟩ ± i |1⟩'),'given')+pair(measure(0),measure(1)),
+    ()=>'<p class="given">測定結果 <b>s</b> に応じて、B に <span class="tp-math bob">X<sup>s</sup></span> をかける。</p>'+pair(correct(0),correct(1)),
+    ()=>eq('|ψ<sub>out</sub>⟩ = '+branch(0),'given')+
+      pair(card('計算基底で書き直す',eq('|ψ<sub>out</sub>⟩ = '+frac('(|0⟩ + |1⟩) − i (|0⟩ − |1⟩)','2'))+
+        eq('= '+frac('(1 − i) |0⟩ + (1 + i) |1⟩','2'))+
+        eq('= e<sup>−iπ/4</sup> '+yPlus)),
+        card('補正後の B は ＋Y 方向','<div class="calc-sphere"></div>'+
+        eq('H R<sub>z</sub>(−90°) |+⟩ = '+yPlus,'result')+aside('全体位相を除くと、19ページと同じ出力')))
+  ];
+  let step=0, chosen=3, outcome=1;
+  tabs.innerHTML=labels.map((name,i)=>`<button><b>0${i+1}</b>${name}</button>`).join('');
+  function highlight(){
+    view.querySelectorAll('[data-term]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.term===chosen));
+    view.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===outcome));
+    view.querySelectorAll('[data-branch]').forEach(t=>t.classList.toggle('selected',+t.dataset.branch===outcome));
+  }
+  function show(i){
+    step=i;
+    Array.from(tabs.children).forEach((b,k)=>b.setAttribute('aria-pressed',i===k));
+    view.dataset.step=i+1;
+    view.innerHTML=panels[i]();
+    if(i===4)view.querySelector('.calc-sphere').append(exampleSphere);
+    root.querySelector('.calc-note').textContent=notes[i];
+    prev.disabled=i===0;next.disabled=i===labels.length-1;
+    highlight();
+  }
+  function jump(i,b){b.blur();show(i)}
+  Array.from(tabs.children).forEach((b,i)=>b.onclick=()=>jump(i,b));
+  prev.onclick=()=>jump(step-1,prev);
+  next.onclick=()=>jump(step+1,next);
+  view.onclick=e=>{
+    const b=e.target.closest('button');
+    if(!b)return;
+    if(b.hasAttribute('data-term'))chosen=+b.dataset.term;
+    else outcome=+b.dataset.s;
+    b.blur();highlight();
+  };
+  show(0);
+}
+
 
 /* 測定型の秘匿量子計算（UBQC）。例は古典出力の場合。 */
 {
