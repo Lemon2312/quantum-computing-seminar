@@ -574,7 +574,7 @@ button.b.playing { background:var(--blue); color:white }
 .mb-rule { line-height:42px }
 .mb-intro { gap:12px }
 
-/* 22枚目　測定角 90° の計算。二つの測定結果を左右に並べる。 */
+/* 22枚目　X 基底の測定で H を実現し、測定角を変えたときの出力と比較する。 */
 .mb-calc { gap:12px }
 .mb-calc .sync-tabs button { padding:12px 0 }
 .calc-frame { height:390px; display:grid; gap:12px; grid-template-rows:auto 1fr; font-size:21px; font-weight:600; text-align:center }
@@ -598,11 +598,16 @@ button.b.playing { background:var(--blue); color:white }
 .mb-calc .sb { width:54px; height:42px }
 .mb-calc .sb:disabled { opacity:.36; cursor:default }
 
-.calc-frame[data-step="3"] .eq,.calc-frame[data-step="5"] .eq { font-size:27px }
-.calc-frame[data-step="5"] .aside { font-size:18px }
-.calc-frame[data-step="3"] .given,.calc-frame[data-step="5"] .given { font-size:28px }
+.calc-frame[data-step="2"] .eq,.calc-frame[data-step="3"] .eq,.calc-frame[data-step="4"] .eq,.calc-frame[data-step="5"] .eq { font-size:27px }
 .calc-frame .eq [data-branch] { padding:0 2px; font-weight:inherit }
 .calc-frame .eq .selected { box-shadow:inset 0 -2px #efc03b }
+.calc-frame .cz-map { display:grid; grid-template-columns:1fr 1fr; width:90%; gap:10px; font:26px var(--math) }
+.calc-angles { display:grid; width:100%; grid-template-columns:166px 1fr; gap:6px; align-items:center }
+.calc-gates { display:grid; gap:4px; font-size:19px }
+.calc-gates button { display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--border); background:var(--bg); border-radius:4px; padding:6px 0; font:600 24px/1.2 var(--math) }
+.calc-gates button[aria-pressed=true] { background:var(--yellow); border-color:var(--amber) }
+.calc-preview .mb-sphere { margin:auto; height:172px; width:207px }
+.calc-preview .eq { font-size:22px; color:var(--purple); white-space:normal; text-wrap:balance }
 
 /* 23枚目　回路の CZ とグラフの辺を静止図で比較する。 */
 .graph-intro { display:grid; grid-template-rows:auto 342px auto; align-content:space-evenly; text-align:center }
@@ -1717,7 +1722,7 @@ body.overview #ink,body.overview #penbar{display:none}
 
 <section class="slide" data-id="mbcalc">
   <div class="chap">第9章 量子テレポーテーション ／ 9.5 秘匿量子計算</div>
-  <h2>測定型量子計算の具体例<small>9.5 の補足 ／ 測定角 α = 90°（Y 基底）</small></h2>
+  <h2>測定型量子計算の具体例<small>9.5 の補足 ／ 2量子ビットで H を実現</small></h2>
   <div class="body sync mb-calc">
     <div class="sync-tabs" role="group" aria-label="測定型量子計算の計算手順"></div>
     <div class="calc-frame" aria-live="polite"></div>
@@ -3347,82 +3352,130 @@ let exampleSphere;
   slider.oninput=()=>select(+slider.value);
   slider.onpointerup=()=>slider.blur();
   buttons.forEach(b=>b.onclick=()=>{b.blur();select(+b.dataset.angle)});
-  // 計算例には 90° のときの出力を固定して表示する。
-  draw(90);
-  exampleSphere=find('.mb-output-sphere').cloneNode(true);
-  exampleSphere.setAttribute('aria-label','補正後の B のブロッホベクトルは正の Y 軸を向く');
+  // 22枚目は |+⟩ を入力した場合を同じ向きの球で確認する。21枚目の表示は変更しない。
+  exampleSphere=degrees=>{
+    const svg=find('.mb-output-sphere').cloneNode(true);
+    svg.querySelector('.mb-track').removeAttribute('d');
+    const [u,v]=yz(degrees*deg);
+    setVector(svg.querySelector('.mb-state'),u,v);
+    svg.setAttribute('aria-label','入力がプラス状態で測定角 '+degrees+'° のときの補正後の B');
+    return svg;
+  };
   function reset(){select(0)}
   stoppers.push(reset);
   addEventListener('beforeprint',pause);
   reset();
 }
 
-/* 測定型量子計算の具体例。A の Y 測定の固有状態を |±ᵧ⟩ と書く。 */
+/* 2量子ビットで H を実現する。入力の振幅を α, β、測定角を θ とする。 */
 {
   const root=$('[data-id=mbcalc]'), tabs=root.querySelector('.sync-tabs');
   const view=root.querySelector('.calc-frame'), [prev,next]=root.querySelectorAll('.sb');
-  const labels=['初期状態','CZ で結ぶ','A を測定','B を補正','出力を確認'];
-  const notes=['A と B をともに |+⟩ に準備','CZ で符号が変わるのは |11⟩ だけ',
-    'A の測定結果は 0、1 ともに確率 1/2','どちらの結果でも、補正後の B は同じ状態','Z 基底で測定すると、0 と 1 はそれぞれ 50%'];
+  const labels=['初期状態','CZ で結ぶ','X 基底で測定','H との関係','B を補正','角度と演算'];
+  const notes=[
+    '入力は A、出力は B。測定するのは A だけ',
+    'CZ は |11⟩ の符号だけを反転する',
+    'A の測定結果は、入力によらず ＋ と − が各 50%',
+    '測定結果が − のとき、H の後に X が作用する',
+    'B に直接 H をかけずに、入力に H をかけた結果が得られる',
+    '全体位相は省略。演算は右から順に作用する'
+  ];
   const frac=(n,d='√2')=>`<span class="frac"><span>${n}</span><span>${d}</span></span>`;
   const eq=(s,cls='')=>`<div class="eq ${cls}">${s}</div>`;
   const card=(name,body)=>`<div class="card"><h3>${name}</h3>${body}</div>`;
   const pair=(a,b)=>`<div class="duo">${a}${b}</div>`;
   const aside=s=>`<p class="aside">${s}</p>`;
-  const joint=frac('|0⟩<sub>A</sub>|+⟩<sub>B</sub> + |1⟩<sub>A</sub>|−⟩<sub>B</sub>');
-  const yPlus=frac('|0⟩ + i |1⟩');
-  const sign=s=>s?'−':'+', imag=s=>s?'+':'−';
-  const branch=(s,d)=>frac('|+⟩ '+imag(s)+' i |−⟩',d);
   const term=(k,t)=>`<button class="term" data-term="${k}">${t}</button>`;
+  const mark=(s,t)=>`<b data-branch="${s}">${t}</b>`;
+  const sign=s=>s?'−':'+';
+  const choice = s=>`<button class="calc-choice" data-s="${s}">s = ${s}　測定結果 |${sign(s)}⟩</button>`;
+  const input='α|0⟩ + β|1⟩';
+  const joint='α|0⟩<sub>A</sub>|+⟩<sub>B</sub> + β|1⟩<sub>A</sub>|−⟩<sub>B</sub>';
+  const branch=s=>'α|+⟩ '+mark(s,sign(s))+' β|−⟩';
   const expand=cz=>frac(['00','01','10','11'].map((bits,i)=>
-    term(i,(i===0?'':cz&&i===3?'− ':'+ ')+'|'+bits+'⟩')).join(' '),'2');
-  const circuit=`<svg class="calc-circuit" viewBox="0 0 520 145" role="img" aria-label="A と B を CZ で結び、A を Y 基底で測定。結果 s を使って B に X の s 乗を適用">
+    term(i,(i===0?'':cz&&i===3?'− ':'+ ')+(i<2?'α':'β')+'|'+bits+'⟩')).join(' '));
+  const circuit=`<svg class="calc-circuit" viewBox="0 0 520 145" role="img" aria-label="任意の入力 A とプラス状態 B を CZ で結び、A を X 基底で測定。結果 s を使って B に X の s 乗を適用">
     <path d="M92 31H273" stroke="var(--blue)" stroke-width="3"/>
     <path d="M92 113H505" stroke="var(--purple)" stroke-width="3"/>
     <text x="30" y="39" fill="var(--blue)">A</text><text x="30" y="121" fill="var(--purple)">B</text>
-    <g class="tp-math" font-size="25"><text x="67" y="39">|+⟩</text><text x="67" y="121">|+⟩</text></g>
+    <g class="tp-math" font-size="25"><text x="67" y="39">|ψ⟩</text><text x="67" y="121">|+⟩</text></g>
     <path d="M147 31V113" stroke="var(--ink)" stroke-width="3"/>
     <circle cx="147" cy="31" r="7"/><circle cx="147" cy="113" r="7"/><text x="112" y="80">CZ</text>
     <rect x="240" y="7" width="115" height="48" rx="4" fill="var(--yellow)" stroke="var(--amber)" stroke-width="2"/>
-    <text x="297" y="39">Y 測定</text>
+    <text x="297" y="39">X 基底</text>
     <path d="M355 28H435V89M355 34H429V89" fill="none" stroke="var(--amber)" stroke-width="2.5"/>
     <text x="405" y="66" fill="var(--amber)">s</text>
     <rect x="406" y="88" width="52" height="50" rx="3" fill="var(--purple-l)" stroke="var(--purple)" stroke-width="2"/>
     <text x="432" y="122" font-size="26">Xˢ</text>
   </svg>`;
-  const choice=s=>`<button class="calc-choice" data-s="${s}">s = ${s}　${sign(s)} の結果</button>`;
-  const mark=(s,t)=>`<b data-branch="${s}">${t}</b>`;
-  function measure(s){
-    const bra='⟨'+sign(s)+'<sub>Y</sub>|';
+  function project(s){
+    const bra='⟨'+sign(s)+'|';
     return card(choice(s),
-      eq(bra+' = '+frac('⟨0| '+mark(s,imag(s)+' i')+' ⟨1|'))+
-      eq('<sub>A</sub>'+bra+'Ψ⟩ = '+frac('|+⟩ '+mark(s,imag(s)+' i')+' |−⟩','2'))+
-      aside('正規化した B の状態')+eq('|ψ<sub>'+s+'</sub>⟩ = '+frac('|+⟩ '+mark(s,imag(s)+' i')+' |−⟩')));
+      eq(bra+' = '+frac('⟨0| '+mark(s,sign(s))+' ⟨1|'))+
+      eq('('+bra+'<sub>A</sub> ⊗ I<sub>B</sub>) |Ψ⟩ = '+frac(branch(s)))+
+      aside('正規化した B の状態')+eq('|ψ<sub>'+s+'</sub>⟩ = '+branch(s),'result'));
   }
-  function correct(s){
-    return card(choice(s),eq('|ψ<sub>'+s+'</sub>⟩ = '+frac('|+⟩ '+mark(s,imag(s)+' i')+' |−⟩'))+
-      (s?eq('X|+⟩ = |+⟩　X|−⟩ = '+mark(s,'−')+'|−⟩'):aside('補正なし'))+
-      eq((s?'X':'I')+' |ψ<sub>'+s+'</sub>⟩ = '+branch(0),'result'));
+  function identify(s){
+    return card(choice(s),eq('|ψ<sub>'+s+'</sub>⟩ = '+branch(s))+
+      (s?eq('X|+⟩ = |+⟩　X|−⟩ = '+mark(1,'−')+'|−⟩')+eq('XH|ψ⟩ = α|+⟩ − β|−⟩'):
+        eq('H|0⟩ = |+⟩　H|1⟩ = |−⟩')+eq('H|ψ⟩ = α|+⟩ + β|−⟩'))+
+      eq('|ψ<sub>'+s+'</sub>⟩ = '+(s?mark(1,'X'):'')+'H|ψ⟩','result'));
+  }
+  const gates=[
+    [0,'0°','H','|0⟩'],
+    [-45,'−45°','HT','cos(π/8)|0⟩ − i sin(π/8)|1⟩','−π/4'],
+    [-90,'−90°','HS','(|0⟩ − i|1⟩) / √2','−π/2'],
+    [90,'90°','HS†','(|0⟩ + i|1⟩) / √2','π/2'],
+    [180,'180°','HZ','|1⟩','π']
+  ];
+  function angles(){
+    const choices=gates.map(([a,d,g])=>`<button data-basis="${a}"><span>${d}</span><span>${g}</span></button>`).join('');
+    return '<p class="given">A の測定角 <b class="alice">θ</b> を変えると、B で実現する演算が変わる。</p>'+
+      pair(card('赤道上の測定基底',
+        eq('|±<sub>θ</sub>⟩ = '+frac('|0⟩ ± e<sup>iθ</sup>|1⟩'))+
+        aside('測定直後の B')+eq('X<sup>s</sup> H R<sub>z</sub>(−θ) |ψ⟩')+
+        aside('Xˢ で補正した後の B')+eq('H R<sub>z</sub>(−θ) |ψ⟩','result')),
+      card('測定角 <span class="calc-theta"></span>',
+        '<div class="calc-angles"><div class="calc-gates" role="group" aria-label="測定角と対応する演算">'+
+        '<div>角度 θ　 演算</div>'+choices+'</div><div class="calc-preview">'+
+        aside('入力が |+⟩ のとき')+'<div class="calc-sphere"></div><div class="eq calc-output"></div></div></div>'));
   }
   const panels=[
-    ()=>'<p class="given">A を <b class="alice">Y 基底</b>で測定すると、<b class="bob">B はどの状態になるか？</b></p>'+
-      pair(card('2量子ビットの回路',circuit+eq('|+⟩ = '+frac('|0⟩ + |1⟩'))),
-        card('初期状態を展開する',eq('|Ψ₀⟩ = |+⟩<sub>A</sub> ⊗ |+⟩<sub>B</sub>')+
-        eq('= '+frac('(|0⟩ + |1⟩) ⊗ (|0⟩ + |1⟩)','2'))+eq('= '+expand(false))+aside('左の桁が A、右の桁が B'))),
+    ()=>'<p class="given">A の <b class="alice">X 基底での測定</b>と B の補正で、なぜ <b class="bob tp-math">H|ψ⟩</b> が得られるのか？</p>'+
+      pair(card('2量子ビットの回路',circuit+aside('s は A の測定結果。s = 1 のときだけ B に X をかける')),
+        card('A に任意の入力、B に |+⟩ を用意',
+        eq('|ψ⟩<sub>A</sub> = '+input)+eq('|+⟩<sub>B</sub> = '+frac('|0⟩ + |1⟩'))+
+        eq('|Ψ₀⟩ = |ψ⟩<sub>A</sub> ⊗ |+⟩<sub>B</sub>')+eq('= '+expand(false)))),
     ()=>eq('|Ψ₀⟩ = '+expand(false),'given')+
-      pair(card('CZ をかける',eq('CZ |11⟩ = −|11⟩')+eq('|Ψ⟩ = CZ |Ψ₀⟩')+eq('= '+expand(true))),
-        card('A の値でまとめる',eq('|Ψ⟩ = '+frac('|0⟩ ('+term(0,'|0⟩')+term(1,'+ |1⟩')+') + |1⟩ ('+term(2,'|0⟩')+term(3,'− |1⟩')+')','2'))+
-        eq('|±⟩ = '+frac('|0⟩ ± |1⟩'))+eq('|Ψ⟩ = '+joint,'result'))),
-    ()=>eq('|Ψ⟩ = '+joint+'　　 |±<sub>Y</sub>⟩ = '+frac('|0⟩ ± i |1⟩'),'given')+pair(measure(0),measure(1)),
-    ()=>'<p class="given">測定結果 <b>s</b> に応じて、B に <span class="tp-math bob">X<sup>s</sup></span> をかける。</p>'+pair(correct(0),correct(1)),
-    ()=>eq('|ψ<sub>out</sub>⟩ = '+branch(0),'given')+
-      pair(card('計算基底で書き直す',eq('|ψ<sub>out</sub>⟩ = '+frac('(|0⟩ + |1⟩) − i (|0⟩ − |1⟩)','2'))+
-        eq('= '+frac('(1 − i) |0⟩ + (1 + i) |1⟩','2'))+
-        eq('= e<sup>−iπ/4</sup> '+yPlus)),
-        card('補正後の B は ＋Y 方向','<div class="calc-sphere"></div>'+
-        eq('H R<sub>z</sub>(−90°) |+⟩ = '+yPlus,'result')+aside('全体位相を除くと、21ページと同じ出力')))
+      pair(card('CZ の作用',
+        '<div class="cz-map">'+['00','01','10','11'].map((z,i)=>term(i,'|'+z+'⟩ → '+(i===3?'−':'')+'|'+z+'⟩')).join('')+'</div>'+
+        eq('|Ψ⟩ = CZ |Ψ₀⟩')+eq('= '+expand(true))),
+      card('A の値でまとめる',
+        eq('|Ψ⟩ = '+frac('α|0⟩ ('+term(0,'|0⟩')+term(1,'+ |1⟩')+')'))+
+        eq('＋ '+frac('β|1⟩ ('+term(2,'|0⟩')+term(3,'− |1⟩')+')'))+
+        eq('= '+joint,'result'))),
+    ()=>eq('|Ψ⟩ = '+joint+'　　 |±⟩ = '+frac('|0⟩ ± |1⟩'),'given')+pair(project(0),project(1)),
+    ()=>eq('H|ψ⟩ = H ('+input+') = α|+⟩ + β|−⟩','given')+pair(identify(0),identify(1)),
+    ()=>eq('s = 0　 |ψ₀⟩ = H|ψ⟩　　　 s = 1　 |ψ₁⟩ = XH|ψ⟩','given')+
+      pair(card('測定結果に応じて B を補正',
+        '<button class="calc-choice" data-s="0">s = 0　補正なし</button>'+eq('I · H|ψ⟩ = H|ψ⟩')+
+        '<button class="calc-choice" data-s="1">s = 1　X をかける</button>'+eq('X · XH|ψ⟩ = H|ψ⟩')+
+        eq('|ψ<sub>out</sub>⟩ = H|ψ⟩','result')),
+      card('21ページの例　入力が |+⟩ のとき',
+        '<div class="calc-sphere"></div>'+eq('H|+⟩ = '+frac('|+⟩ + |−⟩')+' = |0⟩','result')+aside('測定角 0° の出力はブロッホ球の北極'))),
+    angles
   ];
-  let step=0, chosen=3, outcome=1;
+  let step=0, chosen=3, outcome=1, angle=0;
+  function selectAngle(value){
+    angle=value;
+    const [,degree,gate,ket,radians]=gates.find(row=>row[0]===angle);
+    view.querySelector('.calc-theta').textContent='θ = '+degree+(radians?'（'+radians+'）':'');
+    view.querySelectorAll('[data-basis]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.basis===angle));
+    view.querySelector('.calc-sphere').replaceChildren(exampleSphere(angle));
+    const output=view.querySelector('.calc-output');
+    output.textContent=gate+' |+⟩ = '+ket;
+    output.setAttribute('aria-label',degree+' の出力 '+output.textContent);
+  }
   tabs.innerHTML=labels.map((name,i)=>`<button><b>0${i+1}</b>${name}</button>`).join('');
   function highlight(){
     view.querySelectorAll('[data-term]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.term===chosen));
@@ -3434,7 +3487,8 @@ let exampleSphere;
     Array.from(tabs.children).forEach((b,k)=>b.setAttribute('aria-pressed',i===k));
     view.dataset.step=i+1;
     view.innerHTML=panels[i]();
-    if(i===4)view.querySelector('.calc-sphere').append(exampleSphere);
+    if(i===4)view.querySelector('.calc-sphere').append(exampleSphere(0));
+    if(i===5)selectAngle(angle);
     root.querySelector('.calc-note').textContent=notes[i];
     prev.disabled=i===0;next.disabled=i===labels.length-1;
     highlight();
@@ -3446,6 +3500,7 @@ let exampleSphere;
   view.onclick=e=>{
     const b=e.target.closest('button');
     if(!b)return;
+    if(b.hasAttribute('data-basis')){selectAngle(+b.dataset.basis);b.blur();return}
     if(b.hasAttribute('data-term'))chosen=+b.dataset.term;
     else outcome=+b.dataset.s;
     b.blur();highlight();
