@@ -181,23 +181,40 @@ button.b.playing { background:var(--blue); color:white }
 .stpr .sb { width:38px; height:38px; padding:0 }
 .dots i { width:14px; height:14px; border:1.5px solid var(--blue); border-radius:50%; cursor:pointer }
 .dots i.on { background:var(--blue) }
-/* 復習。ベル対を直接測る例と、後のテレポーテーションの測定を区別する。 */
-.review-pair { text-align:center; padding:22px 26px }
-.review-pair h3,.review-notes h3 { font-size:26px; color:var(--blue) }
-.review-pair .tp-eq { margin:10px 0 18px; font-size:34px }
-.review-pair svg { display:block; width:100%; text-anchor:middle; font-size:23px; font-weight:700 }
-.review-pair p { border-top:1px solid var(--border); font-size:21px; padding:15px 0 12px }
-.review-outcomes { display:grid; grid-template-columns:1fr 1fr; gap:15px; font-size:20px }
+/* 2〜5枚目　基底・ゲートの作用からベル対の作り方へ。 */
+.recap9 { display:flex; flex-direction:column; justify-content:space-evenly; align-items:stretch; font-size:23px; text-align:center; font-weight:600 }
+.recap9 .duo { height:406px }
+.recap9 .duo .card { display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; padding:13px 18px; gap:7px }
+.recap9 .duo h3 { margin:0; line-height:1.4 }
+.recap9 .tp-eq { margin:0; font-size:33px; line-height:1.38; font-weight:500 }
+.recap9 .caption { width:100%; border-top:1px solid #bed1e8; padding:13px 0 0; font-size:21px; line-height:1.45 }
+.recap9 .wire { width:100%; height:110px; display:block; text-anchor:middle; fill:var(--ink); font:30px var(--math) }
+.recap9 .wire .wire-label { font:600 21px "Hiragino Sans","Noto Sans CJK JP",sans-serif }
+.recap9 .wire .lines { stroke:currentColor; stroke-width:3.5; fill:none }
+.recap9 .wire .gate { stroke:currentColor; stroke-width:2.6; fill:var(--blue-l) }
+.recap9 .wire.bob .gate { fill:var(--purple-l) }
+.recap9 .duo .op { display:grid; gap:10px; font:30px/1.5 var(--math); width:100%; min-height:108px; align-content:center }
+.recap9 .duo .truth { grid-template-columns:1fr 1fr; font-size:27px }
+.recap9 .state-view { display:flex; align-items:center; justify-content:center; gap:10px; width:100% }
+.recap9 .state-view .mb-sphere { width:226px; height:205px }
+.recap9 .state-view .tp-eq { width:267px; font-size:30px }
+.recap9 .state-keys button { font:26px var(--math); padding:4px 16px; min-width:76px }
+.recap9 .state-keys [aria-pressed=true] { background:var(--yellow); box-shadow:inset 0 -3px var(--amber) }
+.recap9 .measure-pair { display:grid; grid-template-columns:1fr 1fr; width:100%; gap:12px }
+.recap9 .measure-pair > div { display:grid; justify-items:center; align-items:center; padding:16px 5px; gap:12px; font-size:22px; background:var(--bg) }
+.recap9 .measure-pair output { font:700 34px var(--mono) }
+.recap9 .duo.bell { height:424px }
+.recap9 .bell .tp-eq { font-size:30px }
+.recap9 .bell .wire { height:108px }
+.recap9 .bell-step { display:grid; grid-template-columns:139px 1fr; width:100%; align-items:center; font-size:20px; gap:7px }
+.recap9 .bell-step b { color:var(--blue); text-align:left; padding-left:16px }
+.review-pair svg { display:block; width:93%; text-anchor:middle; font-size:23px; font-weight:700 }
+.review-pair p { width:100%; border-top:1px solid var(--border); font-size:21px; padding-top:12px }
+.review-outcomes { display:grid; width:100%; grid-template-columns:1fr 1fr; gap:15px; font-size:20px }
 .review-outcomes span { display:flex; align-items:center; justify-content:center; gap:16px; padding:8px; background:var(--bg) }
 .review-outcomes b { font:700 32px var(--mono) }
 .review-outcomes i { font-style:normal }
-.review-notes { list-style:none; padding:0; counter-reset:item }
-.review-notes li { padding:17px 0 17px 46px; position:relative; counter-increment:item }
-.review-notes li + li { border-top:1px solid var(--border) }
-.review-notes h3 { margin-bottom:7px }
-.review-notes h3::before { content:counter(item,decimal-leading-zero); position:absolute; left:0; font:700 21px/38px var(--mono) }
-.review-notes p { font-size:22px; line-height:1.58 }
-.review-notes .tp-math { font-size:1.12em }
+
 /* 導入：入力と出力を同じ縮尺のブロッホ球で示す */
 .intro-body { display:grid; align-content:center; gap:16px }
 .intro-phases {
@@ -349,6 +366,21 @@ button.b.playing { background:var(--blue); color:white }
 #string-controls button { min-width:140px; height:42px }
 .strings .ket { font:600 26px var(--math); fill:var(--blue) }
 
+/* UBQC のストリング図式。量子線と古典線は色と本数で区別する。 */
+.ub-proof { display:grid; grid-template-rows:36px 1fr 38px 42px; gap:6px; text-align:center; align-content:center }
+.ub-key { display:flex; align-items:center; gap:24px; font-size:20px; font-weight:650 }
+.ub-key span::before { content:""; display:inline-block; width:34px; margin:0 9px 5px 0; border-top:4px solid var(--ink) }
+.ub-key span+span::before { border-top:7px double #945000 }
+.ub-key strong { margin-left:auto; font:600 26px var(--math) }
+.ub-proof .duo .card { padding:7px 10px 4px }
+.ub-proof .duo h3 { margin:0 }
+.ub-proof svg { display:block; width:100%; height:316px; font-size:20px; fill:var(--ink); text-anchor:middle; font-weight:650 }
+.ub-proof .value { font:600 25px var(--math) }
+.ub-proof p { font-size:23px; font-weight:700; align-self:center }
+.ub-steps .b { padding:3px 25px; height:42px; font-size:20px }
+.ub-steps [aria-pressed=true] { background:var(--yellow); box-shadow:inset 0 -3px var(--amber) }
+
+
 /* 分散計算と量子通信 */
 [data-id=exchange-principle] .net { gap:14px }
 .net .relay-map { width:1070px; align-self:center; padding:8px 24px }
@@ -365,7 +397,7 @@ button.b.playing { background:var(--blue); color:white }
 .net .network-figure { align-self:center; width:820px; padding:12px 28px }
 [data-id=classical] .net,[data-id=independent] .net,[data-id=distributed] .net { justify-content:flex-start; padding-top:10px }
 .network-figure .dimension { text-align:center; font-size:22px; font-weight:650; color:var(--purple); border-top:1px solid var(--border); padding-top:6px }
-/* 17枚目　中央の BC と両端の AD を、図・式・表で同じ色にする。 */
+/* 20枚目　中央の BC と両端の AD を、図・式・表で同じ色にする。 */
 [data-id=swap] { --end:#bc3345; --end-bg:#fff0f2 }
 [data-id=swap] .sync { gap:13px }
 #exchange button { font-size:18px; padding:12px 0; white-space:nowrap }
@@ -454,7 +486,7 @@ button.b.playing { background:var(--blue); color:white }
 .swap-math .pair-states { display:grid; grid-template-columns:1fr 1fr; width:100% }
 .swap-math .pair-states .eq { font-size:24px }
 .swap-math .pair-product { width:100%; border-top:1px solid var(--border); padding-top:12px }
-/* 19枚目　もつれた2量子ビットで測定角だけを変え、補正後の状態と比較する。 */
+/* 22枚目　もつれた2量子ビットで測定角だけを変え、補正後の状態と比較する。 */
 .mb { display:grid; grid-template-rows:64px 342px 46px 44px; align-content:space-evenly; text-align:center; font-size:24px; font-weight:600 }
 .mb-intro,.mb-pair { display:flex; align-items:center; justify-content:center }
 .mb-intro svg { width:222px; height:64px; text-anchor:middle; font-weight:700 }
@@ -483,7 +515,7 @@ button.b.playing { background:var(--blue); color:white }
 .mb-rule { line-height:42px }
 .mb-intro { gap:12px }
 
-/* 20枚目　測定角 90° の計算。二つの測定結果を左右に並べる。 */
+/* 23枚目　測定角 90° の計算。二つの測定結果を左右に並べる。 */
 .mb-calc { gap:12px }
 .mb-calc .sync-tabs button { padding:12px 0 }
 .calc-frame { height:390px; display:grid; gap:12px; grid-template-rows:auto 1fr; font-size:21px; font-weight:600; text-align:center }
@@ -513,7 +545,7 @@ button.b.playing { background:var(--blue); color:white }
 .calc-frame .eq [data-branch] { padding:0 2px; font-weight:inherit }
 .calc-frame .eq .selected { box-shadow:inset 0 -2px #efc03b }
 
-/* 21枚目　回路の CZ とグラフの辺を静止図で比較する。 */
+/* 24枚目　回路の CZ とグラフの辺を静止図で比較する。 */
 .graph-intro { display:grid; grid-template-rows:auto 342px auto; align-content:space-evenly; text-align:center }
 .graph-intro > p { font-size:24px; font-weight:600; line-height:1.45 }
 .graph-intro .tp-math { font-size:1.2em }
@@ -529,7 +561,7 @@ button.b.playing { background:var(--blue); color:white }
 .graph-controls .graph-play:hover { background:var(--accent) }
 .graph-controls button[aria-pressed=true] { background:var(--yellow); box-shadow:inset 0 -3px var(--amber) }
 
-/* 22枚目　同じ鎖を並べて、二次元の格子で加わる結合を示す。 */
+/* 25枚目　同じ鎖を並べて、二次元の格子で加わる結合を示す。 */
 .cluster { display:grid; grid-template-rows:auto 312px auto; align-content:space-evenly; text-align:center; font-size:23px; font-weight:600 }
 .cluster .duo .card { display:grid; grid-template-rows:38px 178px 66px; align-items:center; padding:12px 18px }
 .cluster .duo h3 { margin:0 }
@@ -541,7 +573,7 @@ button.b.playing { background:var(--blue); color:white }
 .cluster-proof { line-height:1.8 }
 .cluster-proof p:first-child { font-size:21px; color:var(--muted) }
 
-/* 23枚目　利用者の秘密は青、サーバーに渡す指示は紫で示す。 */
+/* 26枚目　利用者の秘密は青、サーバーに渡す指示は紫で示す。 */
 [data-id=blind] .sync { gap:12px }
 #blind-tabs button { font-size:18px; padding:12px 0; white-space:nowrap }
 #blind-tabs b { font-size:17px; margin-right:6px }
@@ -740,24 +772,139 @@ body.overview #ink,body.overview #penbar{display:none}
     </div>
     <ul class="agenda ag-t">
       <li class="agroup">章の構成</li>
-      <li><span class="num">0</span>復習<em>量子状態とベル対</em></li>
+      <li><span class="num">0</span>復習<em>量子状態・ゲート・ベル対</em></li>
       <li><span class="num">1</span>量子テレポーテーション<em>9.2–9.3</em></li>
       <li><span class="num">2</span>量子テレポーテーションのコード<em>9.4</em></li>
       <li><span class="num">3</span>発展：量子インターネット<em>9.5</em></li>
       <li><span class="num">4</span>秘匿量子計算<em>9.5</em></li>
       <li><span class="num">✓</span>まとめ・復習問題</li>
-      <li><span class="num">＋</span>ストリング図式<em>補足</em></li>
+      <li><span class="num">＋</span>ストリング図式<em>転送・もつれ交換・秘匿計算</em></li>
     </ul>
   </div><div class="pageno"></div>
 </section>
 
 <section class="slide" data-id="review">
-  <div class="chap">第9章 量子テレポーテーション ／ 復習</div>
-  <h2>復習　量子状態とベル対<small>9.3（pp. 226–232）</small></h2>
-  <div class="body">
-    <div class="tp-cols" style="--cols9:1.06fr 1fr">
+  <div class="chap">第9章 量子テレポーテーション ／ 復習　1 / 4</div>
+  <h2>量子状態と測定<small>3.2–3.3（pp. 84–88）</small></h2>
+  <div class="body recap9">
+    <p>1量子ビットの純粋状態は、<span class="tp-math alice">|0⟩</span> と <span class="tp-math bob">|1⟩</span> の重ね合わせで表せる。</p>
+    <div class="duo">
+      <div class="card">
+        <h3>量子状態</h3>
+        <div class="tp-eq">|φ⟩ = <span class="alice">a</span>|0⟩ + <span class="bob">b</span>|1⟩</div>
+        <div class="state-view">
+          <svg class="mb-sphere alice" id="review-ball" viewBox="-142 -125 284 250" role="img" aria-label="ブロッホ球上の状態">
+            <g class="mb-state"><line/><path d="M0 0L-16 -7V7Z" stroke="none"/></g>
+          </svg>
+          <div class="tp-eq" id="review-ket"></div>
+        </div>
+        <div class="caption">a と b は複素数の振幅</div>
+      </div>
+      <div class="card">
+        <h3>計算基底で測定したときの確率</h3>
+        <div class="tp-eq"><span class="alice">|a|²</span> + <span class="bob">|b|²</span> = 1</div>
+        <div class="measure-pair" aria-live="polite">
+          <div><b>結果 0</b><span class="tp-math alice">|a|²</span><output class="alice">50%</output></div>
+          <div><b>結果 1</b><span class="tp-math bob">|b|²</span><output class="bob">50%</output></div>
+        </div>
+        <div class="caption">測定すると、結果に応じて <span class="tp-math">|0⟩</span> または <span class="tp-math">|1⟩</span> になる</div>
+      </div>
+    </div>
+    <div class="state-keys stpr tp-controls" role="group" aria-label="量子状態を選ぶ">
+      <button class="b">|0⟩</button><button class="b">|1⟩</button><button class="b">|+⟩</button><button class="b">|−⟩</button>
+    </div>
+  </div>
+  <div class="pageno"></div>
+</section>
+
+<section class="slide" data-id="review-hcx">
+  <div class="chap">第9章 量子テレポーテーション ／ 復習　2 / 4</div>
+  <h2>アダマールゲートと CNOT ゲート<small>4.3（pp. 105–107）／ 6.3（pp. 142–144）</small></h2>
+  <div class="body recap9">
+    <div class="duo">
+      <div class="card">
+        <h3>アダマールゲート H</h3>
+        <svg class="wire alice" viewBox="0 0 480 110" role="img" aria-label="0 に H をかけるとプラス状態になる">
+          <path class="lines" d="M80 55H400"/><rect class="gate" x="211" y="26" width="58" height="58" rx="4"/>
+          <text x="45" y="65">|0⟩</text><text x="240" y="65">H</text><text x="436" y="65">|+⟩</text>
+        </svg>
+        <div class="op">
+          <div>H |0⟩ = |+⟩ = <span class="frac"><span>|0⟩ <b class="alice">+</b> |1⟩</span><span>√2</span></span></div>
+          <div>H |1⟩ = |−⟩ = <span class="frac"><span>|0⟩ <b class="alice">−</b> |1⟩</span><span>√2</span></span></div>
+        </div>
+        <p class="caption">どちらの出力も、0 と 1 の測定確率は半分ずつ</p>
+      </div>
+      <div class="card">
+        <h3>CNOT ゲート</h3>
+        <svg class="wire bob" viewBox="0 0 480 110" role="img" aria-label="制御が1のとき、標的が0から1に変わる">
+          <g class="wire-label"><text x="43" y="31">制御</text><text x="43" y="95">標的</text></g>
+          <path class="lines" d="M131 23H400M131 87H400M258 23V106"/>
+          <circle cx="258" cy="23" r="8" fill="currentColor"/><circle class="lines" cx="258" cy="87" r="19"/>
+          <text x="100" y="33">|1⟩</text><text x="100" y="97">|0⟩</text>
+          <text x="435" y="33">|1⟩</text><text x="435" y="97" fill="currentColor">|1⟩</text>
+        </svg>
+        <div class="op truth">
+          <div>|00⟩ → |00⟩</div><div>|01⟩ → |01⟩</div>
+          <div class="bob">|10⟩ → |11⟩</div><div class="bob">|11⟩ → |10⟩</div>
+        </div>
+        <p class="caption">制御が 1 のときだけ、標的を反転する</p>
+      </div>
+    </div>
+  </div>
+  <div class="pageno"></div>
+</section>
+
+<section class="slide" data-id="review-xz">
+  <div class="chap">第9章 量子テレポーテーション ／ 復習　3 / 4</div>
+  <h2>X ゲートと Z ゲート<small>4.4–4.5（pp. 107–112）</small></h2>
+  <div class="body recap9">
+    <p>同じ入力 <span class="tp-math">|φ⟩ = a|0⟩ + b|1⟩</span> に、それぞれのゲートをかける。</p>
+    <div class="duo">
+      <div class="card">
+        <h3>X ゲート　ビット反転</h3>
+        <svg class="wire alice" viewBox="0 0 480 110" role="img" aria-label="X が0と1の振幅を入れ替える">
+          <path class="lines" d="M86 55H305"/><rect class="gate" x="165" y="26" width="58" height="58" rx="4"/>
+          <text x="48" y="65">|φ⟩</text><text x="194" y="65">X</text>
+          <text x="387" y="65"><tspan fill="currentColor">b</tspan>|0⟩ + <tspan fill="currentColor">a</tspan>|1⟩</text>
+        </svg>
+        <div class="op"><div>X |0⟩ = |1⟩</div><div>X |1⟩ = |0⟩</div></div>
+        <p class="caption">|0⟩ と |1⟩ の振幅を入れ替える</p>
+      </div>
+      <div class="card">
+        <h3>Z ゲート　位相反転</h3>
+        <svg class="wire bob" viewBox="0 0 480 110" role="img" aria-label="Z が1の振幅の符号を反転する">
+          <path class="lines" d="M86 55H305"/><rect class="gate" x="165" y="26" width="58" height="58" rx="4"/>
+          <text x="48" y="65">|φ⟩</text><text x="194" y="65">Z</text>
+          <text x="387" y="65">a|0⟩ <tspan fill="currentColor">− b</tspan>|1⟩</text>
+        </svg>
+        <div class="op"><div>Z |0⟩ = |0⟩</div><div>Z |1⟩ = <b class="bob">−</b>|1⟩</div></div>
+        <p class="caption">|1⟩ の振幅だけ符号を反転する</p>
+      </div>
+    </div>
+  </div>
+  <div class="pageno"></div>
+</section>
+
+<section class="slide" data-id="review-bell">
+  <div class="chap">第9章 量子テレポーテーション ／ 復習　4 / 4</div>
+  <h2>ベル対<small>9.3（pp. 226–232）</small></h2>
+  <div class="body recap9">
+    <p>ベル対は、<b class="kb">最大限にもつれた2量子ビット</b>の組。ここでは <span class="tp-math bob">|Φ⁺⟩</span> を使う。</p>
+    <div class="duo bell">
+      <div class="card">
+        <h3>ベル対を作る回路</h3>
+        <svg class="wire alice" viewBox="0 0 480 110" role="img" aria-label="生成源で00に H と CNOT を順にかけてベル対を作る">
+          <path class="lines" d="M76 23H441M76 87H441M333 23V105"/>
+          <circle cx="333" cy="23" r="8" fill="currentColor"/><circle class="lines" cx="333" cy="87" r="18"/>
+          <rect class="gate" x="160" y="2" width="46" height="44" rx="4"/>
+          <text x="45" y="33">|0⟩</text><text x="45" y="97">|0⟩</text><text x="183" y="34">H</text>
+        </svg>
+        <div class="bell-step"><b>初期状態</b><span class="tp-eq">|00⟩</span></div>
+        <div class="bell-step"><b>H の後</b><span class="tp-eq"><span class="frac"><span>|00⟩ + |10⟩</span><span>√2</span></span></span></div>
+        <div class="bell-step"><b>CNOT の後</b><span class="tp-eq"><span class="frac"><span>|00⟩ + |11⟩</span><span>√2</span></span></span></div>
+      </div>
       <div class="card review-pair">
-        <h3>今回使うベル対</h3>
+        <h3>ベル対を共有する</h3>
         <div class="tp-eq">|Φ⁺⟩ = <span class="frac"><span>1</span><span>√2</span></span>(|00⟩ + |11⟩)</div>
         <svg viewBox="0 0 510 157" role="img" aria-label="ベル対のうちアリスが q₁、ボブが q₂ を持つ">
           <use href="#portrait-alice" transform="translate(31 4) scale(1.45)"/>
@@ -776,21 +923,6 @@ body.overview #ink,body.overview #penbar{display:none}
           <span><b><i class="alice">1</i><i class="bob">1</i></b>確率 1/2</span>
         </div>
       </div>
-      <ol class="review-notes">
-        <li>
-          <h3>量子ビットの状態</h3>
-          <p><span class="tp-math">|φ⟩ = a|0⟩ + b|1⟩</span></p>
-          <p>測定確率　<span class="tp-math">0 → |a|²　　1 → |b|²</span></p>
-        </li>
-        <li>
-          <h3>ベル対</h3>
-          <p>最大限にもつれた2量子ビット</p>
-        </li>
-        <li>
-          <h3>補正に使う X と Z</h3>
-          <p><b>X</b>　<span class="tp-math">|0⟩ ↔ |1⟩</span><br><b>Z</b>　<span class="tp-math">|0⟩ → |0⟩　 |1⟩ → −|1⟩</span></p>
-        </li>
-      </ol>
     </div>
   </div>
   <div class="pageno"></div>
@@ -1587,6 +1719,34 @@ body.overview #ink,body.overview #penbar{display:none}
   </div><div class="pageno"></div>
 </section>
 
+
+<section class="slide" data-id="ub-string">
+  <div class="chap">第9章 量子テレポーテーション ／ 補足・教科書外</div>
+  <h2>ストリング図式で見る秘匿量子計算<small>9.5 の補足 ／ UBQC の測定1回分</small></h2>
+  <div class="body ub-proof">
+    <div class="ub-key">
+      <b>↑ 下から上へ読む</b><span>量子ビット</span><span>古典ビット</span>
+      <strong>δ = φ′ + θ + rπ = 45° + 90° + 180° = 315°</strong>
+    </div>
+    <div class="duo">
+      <div class="card">
+        <h3>利用者とサーバーが行う操作</h3>
+        <svg viewBox="0 0 530 320" role="img" aria-label="利用者がプラス状態に位相を加え、サーバーがCZで隣と結んで315度で測定し、利用者が結果を反転する"></svg>
+      </div>
+      <div class="card">
+        <h3>同じ結果を与える図式</h3>
+        <svg viewBox="0 0 530 320" role="img"></svg>
+      </div>
+    </div>
+    <p aria-live="polite"></p>
+    <div class="ub-steps stpr tp-controls" role="group" aria-label="図式の変形を選ぶ">
+      <button class="b">1　位相回転を移す</button>
+      <button class="b">2　測定角を戻す</button>
+      <button class="b">3　結果を戻す</button>
+    </div>
+  </div>
+  <div class="pageno"></div>
+</section>
 
 </div></div>
 <div id="ui">
@@ -2870,8 +3030,7 @@ let exampleSphere;
   const yz=t=>project(0,Math.sin(t),Math.cos(t));
   const xz=t=>project(Math.sin(t),0,Math.cos(t));
   const point=([x,y])=>x.toFixed(2)+' '+y.toFixed(2);
-  function sphere(selector,orbit){
-    const svg=find(selector);
+  function sphere(svg,orbit){
     // 大円の裏側を破線にし、角度の変化に合わせて表面の軌跡を伸ばす。
     function greatCircle(curve){
       const front=[], back=[];
@@ -2912,7 +3071,35 @@ let exampleSphere;
       return orbit(a*deg);
     };
   }
-  const measurement=sphere('.mb-basis-sphere',xy), output=sphere('.mb-output-sphere',yz);
+  function setVector(state,u,v){
+    state.setAttribute('transform',`rotate(${Math.atan2(v,u)/deg})`);
+    const length=Math.hypot(u,v);
+    state.querySelector('line').setAttribute('x2',length-10);
+    state.querySelector('path').setAttribute('transform',`translate(${length} 0)`);
+  }
+  // 復習では、同じ視点のブロッホ球で ±Z と ±X を比較する。
+  const review=$('[data-id=review]');
+  const ball=review.querySelector('#review-ball');
+  const vector=ball.querySelector('.mb-state');
+  sphere(ball,xz);
+  const keys=review.querySelectorAll('.state-keys button');
+  const chances=review.querySelectorAll('.measure-pair output');
+  function displayState(i){
+    const [x,z,p]=[[0,1,100],[0,-1,0],[1,0,50],[-1,0,50]][i];
+    const [u,v]=project(x,0,z);
+    setVector(vector,u,v);
+    const ket=keys[i].textContent;
+    ball.setAttribute('aria-label','ブロッホ球上の '+ket);
+    const sign=i===2?'+':'−';
+    review.querySelector('#review-ket').innerHTML=i<2?ket:
+      `${ket} = <span class="frac"><span>|0⟩ ${sign} |1⟩</span><span>√2</span></span>`;
+    keys.forEach((b,k)=>b.setAttribute('aria-pressed',i===k));
+    chances[0].textContent=p+'%';
+    chances[1].textContent=(100-p)+'%';
+  }
+  keys.forEach((b,i)=>b.onclick=()=>{b.blur();displayState(i)});
+  displayState(2);
+  const measurement=sphere(find('.mb-basis-sphere'),xy), output=sphere(find('.mb-output-sphere'),yz);
   const plus=find('.mb-plus'), minus=find('.mb-minus'), basis=find('.mb-basis'), state=find('.mb-state');
   const examples=new Map([
     [0,['X 基底','H','= H |+⟩ = |0⟩']],
@@ -2931,10 +3118,7 @@ let exampleSphere;
     basis.setAttribute('x2',x); basis.setAttribute('y2',y);
     plus.setAttribute('transform',`translate(${x} ${y})`);
     minus.setAttribute('transform',`translate(${-x} ${-y})`);
-    state.setAttribute('transform',`rotate(${Math.atan2(v,u)/deg})`);
-    const length=Math.hypot(u,v);
-    state.querySelector('line').setAttribute('x2',length-10);
-    state.querySelector('path').setAttribute('transform',`translate(${length} 0)`);
+    setVector(state,u,v);
     slider.value=a;
     slider.setAttribute('aria-valuetext',a+'度');
     buttons.forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.angle)===a));
@@ -3056,7 +3240,7 @@ let exampleSphere;
         eq('= '+frac('(1 − i) |0⟩ + (1 + i) |1⟩','2'))+
         eq('= e<sup>−iπ/4</sup> '+yPlus)),
         card('補正後の B は ＋Y 方向','<div class="calc-sphere"></div>'+
-        eq('H R<sub>z</sub>(−90°) |+⟩ = '+yPlus,'result')+aside('全体位相を除くと、19ページと同じ出力')))
+        eq('H R<sub>z</sub>(−90°) |+⟩ = '+yPlus,'result')+aside('全体位相を除くと、22ページと同じ出力')))
   ];
   let step=0, chosen=3, outcome=1;
   tabs.innerHTML=labels.map((name,i)=>`<button><b>0${i+1}</b>${name}</button>`).join('');
@@ -3749,6 +3933,51 @@ let exampleSphere;
   stoppers.push(finish);
   addEventListener('beforeprint',finish);
 }
+
+/* 1頂点と隣接点の例。P は各 CZ と可換で、π の加算は測定のラベルを交換する。 */
+(()=>{
+  const panel=$('.ub-proof');
+  const [original,reduced]=panel.querySelectorAll('svg');
+  const buttons=panel.querySelectorAll('button');
+  const notes=[
+    '位相回転 P(θ) と CZ は、順序を入れ替えても同じ状態になる。',
+    '測定角から秘密の位相を引くと、δ − θ = 315° − 90° = 225°。',
+    '225° と 45° は同じ測定基底で、0 と 1 が逆。復号すると 45° の測定と同じになる。'
+  ];
+  function diagram(step){
+    const angle=[315,315,225,45][step];
+    const decoded=step===3;
+    const phase=step===0?235:145;
+    const label=(x,y,t,c='var(--ink)',cls='')=>
+      `<text x="${x}" y="${y}" fill="${c}" class="${cls}">${t}</text>`;
+    function operation(y,role,value,highlight){
+      const side=role==='利用者'?'blue':'purple';
+      const color='var(--'+side+')';
+      return `<rect x="166" y="${y-19}" width="144" height="38" rx="5" fill="${highlight?'var(--yellow)':'var(--'+side+'-l)'}" stroke="${color}" stroke-width="2"/>`+
+        label(88,y+7,step?(y===44?'結果の復号':y===100?'測定':'位相回転'):role,color)+label(238,y+8,value,color,'value');
+    }
+    return `<path d="M238 277V100 M409 277V8" stroke="var(--ink)" stroke-width="4"/>
+      <path d="M234 100V8 M242 100V8" stroke="#945000" stroke-width="3"/>
+      <path d="M238 190H409" stroke="var(--purple)" stroke-width="4"/>
+      <g fill="var(--purple)"><circle cx="238" cy="190" r="8"/><circle cx="409" cy="190" r="8"/></g>
+      <path d="M189 310V286L238 268L287 286V310Z" fill="var(--blue-l)" stroke="var(--blue)" stroke-width="2"/>`+
+      label(238,300,'|+⟩','var(--blue)','value')+label(409,302,'隣の量子ビット')+
+      label(88,197,step?'もつれの生成':'サーバー','var(--purple)')+label(323,182,'CZ','var(--purple)','value')+
+      (step<2?operation(phase,'利用者','P(90°)',step===1):'')+
+      operation(100,'サーバー','測定 '+angle+'°',step>=2)+
+      (decoded?'':operation(44,'利用者','⊕ 1',false)+label(262,79,'b','#945000','value'))+
+      label(263,20,'s','#945000','value');
+  }
+  function show(step){
+    reduced.innerHTML=diagram(step);
+    reduced.setAttribute('aria-label',notes[step-1]);
+    panel.querySelector('p').textContent=notes[step-1];
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',step===i+1));
+  }
+  original.innerHTML=diagram(0);
+  buttons.forEach((b,i)=>b.onclick=()=>{b.blur();show(i+1)});
+  show(3);
+})();
 
 /* 共通部品（後半）：復習問題・スライド制御・一覧・黒ペン・レーザー。スライド固有のスクリプトより後に置く */
 /* ---------- 復習問題：カードをクリックすると答えが出る（もう一度押すと隠れる） ---------- */
