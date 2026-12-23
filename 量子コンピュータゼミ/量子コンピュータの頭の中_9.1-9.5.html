@@ -222,6 +222,24 @@ button.b.playing { background:var(--blue); color:white }
 .review-outcomes b { font:700 32px var(--mono) }
 .review-outcomes i { font-style:normal }
 
+/* 左右で測定の位置と出力をそろえ、量子線と古典線を描き分ける。 */
+.pair-controls { display:flex; justify-content:center; align-items:center; gap:12px; font-size:22px }
+.pair-controls button.b { min-width:130px; font-size:20px; height:43px; padding:4px 16px }
+.pair-controls button[aria-pressed=true] { background:var(--yellow); box-shadow:inset 0 -3px var(--amber) }
+.recap9 .duo.pair-diagrams { height:392px }
+.pair-diagrams .tp-eq { font-size:29px; height:68px; display:flex; justify-content:center; align-items:center; white-space:pre }
+.pair-diagrams .picked { background:var(--yellow); border-radius:4px }
+.pair-diagrams .wire { height:174px; font-size:31px }
+.pair-diagrams .wire-label { fill:var(--muted) }
+.pair-diagrams .out { font:700 36px var(--math); fill:currentColor }
+.pair-diagrams .bit { font:700 31px var(--mono); fill:#945000 }
+.pair-diagrams .classical { fill:none; stroke:#945000; stroke-width:3 }
+.pair-diagrams .q-label { font-size:23px; fill:var(--ink) }
+.pair-diagrams .meter { stroke:#945000; stroke-width:2.8; fill:none }
+.pair-diagrams .caption { font-size:22px; font-weight:700 }
+.pair-diagrams .before-only,.pair-diagrams.before .after-only { display:none }
+.pair-diagrams.before .before-only { display:inline }
+
 /* 測定結果ごとに、両方の状態で同じ枝を強調する。 */
 .bell-review .sync-tabs button { padding:8px 0 }
 .bell-review .recap9 { height:calc(100% - 49px); gap:8px; padding-top:6px }
@@ -913,10 +931,78 @@ body.overview #ink,body.overview #penbar{display:none}
   <h2>ベル対と積状態<small>9.3（pp. 226–232）</small></h2>
   <div class="body bell-review">
     <div class="sync-tabs" role="group" aria-label="ベル対の復習">
-      <button aria-pressed="true"><b>01</b>q₀ を測る前と後</button>
-      <button aria-pressed="false"><b>02</b>ベル対の作り方と共有</button>
+      <button aria-pressed="true"><b>01</b>回路で比較</button>
+      <button aria-pressed="false"><b>02</b>式と測定確率</button>
+      <button aria-pressed="false"><b>03</b>ベル対の作り方と共有</button>
     </div>
     <div class="recap9">
+      <div class="pair-controls" role="group" aria-label="測定前または q₀ の測定結果を選ぶ">
+        <span>q₀ だけを計算基底で測定　</span>
+        <button class="b" value="">測定前</button>
+        <button class="b" value="0">0 が出たとき</button>
+        <button class="b" value="1">1 が出たとき</button>
+      </div>
+      <div class="duo pair-diagrams" aria-live="polite">
+        <div class="card">
+          <h3>積状態</h3>
+          <div class="tp-eq">|ψ⟩ ⊗ |φ⟩ = <b data-term="0">a|0⟩|φ⟩</b> + <b data-term="1">b|1⟩|φ⟩</b></div>
+          <svg class="wire alice" viewBox="0 0 520 178" role="img" aria-label="積状態の回路">
+            <g class="wire-label q-label"><text x="23" y="52">q₀</text><text x="23" y="142">q₁</text></g>
+            <text x="77" y="55">|ψ⟩</text><text x="77" y="145">|φ⟩</text>
+            <path class="lines" d="M108 44H321M108 134H417"/>
+            <g class="before-only">
+              <path class="lines" d="M319 44H417"/>
+              <text x="472" y="55" class="out">|ψ⟩</text>
+              <text x="472" y="145" class="out">|φ⟩</text>
+            </g>
+            <g class="after-only">
+              <g class="meter">
+                <rect x="319" y="17" width="58" height="54" rx="5" fill="var(--yellow)"/>
+                <path d="M329 55a19 19 0 0 1 38 0M348 55L362 27"/>
+                <circle cx="348" cy="55" r="2" fill="#945000"/>
+              </g>
+              <path class="classical" d="M377 40H432M377 48H432"/>
+              <text class="bit" x="472" y="55"></text>
+              <path class="lines" d="M415 134H432"/>
+              <text class="out" x="472" y="145"></text>
+            </g>
+          </svg>
+          <div class="caption"></div>
+        </div>
+        <div class="card">
+          <h3>量子もつれ状態（ベル対）</h3>
+          <div class="tp-eq">|Φ⁺⟩ = <span class="frac"><span><b data-term="0">|00⟩</b> + <b data-term="1">|11⟩</b></span><span>√2</span></span></div>
+          <svg class="wire bob" viewBox="0 0 520 178" role="img" aria-label="量子もつれ状態（ベル対）の回路">
+            <g class="wire-label q-label"><text x="23" y="52">q₀</text><text x="23" y="142">q₁</text></g>
+            <text x="77" y="55">|0⟩</text><text x="77" y="145">|0⟩</text>
+            <path class="lines" d="M108 44H321M108 134H417"/>
+            <rect class="gate" x="141" y="21" width="46" height="46" rx="4"/>
+            <text x="164" y="55">H</text>
+            <path class="lines" d="M245 44V153"/>
+            <circle cx="245" cy="44" r="7.5" fill="currentColor"/>
+            <circle class="lines" cx="245" cy="134" r="19"/>
+            <g class="before-only">
+              <path class="lines" d="M319 44H417"/>
+              <path class="lines" d="M425 35Q435 35 435 47V77Q435 89 445 89Q435 89 435 101V131Q435 143 425 143"/>
+              <text x="481" y="100" class="out">|Φ⁺⟩</text>
+            </g>
+            <g class="after-only">
+              <g class="meter">
+                <rect x="319" y="17" width="58" height="54" rx="5" fill="var(--yellow)"/>
+                <path d="M329 55a19 19 0 0 1 38 0M348 55L362 27"/>
+                <circle cx="348" cy="55" r="2" fill="#945000"/>
+              </g>
+              <path class="classical" d="M377 40H432M377 48H432"/>
+              <text class="bit" x="472" y="55"></text>
+              <path class="lines" d="M415 134H432"/>
+              <text class="out" x="472" y="145"></text>
+            </g>
+          </svg>
+          <div class="caption"></div>
+        </div>
+      </div>
+    </div>
+    <div class="recap9" hidden>
       <p><b class="k">q₀ だけ</b>を測った直後、まだ測っていない q₁ はどうなる？（計算基底）</p>
       <div class="duo compare-pairs">
         <div class="card">
@@ -4030,14 +4116,36 @@ let exampleSphere;
     panels.forEach((p,j)=>p.hidden=i!==j);
     tab.blur();
   });
+  const diagrams=review.querySelector('.pair-diagrams');
+  const controls=review.querySelectorAll('.pair-controls button');
   const branches=review.querySelectorAll('.pair-split button');
-  const terms=review.querySelectorAll('.compare-pairs [data-term]');
-  branches.forEach(button=>button.onclick=()=>{
-    const value=button.getAttribute('aria-pressed')==='true'?null:button.value;
-    branches.forEach(b=>b.setAttribute('aria-pressed',b.value===value));
+  const terms=review.querySelectorAll('[data-term]');
+  const [product,bell]=diagrams.querySelectorAll('.card');
+  function compare(value){
+    const before=value==='';
+    diagrams.classList.toggle('before',before);
+    [...controls,...branches].forEach(b=>b.setAttribute('aria-pressed',b.value===value));
     terms.forEach(t=>t.classList.toggle('picked',t.dataset.term===value));
-    button.blur();
+    [product,bell].forEach(card=>{
+      const svg=card.querySelector('svg');
+      const paired=card===bell;
+      const state=paired?'|'+value+'⟩':'|φ⟩';
+      svg.querySelector('.bit').textContent=value;
+      svg.querySelector('.after-only .out').textContent=before?'':state;
+      const note=before
+        ? (paired?'H と CNOT でベル対 |Φ⁺⟩ を作る':'q₀ と q₁ は独立')
+        : (paired?'q₀ を測った時点で q₁ は '+state+' に確定':'q₀ の結果によらず、q₁ は |φ⟩ のまま');
+      card.querySelector('.caption').textContent=note;
+      svg.setAttribute('aria-label',card.querySelector('h3').textContent+'。'+
+        (before?'測定前。':'q₀ の測定結果は '+value+'。q₁ は未測定。')+note);
+    });
+  }
+  controls.forEach(b=>b.onclick=()=>{compare(b.value);b.blur()});
+  branches.forEach(b=>b.onclick=()=>{
+    compare(b.getAttribute('aria-pressed')==='true'?'':b.value);
+    b.blur();
   });
+  compare('0');
 })();
 
 /* 固定した測定結果 b の枝。上端の赤は ⟨b|、直下の H と合わせると緑の効果になる。
