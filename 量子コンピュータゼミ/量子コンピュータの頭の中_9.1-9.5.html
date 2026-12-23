@@ -432,7 +432,10 @@ button.b.playing { background:var(--blue); color:white }
 .recap .formulas { display:grid; place-items:center; height:100%; border-top:1px solid var(--border); background:var(--bg) }
 .recap .formulas > * { grid-area:1/1 }
 .recap .formulas .eq { font-size:30px }
-.recap .formulas .terms-inline { font-size:24px }
+.recap .formulas .state-sum { display:flex; align-items:center; gap:5px; font-size:25px }
+.recap .state-sum .terms { line-height:1.45; padding:0 12px }
+.recap .state-sum .two-rows { display:grid; grid-template-columns:auto auto; column-gap:9px }
+.recap .state-sum .two-rows > :first-child { padding-left:1em }
 .recap .gate-arrow { display:inline-grid; vertical-align:middle; margin:0 16px; line-height:1; color:var(--blue); font-size:24px }
 .recap .gate-arrow::after { content:"⟶"; font-size:34px }
 .recap .gate { background:var(--yellow); border-radius:4px; padding:3px 10px }
@@ -2376,19 +2379,20 @@ illustrate('distance',5600,(t,get,fade)=>{
       ${site(70,'A',true)}${site(340,'B',false)}${site(460,'C',false)}${site(730,'D',true)}
     </svg>`;
   }
+  // 測定前は常に全体の状態を示す。各ケットの添字で量子ビットの順序を区別する。
+  function recapSum(terms,den='2'){
+    const split=den==='2√2';
+    const rows=terms.map((term,i)=>`<span>${i?'+ ':''}${term}</span>`).join(split?'':' ');
+    return eq(omega()+' = '+frac('1',den)+`<div class="terms${split?' two-rows':''}">${rows}</div>`,'state-sum');
+  }
   function recapFormula(){
-    const [v,,,,ops]=bells[outcome], [bits,parts]=orderRows[component];
-    const pair=bells[factor][0];
+    const [v,,,,ops]=bells[outcome];
     switch(recap){
-      case 0:return eq(omega('ABCD')+' = '+product);
-      case 1:{
-        // 0000 と 1111 だけでは並べ替えが見えないため、別の項も併記する。
-        const example=orderRows[component===1?2:1];
-        return eq(ket(bits,'ABCD')+' = '+parts+'　　'+ket(example[0],'ABCD')+' = '+example[1]);
-      }
-      case 2:return eq(bc(pairs[component])+' = '+frac(replaceBC(component)));
-      case 3:return eq(frac('1','2√2')+bc(pair)+color('('+definition(factor)+')','AD')+' = ½ '+bc(pair)+ad(pair));
-      case 4:return eq(omega('BCAD')+' = ½ ['+bells.map(([s])=>bc(s)+ad(s)).join(' + ')+']','terms-inline');
+      case 0:return eq(omega()+' = '+product);
+      case 1:return recapSum(orderRows.map(([,parts])=>parts));
+      case 2:return recapSum(pairs.map((bits,i)=>color('('+replaceBC(i)+')','BC')+ad(bits)),'2√2');
+      case 3:return recapSum(bells.map(([s],i)=>bc(s)+color('('+definition(i)+')','AD')),'2√2');
+      case 4:return recapSum(bells.map(([s])=>bc(s)+ad(s)));
       case 5:return eq(product,'during before-eq')+eq(bc(v)+'　⇒　'+ad(v)+' = '+frac(definition(outcome)),'after-eq');
       case 6:{
         let current=outcome, path=ad(v);
