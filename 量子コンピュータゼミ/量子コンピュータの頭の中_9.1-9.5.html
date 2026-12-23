@@ -1606,26 +1606,39 @@ body.overview #ink,body.overview #penbar{display:none}
   <h2>まとめ<small>9.2–9.5（pp. 224–242）</small></h2>
   <div class="body chapter-recap">
     <ol>
-      <li><span class="num">1</span><h3>量子テレポーテーション</h3><p>元の状態を残さず、量子状態を移す</p></li>
-      <li><span class="num">2</span><h3>分散量子計算</h3><p>もつれを共有した3台で一つの計算を行う</p></li>
+      <li><span class="num">1</span><h3>量子テレポーテーション</h3><p>量子状態を写す</p></li>
+      <li><span class="num">2</span><h3>分散量子計算</h3><p>もつれを共有した複数台で一つの計算を行う</p></li>
       <li><span class="num">3</span><h3>量子リピーター</h3><p>量子もつれ交換で離れた2台をつなぐ</p></li>
       <li><span class="num">4</span><h3>秘匿量子計算（BQC）</h3><p>計算内容を隠してサーバーに計算を頼む</p></li>
     </ol>
-    <svg viewBox="0 0 640 496" role="img" aria-label="ベル対と古典2ビットによる状態転送、もつれを共有した3台の共同計算、2組のベル対をつなぐもつれ交換、測定角と結果を隠す計算の委託">
+    <svg viewBox="0 0 640 496" role="img" aria-label="ベル対を共有したアリスとボブ。アリスが入力とベル対の片方をベル測定し、結果の2ビットを送る。ボブがもう片方を補正すると入力と同じ状態になる。もつれを共有した複数台の共同計算、2組のベル対をつなぐもつれ交換、測定角と結果を隠す計算の委託">
       <defs>
         <path id="recap-link" fill="none" stroke="var(--purple)" stroke-width="3" vector-effect="non-scaling-stroke" d="M0 0q11 -16 22 0t22 0t22 0t22 0M0 0q11 16 22 0t22 0t22 0t22 0"/>
         <g id="recap-end"><circle r="19" stroke="currentColor" stroke-width="2.5" fill="white"/></g>
       </defs>
       <path stroke="var(--border)" d="M0 124H640M0 248H640M0 372H640"/>
-      <g transform="translate(0 62)">
-        <use href="#portrait-alice" x="32" y="-43"/><use href="#portrait-bob" x="544" y="-43"/>
-        <text x="64" y="45" fill="var(--blue)">アリス</text><text x="576" y="45" fill="var(--purple)">ボブ</text>
-        <text x="150" y="-10" class="ket" fill="var(--blue)">|φ⟩</text><text x="150" y="25">測定前</text>
-        <text x="490" y="-10" class="ket" fill="var(--purple)">|φ⟩</text><text x="490" y="25">補正後</text>
-        <text x="320" y="-30" fill="var(--purple)">ベル対を共有</text>
-        <use href="#recap-link" transform="translate(210 -11) scale(2.5 1)"/>
-        <path d="M210 11H425M210 17H425M417 5L430 14L417 23" stroke="var(--amber)" fill="none" stroke-width="2.5"/>
-        <text x="320" y="47" fill="#854000">測定結果 2ビット</text>
+      <g>
+        <use href="#portrait-alice" transform="translate(12 8) scale(.8)"/><use href="#portrait-bob" transform="translate(577 8) scale(.8)"/>
+        <text x="101" y="41" fill="var(--blue)">アリス</text><text x="539" y="41" fill="var(--purple)">ボブ</text>
+        <path d="M180 26V61" class="send"/><path d="M460 26V61" class="receive"/>
+        <use href="#recap-link" transform="translate(180 26) scale(.84 .82)"/>
+        <use href="#recap-link" transform="translate(386 26) scale(.84 .82)"/>
+        <circle cx="180" cy="26" r="8" fill="var(--blue)"/><circle cx="460" cy="26" r="8" fill="var(--purple)"/>
+        <text x="320" y="33" fill="var(--purple)">ベル対を共有</text>
+        <g fill="var(--blue)">
+          <text x="36" y="90" font-size="19">入力</text><text x="81" y="94" class="ket">|φ⟩</text>
+          <path d="M104 83H131l-7 -6m7 6-7 6" class="send"/>
+          <rect x="136" y="61" width="88" height="44" rx="6" fill="var(--blue-l)" stroke="var(--blue)" stroke-width="2"/>
+          <text x="180" y="90" font-size="19">ベル測定</text>
+        </g>
+        <path d="M225 80H416M225 86H416M405 74L418 83L405 92" stroke="var(--amber)" fill="none" stroke-width="2.5"/>
+        <text x="320" y="69" fill="#854000" font-size="19">測定結果 2ビット</text>
+        <g fill="var(--purple)">
+          <rect x="421" y="61" width="78" height="44" rx="6" fill="var(--purple-l)" stroke="var(--purple)" stroke-width="2"/>
+          <text x="460" y="90">補正</text>
+          <path d="M500 83H531l-7 -6m7 6-7 6" class="receive"/>
+          <text x="558" y="90" font-size="19">出力</text><text x="605" y="94" class="ket">|φ⟩</text>
+        </g>
       </g>
       <g transform="translate(0 186)">
         <rect x="133" y="-48" width="374" height="96" rx="10" stroke="#bba6ec" fill="#f6f2ff"/>
