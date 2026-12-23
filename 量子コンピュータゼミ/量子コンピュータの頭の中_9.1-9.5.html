@@ -114,7 +114,7 @@ button.b.playing { background:var(--blue); color:white }
 .agenda { list-style:none; padding:0 0 0 32px; border-left:2px solid var(--border) }
 .agenda li {
   display:flex; align-items:center; gap:14px; font-size:22px; font-weight:650;
-  line-height:1.5; padding:17px 0; border-bottom:1px solid #bed1e8;
+  line-height:1.5; padding:14px 0; border-bottom:1px solid #bed1e8;
 }
 .agenda .agroup { color:var(--blue); font-size:24px; border-bottom:2px solid var(--blue) }
 .num,.sl-n,.qz-no {
@@ -454,7 +454,7 @@ button.b.playing { background:var(--blue); color:white }
 .swap-math .pair-states { display:grid; grid-template-columns:1fr 1fr; width:100% }
 .swap-math .pair-states .eq { font-size:24px }
 .swap-math .pair-product { width:100%; border-top:1px solid var(--border); padding-top:12px }
-/* 18枚目　回路の CZ とグラフの辺を同じ順に示す。 */
+/* 19枚目　回路の CZ とグラフの辺を同じ順に示す。 */
 .graph-intro { display:grid; grid-template-rows:auto 325px auto 44px; align-content:space-evenly; text-align:center }
 .graph-intro > p { font-size:24px; font-weight:600; line-height:1.45 }
 .graph-intro .tp-math { font-size:1.2em }
@@ -475,7 +475,7 @@ button.b.playing { background:var(--blue); color:white }
 .graph-controls button[aria-pressed=true] { background:var(--yellow); box-shadow:inset 0 -3px var(--amber) }
 .graph-controls sub { margin-left:2px; font-size:75% }
 
-/* 19枚目　利用者の秘密は青、サーバーに渡す指示は紫で示す。 */
+/* 20枚目　利用者の秘密は青、サーバーに渡す指示は紫で示す。 */
 [data-id=blind] .sync { gap:12px }
 #blind-tabs button { font-size:18px; padding:12px 0; white-space:nowrap }
 #blind-tabs b { font-size:17px; margin-right:6px }
@@ -678,6 +678,7 @@ body.overview #ink,body.overview #penbar{display:none}
       <li><span class="num">1</span>量子テレポーテーション<em>9.2–9.3</em></li>
       <li><span class="num">2</span>量子テレポーテーションのコード<em>9.4</em></li>
       <li><span class="num">3</span>発展：量子インターネット<em>9.5</em></li>
+      <li><span class="num">4</span>秘匿量子計算<em>9.5</em></li>
       <li><span class="num">✓</span>まとめ・復習問題</li>
       <li><span class="num">＋</span>ストリング図式<em>補足</em></li>
     </ul>
@@ -1281,9 +1282,17 @@ body.overview #ink,body.overview #penbar{display:none}
   <div class="pageno"></div>
 </section>
 
+<section class="slide door">
+  <div class="door-wrap">
+  <div class="door-num">4</div><div>
+  <div class="door-label pop"><span class="door-book">第9章 量子テレポーテーション</span>SECTION 4</div>
+  <h1 class="pop">秘匿量子計算</h1><p class="door-lead pop">9.5（p. 242）</p>
+  </div></div><div class="pageno"></div>
+</section>
+
 <section class="slide" data-id="graph">
-  <div class="chap">第9章 量子テレポーテーション ／ 9.5 発展　量子インターネット</div>
-  <h2>グラフ状態<small>9.5 ／ 測定型量子計算の準備</small></h2>
+  <div class="chap">第9章 量子テレポーテーション ／ 9.5 秘匿量子計算</div>
+  <h2>グラフ状態<small>9.5 の補足 ／ 測定型量子計算の準備</small></h2>
   <div class="body graph-intro">
     <p>各点に <span class="tp-math alice">|+⟩</span> の量子ビットを用意し、辺で結ばれた組ごとに <b class="kb">CZ ゲート</b>をかける。</p>
     <div class="duo">
@@ -1304,7 +1313,7 @@ body.overview #ink,body.overview #penbar{display:none}
 </section>
 
 <section class="slide" data-id="blind">
-  <div class="chap">第9章 量子テレポーテーション ／ 9.5 発展　量子インターネット</div>
+  <div class="chap">第9章 量子テレポーテーション ／ 9.5 秘匿量子計算</div>
   <h2>秘匿量子計算の仕組み<small>9.5（p. 242）／ 補足　Broadbent ほか（2009）</small></h2>
   <div class="body sync">
     <div id="blind-tabs" class="sync-tabs" role="group" aria-label="秘匿量子計算の手順"></div>
@@ -1320,7 +1329,7 @@ body.overview #ink,body.overview #penbar{display:none}
 <section class="slide" data-id="summary">
   <div class="chap">第9章 量子テレポーテーション</div>
   <h2>まとめ<small>9.2–9.5（pp. 224–242）</small></h2>
-  <div class="body"><div class="tp-cols tp-summary"><div class="sumlist"><div class="sl"><span class="sl-n">1</span>元の状態を残さず、量子状態を移す</div><div class="sl"><span class="sl-n">2</span>測定結果は4通りで、各確率は1/4</div><div class="sl"><span class="sl-n">3</span>受け取ったビットで X と Z を選ぶ</div><div class="sl"><span class="sl-n">4</span>量子もつれ交換で離れた2台をつなぐ</div></div><div class="card"><svg class="tp-svg" viewBox="0 0 560 280" role="img" aria-label="測定前のアリスの入力が、補正後のボブの出力と一致する。アリスに元の状態は残らない。"><rect x="18" y="18" width="152" height="48" rx="5" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="2"/><text x="94.0" y="49.26" text-anchor="middle" font-size="22">アリス</text><rect x="390" y="18" width="152" height="48" rx="5" fill="var(--purple-l)" stroke="var(--ink)" stroke-width="2"/><text x="466.0" y="49.26" text-anchor="middle" font-size="22">ボブ</text><rect x="18" y="84" width="152" height="48" rx="5" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="2"/><text x="94.0" y="115.26" text-anchor="middle" font-size="20">測定前　|φ⟩₀</text><line x1="187" y1="108" x2="373" y2="108" stroke="var(--ink)" stroke-width="4" stroke-dasharray=""/><path d="M362 101l11 7l-11 7" fill="none" stroke="var(--ink)" stroke-width="4"/><text x="280" y="96" text-anchor="middle" font-size="19">測定 → 補正</text><rect x="390" y="84" width="152" height="48" rx="5" fill="var(--purple-l)" stroke="var(--ink)" stroke-width="2"/><text x="466.0" y="115.26" text-anchor="middle" font-size="20">補正後　|φ⟩₂</text><rect x="18" y="155" width="152" height="46" rx="5" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="2"/><text x="94.0" y="185.26" text-anchor="middle" font-size="22">q₁</text><line x1="170" y1="178" x2="390" y2="178" stroke="var(--blue)" stroke-width="4" stroke-dasharray="8 6"/><text x="280" y="168" text-anchor="middle" font-size="20">量子もつれ</text><rect x="390" y="155" width="152" height="46" rx="5" fill="var(--purple-l)" stroke="var(--ink)" stroke-width="2"/><text x="466.0" y="185.26" text-anchor="middle" font-size="22">q₂</text><path d="M70 252H490M70 257H490M480 246l11 8-11 9" fill="none" stroke="var(--amber)" stroke-width="2.5"/><text x="280" y="240" text-anchor="middle" font-size="20">測定結果 m₀m₁（古典2ビット）</text></svg></div></div></div>
+  <div class="body"><div class="tp-cols tp-summary"><div class="sumlist"><div class="sl"><span class="sl-n">1</span>元の状態を残さず、量子状態を移す</div><div class="sl"><span class="sl-n">2</span>測定結果は4通りで、各確率は1/4</div><div class="sl"><span class="sl-n">3</span>受け取ったビットで X と Z を選ぶ</div><div class="sl"><span class="sl-n">4</span>量子もつれ交換で離れた2台をつなぐ</div><div class="sl"><span class="sl-n">5</span>本来の測定角と計算結果を隠せる</div></div><div class="card"><svg class="tp-svg" viewBox="0 0 560 280" role="img" aria-label="測定前のアリスの入力が、補正後のボブの出力と一致する。アリスに元の状態は残らない。"><rect x="18" y="18" width="152" height="48" rx="5" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="2"/><text x="94.0" y="49.26" text-anchor="middle" font-size="22">アリス</text><rect x="390" y="18" width="152" height="48" rx="5" fill="var(--purple-l)" stroke="var(--ink)" stroke-width="2"/><text x="466.0" y="49.26" text-anchor="middle" font-size="22">ボブ</text><rect x="18" y="84" width="152" height="48" rx="5" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="2"/><text x="94.0" y="115.26" text-anchor="middle" font-size="20">測定前　|φ⟩₀</text><line x1="187" y1="108" x2="373" y2="108" stroke="var(--ink)" stroke-width="4" stroke-dasharray=""/><path d="M362 101l11 7l-11 7" fill="none" stroke="var(--ink)" stroke-width="4"/><text x="280" y="96" text-anchor="middle" font-size="19">測定 → 補正</text><rect x="390" y="84" width="152" height="48" rx="5" fill="var(--purple-l)" stroke="var(--ink)" stroke-width="2"/><text x="466.0" y="115.26" text-anchor="middle" font-size="20">補正後　|φ⟩₂</text><rect x="18" y="155" width="152" height="46" rx="5" fill="var(--blue-l)" stroke="var(--ink)" stroke-width="2"/><text x="94.0" y="185.26" text-anchor="middle" font-size="22">q₁</text><line x1="170" y1="178" x2="390" y2="178" stroke="var(--blue)" stroke-width="4" stroke-dasharray="8 6"/><text x="280" y="168" text-anchor="middle" font-size="20">量子もつれ</text><rect x="390" y="155" width="152" height="46" rx="5" fill="var(--purple-l)" stroke="var(--ink)" stroke-width="2"/><text x="466.0" y="185.26" text-anchor="middle" font-size="22">q₂</text><path d="M70 252H490M70 257H490M480 246l11 8-11 9" fill="none" stroke="var(--amber)" stroke-width="2.5"/><text x="280" y="240" text-anchor="middle" font-size="20">測定結果 m₀m₁（古典2ビット）</text></svg></div></div></div>
   <div class="pageno"></div>
 </section>
 
