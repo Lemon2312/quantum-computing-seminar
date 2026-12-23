@@ -381,7 +381,13 @@ button.b.playing { background:var(--blue); color:white }
 .swap-math .pair-view { display:grid; grid-template-columns:1fr 1fr; gap:22px; height:100% }
 .swap-math .panel { padding:15px 16px; display:flex; flex-direction:column; justify-content:space-evenly; align-items:center; gap:6px; min-width:0 }
 .swap-math h3 { font-size:23px; color:var(--blue); line-height:1.4; font-weight:750 }
-.swap-math .focus { background:var(--yellow); padding:4px 12px; border-radius:3px }
+.swap-math .expansion { grid-template-columns:336px 420px 372px; gap:16px }
+.swap-math .expansion .panel { padding:14px 5px; gap:12px; justify-content:center }
+.swap-math .expansion h3 { font-size:21px; white-space:nowrap }
+.swap-math .expansion .sum { font-size:25px }
+.swap-math .expansion .terms { display:grid; grid-template-rows:repeat(4,70px); align-items:center; padding:3px 8px }
+.swap-math .expansion .eight .terms { grid-template-rows:repeat(8,35px) }
+.swap-math .expansion .term { font-size:25px; line-height:1.35; border-radius:4px }
 .swap-math .note { background:#e9f3ff; padding:9px 14px; font-size:20px; color:var(--ink); border-radius:4px }
 .swap-math .answer { padding:9px 12px; background:var(--end-bg); border-radius:4px; color:var(--end) }
 .swap-math svg { width:100%; display:block; fill:var(--ink); font-size:21px; text-anchor:middle; font-weight:650 }
@@ -412,14 +418,15 @@ button.b.playing { background:var(--blue); color:white }
 .swap-controls .options[hidden] { display:none }
 .swap-controls .swap-play { width:150px; height:42px }
 .swap-time { width:225px; accent-color:var(--blue); cursor:pointer }
-.swap-math .panel { position:relative }
-.swap-math .factoring { position:absolute; inset:4px; background:white; display:grid; align-content:center; pointer-events:none }
-.swap-math .factoring svg { font:35px var(--math) }
+.swap-controls .term-help { font-size:18px; color:var(--muted); font-weight:600 }
+.swap-math .link-term { padding:0 2px; color:inherit; font:inherit; background:var(--bg); border:0; border-radius:4px; box-shadow:inset 0 -2px #aec9eb }
+.swap-math .link-term:hover { background:var(--blue-l) }
+.swap-math .link-term.chosen { background:var(--yellow); box-shadow:inset 0 -2px var(--amber) }
+.swap-math .link-term[aria-pressed=true] { outline:2px solid var(--amber) }
+.swap-math .initial-result { border-top:1px solid var(--border); width:100%; padding-top:14px; font-size:24px }
 .swap-math .pair-states { display:grid; grid-template-columns:1fr 1fr; width:100% }
 .swap-math .pair-states .eq { font-size:24px }
 .swap-math .pair-product { width:100%; border-top:1px solid var(--border); padding-top:12px }
-.swap-math .pair-states .factor { font-style:normal }
-.swap-math .factor { border:0!important; padding:0!important; border-radius:3px }
 /* 18枚目　利用者の秘密は青、サーバーに渡す指示は紫で示す。 */
 [data-id=blind] .sync { gap:12px }
 #blind-tabs button { font-size:18px; padding:12px 0; white-space:nowrap }
@@ -1196,6 +1203,7 @@ body.overview #ink,body.overview #penbar{display:none}
     <div class="swap-math" aria-live="polite"></div>
     <div class="stpr tp-controls swap-controls">
       <button class="sb" aria-label="前の段階">◀</button>
+      <span class="term-help" hidden>式の項を選ぶと、対応する項が光ります</span>
       <button class="swap-play b">▶ 動きで見る</button>
       <input class="swap-time" type="range" min="0" max="1000" value="1000" aria-label="このタブのアニメーション位置">
       <div class="options" role="group" aria-label="ベル状態を選ぶ"></div>
@@ -2233,21 +2241,37 @@ illustrate('distance',5600,(t,get,fade)=>{
       h('交換後　A と D のベル対')+diagram(true)+note('B と C のベル測定で A と D がもつれる'));
   }
   function initial(){
-    const single=q=>{
-      const terms=['00','11'].map(v=>`<i class="factor">${ket(v,q)}</i>`).join(' + ');
-      return eq(ket('Φ⁺',q)+' = '+frac(terms));
+    // 各ボタンが表す ABCD 順の項を登録し、展開の前後どちらからでも選べるようにする。
+    const term=(body,keys)=>`<button class="link-term" data-states="${keys.join(' ')}" aria-pressed="false">${body}</button>`;
+    const states=orderRows.map(([s])=>s);
+    const single=(q,offset)=>{
+      const terms=['00','11'].map(v=>term(ket(v,q),states.filter(s=>s.slice(offset,offset+2)===v)));
+      return eq(ket('Φ⁺',q)+' = '+frac(terms.join(' + ')));
     };
+    const products=states.map(s=>term(ket(s.slice(0,2),'AB')+' ⊗ '+ket(s.slice(2),'CD'),[s]));
+    const result=states.map(s=>term(ket(s),[s])).join(' + ');
     return panels(h('独立した 2 組のベル対')+diagram(false,true)+
-      `<div class="pair-states">${single('AB')}${single('CD')}</div>`+
+      `<div class="pair-states">${single('AB',0)}${single('CD',2)}</div>`+
       eq(omega('ABCD')+' = '+product,'pair-product'),
-      h('テンソル積を 4 項に展開')+sum(orderRows.map(([s])=>ket(s.slice(0,2),'AB')+' ⊗ '+ket(s.slice(2),'CD')))+
-      eq(start,'compact focus'));
+      h('テンソル積を 4 項に展開')+sum(products)+
+      eq(omega('ABCD')+' = ½ ('+result+')','initial-result'));
   }
+  view.addEventListener('click',event=>{
+    const selected=event.target.closest('.link-term');
+    if(!selected)return;
+    const keys=selected.getAttribute('aria-pressed')==='true'?[]:selected.dataset.states.split(' ');
+    for(const item of view.querySelectorAll('.link-term')){
+      const states=item.dataset.states.split(' ');
+      const linked=states.length===1||keys.length===1||item===selected;
+      item.classList.toggle('chosen',linked&&states.some(s=>keys.includes(s)));
+      item.setAttribute('aria-pressed',item===selected&&keys.length>0);
+    }
+  });
   function reorder(){
     const rows=orderRows.map(([old,parts])=>`<tr><td class="eq">${ket(old)}</td><td class="eq">${parts}</td></tr>`).join('');
     return panels(h('ABCD → BCAD')+eq(start,'compact')+`<table><thead><tr><th>ABCD</th><th>BC と AD に分ける</th></tr></thead><tbody>${rows}</tbody></table>`,
       h('<span class="bc">測定する BC</span> を先に、<span class="ad">両端の AD</span> を後に')+ordered()+
-      note('記述順だけを変更し、量子ビットは動かさない'));
+      note('記述順だけを変更する'));
   }
   function basis(){
     const items=bells.map(([v],i)=>eq(ket(v)+' = '+frac(definition(i)))).join('');
@@ -2257,10 +2281,13 @@ illustrate('distance',5600,(t,get,fade)=>{
       h('足し算と引き算で計算基底を表す')+inverseRows);
   }
   function expand(){
-    return panels(h('BC だけをベル基底に書き換える')+
-      eq(bc('00')+' = '+frac(color('('+replaceBC(0)+')','BC')),'compact')+
-      sum(pairs.map((bits,i)=>color('('+replaceBC(i)+')','BC')+ad(bits)),'2√2','',[],false,'compact'),
-      h('括弧を開いて 8 項に展開')+expanded());
+    const rewritten=sum(pairs.map((bits,i)=>color('('+replaceBC(i)+')','BC')+ad(bits)),'2√2');
+    const column=(title,formula)=>`<div class="panel card">${h(title)}${formula}</div>`;
+    return `<div class="pair-view expansion">
+      ${column('書き換え前の状態',ordered())}
+      ${column('BC だけをベル基底を用いて書き換える',rewritten)}
+      ${column('分配法則を用いて 8 項に展開',expanded())}
+    </div>`;
   }
   function collect(){
     return panels(h('同じベル状態を含む 2 項')+expanded(factor),
@@ -2310,9 +2337,9 @@ illustrate('distance',5600,(t,get,fade)=>{
   // 手動で選んだタブの中だけを再生する。時刻を指定すれば任意の位置から見直せる。
   const play=slide.querySelector('.swap-play'), scrub=slide.querySelector('.swap-time');
   let frame=0, position=1, draw=()=>{};
-  const durations=[5100,5400,4500,4900,6300,5100,5600,5100,4600,5500];
+  const durations=[5100,0,4500,0,7600,0,5600,5100,4600,5500];
   function makeMotion(){
-    const [left,right]=view.querySelectorAll('.panel');
+    const left=view.querySelector('.panel'), right=view.querySelector('.panel:last-child');
     const all=(root,sel)=>Array.from(root.querySelectorAll(sel));
     const from=all(left,'.term'), to=all(right,'.term');
     const fade=(node,v)=>node.style.opacity=v;
@@ -2344,19 +2371,6 @@ illustrate('distance',5600,(t,get,fade)=>{
         fade(right.querySelector('.note'),progress(t,.78,.9));
       };
     }
-    if(step===1){
-      const factors=all(left,'.factor'), finish=right.querySelector('.focus');
-      return t=>{
-        factors.forEach((node,i)=>pulse(node,Math.max(...pairs.map((pair,j)=>
-          (Number(pair[Math.floor(i/2)])===i%2)?event(t,.04+j*.19,.25+j*.19):0))));
-        to.forEach((node,i)=>{
-          const at=.04+i*.19;
-          fade(node,.12+.88*progress(t,at,at+.12));
-          pulse(node,event(t,at,at+.21));
-        });
-        fade(finish,progress(t,.8,.94));
-      };
-    }
     if(step===2){
       // 元の各項から BC と AD を順に示し、右の和の同じ項へつなぐ。
       const rows=all(left,'tbody tr');
@@ -2372,31 +2386,6 @@ illustrate('distance',5600,(t,get,fade)=>{
           pulse(to[i],event(t,a+.1,a+.26));
         });
         fade(right.querySelector('.note'),progress(t,.85,.97));
-      };
-    }
-    if(step===5){
-      // 選択した2項を取り出し、同じ因子を1か所に重ねてから式へ戻す。
-      const [v,a,b,sign]=bells[factor];
-      const how=document.createElement('div');
-      how.className='factoring';
-      how.setAttribute('aria-hidden','true');
-      how.innerHTML=`<h3>${ket(v,'BC')} でくくる</h3><svg viewBox="0 0 520 240" aria-hidden="true">
-        <g fill="var(--blue)"><text>${ket(v)}<tspan dy="7" font-size="18">BC</tspan></text><text>${ket(v)}<tspan dy="7" font-size="18">BC</tspan></text></g>
-        <g fill="var(--end)"><text>${ket(a)}<tspan dy="7" font-size="18">AD</tspan></text><text>${ket(b)}<tspan dy="7" font-size="18">AD</tspan></text></g>
-        <text>${sign}</text><g fill="var(--end)"><text x="167" y="123">(</text><text x="448" y="123">)</text></g></svg>`;
-      right.append(how);
-      const [v1,v2,a1,a2,op]=all(how,'text');
-      return t=>{
-        const q=progress(t,.23,.64), r=1-q, fadeOut=progress(t,.75,.87);
-        const set=(el,x,y)=>el.setAttribute('transform',`translate(${x} ${y})`);
-        set(v1,99+99*r,123-55*r);set(v2,99+99*r,123+55*r);
-        set(a1,230+90*r,123-55*r);set(a2,391-71*r,123+55*r);
-        set(op,305-184*r,123+55*r+43*Math.sin(q*Math.PI));
-        fade(v2,1-progress(q,.8,1));
-        fade(op.nextElementSibling,progress(q,.78,1));
-        fade(how,1-fadeOut);
-        for(const node of right.children) if(node!==how)fade(node,fadeOut);
-        from.forEach(node=>fade(node,node.classList.contains('chosen')?1:.24+.76*fadeOut));
       };
     }
     if(step===7){
@@ -2420,20 +2409,24 @@ illustrate('distance',5600,(t,get,fade)=>{
       const stages=[...all(left,'.flow div'),...all(right,'.flow div,.note,.answer')];
       return t=>stagger(stages,t,.02,.92);
     }
-    // ベル基底の加減、4項から8項への展開、AD の置き換えを行ごとに照合。
-    const source=step===3?all(left,'.basis .eq'):from;
-    const targets=step===3?all(right,'.eq'):to;
+    // 「展開」では元の1項、ベル基底で表した1項、分配後の2項を同じ行で照合する。
+    const middle=all(view,'.expansion .panel:nth-child(2) .term');
+    const stride=middle.length ? .23 : .22;
     return t=>{
-      source.forEach((el,i)=>{
-        const rows=step===3?(i<2?[0,3]:[1,2]):[i];
-        pulse(el,Math.max(...rows.map(j=>event(t,.02+.22*j,.24+.22*j))));
+      from.forEach((el,i)=>{
+        const at=.02+stride*i;
+        pulse(el,event(t,at,at+stride));
+        if(middle.length){
+          fade(middle[i],.12+.88*progress(t,at+.02,at+.1));
+          pulse(middle[i],event(t,at+.02,at+.23));
+        }
       });
-      targets.forEach((el,i)=>{
-        const j=step===4?Math.floor(i/2):i, at=.02+.22*j;
-        const v=progress(t,at+.04,at+.16);
+      to.forEach((el,i)=>{
+        const j=middle.length?Math.floor(i/2):i, at=.02+stride*j;
+        const v=progress(t,at+(middle.length ? .1 : .04),at+.19);
         fade(el,.1+.9*v);
-        move(el,-14*(1-v),step===4?(i%2?-10:10)*(1-v):0);
-        pulse(el,event(t,at,at+.22));
+        move(el,(middle.length ? -6 : -14)*(1-v),0);
+        pulse(el,event(t,at+(middle.length ? .08 : 0),at+stride));
       });
     };
   }
@@ -2469,7 +2462,9 @@ illustrate('distance',5600,(t,get,fade)=>{
     options.firstElementChild.textContent=step===5?'くくるベル状態':'BC の測定結果';
     picks.forEach((button,k)=>button.setAttribute('aria-pressed',k===(step===5?factor:outcome)));
     view.innerHTML=pages[step]();
-    draw=makeMotion();
+    slide.querySelector('.term-help').hidden=step!==1;
+    play.hidden=scrub.hidden=!durations[step];
+    draw=durations[step]?makeMotion():()=>{};
     seek(1);pause();
   }
   [...tabs.children].forEach((button,i)=>button.onclick=()=>{button.blur();show(i)});
