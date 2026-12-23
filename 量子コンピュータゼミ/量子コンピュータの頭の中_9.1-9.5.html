@@ -425,10 +425,7 @@ button.b.playing { background:var(--blue); color:white }
 .swap-controls .swap-play { width:150px; height:42px }
 .swap-time { width:225px; accent-color:var(--blue); cursor:pointer }
 .swap-controls .term-help { font-size:18px; color:var(--muted); font-weight:600 }
-.swap-math .link-term { padding:0 2px; color:inherit; font:inherit; background:var(--bg); border:0; border-radius:4px; box-shadow:inset 0 -2px #aec9eb }
-.swap-math .link-term:hover { background:var(--blue-l) }
-.swap-math .link-term.chosen { background:var(--yellow); box-shadow:inset 0 -2px var(--amber) }
-.swap-math .link-term[aria-pressed=true] { outline:2px solid var(--amber) }
+.swap-math .pair-states .operand { font-style:normal; padding:0 2px }
 .swap-math .initial-result { border-top:1px solid var(--border); width:100%; padding-top:14px; font-size:24px }
 .swap-math .pair-states { display:grid; grid-template-columns:1fr 1fr; width:100% }
 .swap-math .pair-states .eq { font-size:24px }
@@ -2246,32 +2243,18 @@ illustrate('distance',5600,(t,get,fade)=>{
       h('交換後　A と D のベル対')+diagram(true)+note('B と C のベル測定で A と D がもつれる'));
   }
   function initial(){
-    // 各ボタンが表す ABCD 順の項を登録し、展開の前後どちらからでも選べるようにする。
-    const term=(body,keys)=>`<button class="link-term" data-states="${keys.join(' ')}" aria-pressed="false">${body}</button>`;
-    const states=orderRows.map(([s])=>s);
-    const single=(q,offset)=>{
-      const terms=['00','11'].map(v=>term(ket(v,q),states.filter(s=>s.slice(offset,offset+2)===v)));
+    const single=q=>{
+      const terms=['00','11'].map(v=>`<i class="operand">${ket(v,q)}</i>`);
       return eq(ket('Φ⁺',q)+' = '+frac(terms.join(' + ')));
     };
-    const products=states.map(s=>term(ket(s.slice(0,2),'AB')+' ⊗ '+ket(s.slice(2),'CD'),[s]));
-    const result=states.map(s=>term(ket(s),[s])).join(' + ');
+    const products=orderRows.map(([s])=>ket(s.slice(0,2),'AB')+' ⊗ '+ket(s.slice(2),'CD'));
+    const result=orderRows.map(([s])=>`<span class="original">${ket(s)}</span>`).join(' + ');
     return panels(h('独立した 2 組のベル対')+diagram(false,true)+
-      `<div class="pair-states">${single('AB',0)}${single('CD',2)}</div>`+
+      `<div class="pair-states">${single('AB')}${single('CD')}</div>`+
       eq(omega('ABCD')+' = '+product,'pair-product'),
       h('テンソル積を 4 項に展開')+sum(products)+
       eq(omega('ABCD')+' = ½ ('+result+')','initial-result'));
   }
-  view.addEventListener('click',event=>{
-    const selected=event.target.closest('.link-term');
-    if(!selected)return;
-    const keys=selected.getAttribute('aria-pressed')==='true'?[]:selected.dataset.states.split(' ');
-    for(const item of view.querySelectorAll('.link-term')){
-      const states=item.dataset.states.split(' ');
-      const linked=states.length===1||keys.length===1||item===selected;
-      item.classList.toggle('chosen',linked&&states.some(s=>keys.includes(s)));
-      item.setAttribute('aria-pressed',item===selected&&keys.length>0);
-    }
-  });
   function reorder(){
     const terms=orderRows.map(([s])=>`<span class="original">${ket(s)}</span>`);
     const start=`${omega('ABCD')} = ½ (${terms.join(' + ')})`;
@@ -2359,6 +2342,14 @@ illustrate('distance',5600,(t,get,fade)=>{
     };
     for(const tab of tabs.children)tab.classList.remove('related');
     switch(step){
+      case 1:
+        // AB と CD の片方を選び直すときは、もう片方の値を保つ。
+        connect('.pair-states .operand',(i)=>i<2
+          ? pairs.indexOf(i+pairs[component][1])
+          : pairs.indexOf(pairs[component][0]+(i-2)));
+        connect('.term');
+        connect('.original');
+        break;
       case 2:
         connect('.original');
         connect('tbody tr');
