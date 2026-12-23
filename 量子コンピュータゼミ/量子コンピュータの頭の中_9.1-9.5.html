@@ -350,6 +350,7 @@ button.b.playing { background:var(--blue); color:white }
 .strings .ket { font:600 26px var(--math); fill:var(--blue) }
 
 /* 分散計算と量子通信 */
+[data-id=exchange-principle] .net { gap:14px }
 .net .relay-map { width:1070px; align-self:center; padding:8px 24px }
 .relay-map svg { fill:var(--ink); font-size:22px }
 .relay-map .node { font:700 25px var(--mono); fill:currentColor }
@@ -366,6 +367,7 @@ button.b.playing { background:var(--blue); color:white }
 .network-figure .dimension { text-align:center; font-size:22px; font-weight:650; color:var(--purple); border-top:1px solid var(--border); padding-top:6px }
 /* 17枚目　中央の BC と両端の AD を、図・式・表で同じ色にする。 */
 [data-id=swap] { --end:#bc3345; --end-bg:#fff0f2 }
+[data-id=swap] h2 span { font-size:21px; font-weight:650; color:var(--blue); letter-spacing:0; border-left:1px solid var(--border); padding-left:16px }
 [data-id=swap] .sync { gap:13px }
 #exchange button { font-size:18px; padding:12px 0; white-space:nowrap }
 #exchange b { font-size:17px; margin-right:6px }
@@ -1201,6 +1203,7 @@ body.overview #ink,body.overview #penbar{display:none}
   <div class="chap">第9章 量子テレポーテーション ／ 9.5 発展　量子インターネット</div>
   <h2>量子もつれ交換<small>9.5（p. 242）・図9.7</small></h2>
   <div class="body net">
+    <p class="net-line">量子もつれ交換は、<span class="bob">量子リピーター</span>を実現する代表的な技術の一つ。</p>
     <div class="card relay-map">
       <svg viewBox="0 0 1000 426" role="img" aria-label="A と 1、2 と B がそれぞれベル対。中継点で 1 と 2 をベル基底で測定すると、測定結果に応じて A と B がベル対になる。">
         <text class="major" x="500" y="42">量子リピーター</text>
@@ -1223,7 +1226,7 @@ body.overview #ink,body.overview #penbar{display:none}
 
 <section class="slide" data-id="swap">
   <div class="chap">第9章 量子テレポーテーション ／ 9.5 発展　量子インターネット</div>
-  <h2>量子もつれ交換の計算<small>9.5（p. 242）・図9.7 ／ 計算は補足</small></h2>
+  <h2>量子もつれ交換の計算<span>2組のベル対とベル測定を使う基本的な方法</span><small>9.5（p. 242）・図9.7 ／ 計算は補足</small></h2>
   <div class="body sync">
     <div class="sync-tabs" id="exchange" role="group" aria-label="量子もつれ交換の手順"></div>
     <div class="swap-math" aria-live="polite"></div>
