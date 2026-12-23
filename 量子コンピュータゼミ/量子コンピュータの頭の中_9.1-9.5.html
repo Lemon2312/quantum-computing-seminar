@@ -215,6 +215,25 @@ button.b.playing { background:var(--blue); color:white }
 .review-outcomes b { font:700 32px var(--mono) }
 .review-outcomes i { font-style:normal }
 
+/* 測定結果ごとに、両方の状態で同じ枝を強調する。 */
+.bell-review .sync-tabs button { padding:8px 0 }
+.bell-review .recap9 { height:calc(100% - 49px); gap:8px; padding-top:6px }
+.bell-review .recap9[hidden] { display:none }
+.bell-review .duo.bell { height:411px }
+.bell-review .duo.compare-pairs { height:408px; --pair:var(--blue) }
+.compare-pairs .card+div { --pair:var(--purple) }
+.compare-pairs .pair-split { display:grid; width:100%; grid-template-columns:1fr 1fr; gap:12px; padding-top:26px; position:relative }
+.pair-split::before,.pair-split::after { content:""; position:absolute; left:50%; height:12px; border-left:2px solid var(--pair) }
+.pair-split::after { left:calc(25% - 3px); right:calc(25% - 3px); top:12px; border:2px solid var(--pair); border-bottom:0; border-radius:6px 6px 0 0 }
+.pair-split button { display:grid; gap:8px; justify-items:center; padding:10px 4px; background:var(--bg); border:1.5px solid var(--border); border-radius:6px; font-size:20px }
+.pair-split button > span { white-space:nowrap }
+.pair-split button b { color:var(--pair); font-size:22px }
+.pair-split button small { font-size:18px; color:var(--muted); margin-left:4px }
+.pair-split button .tp-math { font-size:30px }
+.pair-split [aria-pressed=true],.compare-pairs .picked { background:var(--yellow); border-color:var(--amber) }
+.compare-pairs .tp-eq .frac > span > b { font-weight:500; padding:1px 4px; border-radius:4px }
+.compare-pairs .caption { color:var(--pair) }
+
 /* 導入：入力と出力を同じ縮尺のブロッホ球で示す */
 .intro-body { display:grid; align-content:center; gap:16px }
 .intro-phases {
@@ -887,40 +906,85 @@ body.overview #ink,body.overview #penbar{display:none}
 
 <section class="slide" data-id="review-bell">
   <div class="chap">第9章 量子テレポーテーション ／ 復習　4 / 4</div>
-  <h2>ベル対<small>9.3（pp. 226–232）</small></h2>
-  <div class="body recap9">
-    <p>ベル対は、<b class="kb">最大限にもつれた2量子ビット</b>の組。ここでは <span class="tp-math bob">|Φ⁺⟩</span> を使う。</p>
-    <div class="duo bell">
-      <div class="card">
-        <h3>ベル対を作る回路</h3>
-        <svg class="wire alice" viewBox="0 0 480 110" role="img" aria-label="生成源で00に H と CNOT を順にかけてベル対を作る">
-          <path class="lines" d="M76 23H441M76 87H441M333 23V105"/>
-          <circle cx="333" cy="23" r="8" fill="currentColor"/><circle class="lines" cx="333" cy="87" r="18"/>
-          <rect class="gate" x="160" y="2" width="46" height="44" rx="4"/>
-          <text x="45" y="33">|0⟩</text><text x="45" y="97">|0⟩</text><text x="183" y="34">H</text>
-        </svg>
-        <div class="bell-step"><b>初期状態</b><span class="tp-eq">|00⟩</span></div>
-        <div class="bell-step"><b>H の後</b><span class="tp-eq"><span class="frac"><span>|00⟩ + |10⟩</span><span>√2</span></span></span></div>
-        <div class="bell-step"><b>CNOT の後</b><span class="tp-eq"><span class="frac"><span>|00⟩ + |11⟩</span><span>√2</span></span></span></div>
+  <h2>ベル対と積状態<small>9.3（pp. 226–232）</small></h2>
+  <div class="body bell-review">
+    <div class="sync-tabs" role="group" aria-label="ベル対の復習">
+      <button aria-pressed="true"><b>01</b>測定結果の比較</button>
+      <button aria-pressed="false"><b>02</b>ベル対の作り方と共有</button>
+    </div>
+    <div class="recap9">
+      <p>第0量子ビット（q₀）を測ると、q₁ はどうなる？　（計算基底で測定）</p>
+      <div class="duo compare-pairs">
+        <div class="card">
+          <h3>積状態</h3>
+          <div class="tp-eq">|+⟩ ⊗ |+⟩ = <span class="frac"><span><b data-term="0">|0⟩|+⟩</b> + <b data-term="1">|1⟩|+⟩</b></span><span>√2</span></span></div>
+          <div class="pair-split" role="group" aria-label="積状態での第0量子ビットの測定結果を強調">
+            <button value="0" aria-pressed="false">
+              <b>q₀ の結果　0<small>（50%）</small></b>
+              <span>q₁ の状態　<span class="tp-math">|+⟩</span></span>
+              <span>q₁ の測定　0・1 各50%</span>
+            </button>
+            <button value="1" aria-pressed="false">
+              <b>q₀ の結果　1<small>（50%）</small></b>
+              <span>q₁ の状態　<span class="tp-math">|+⟩</span></span>
+              <span>q₁ の測定　0・1 各50%</span>
+            </button>
+          </div>
+          <div class="caption">q₁ はどちらの場合も |+⟩ のまま</div>
+        </div>
+        <div class="card">
+          <h3>量子もつれ状態（ベル対）</h3>
+          <div class="tp-eq">|Φ⁺⟩ = <span class="frac"><span><b data-term="0">|0⟩|0⟩</b> + <b data-term="1">|1⟩|1⟩</b></span><span>√2</span></span></div>
+          <div class="pair-split" role="group" aria-label="量子もつれ状態（ベル対）での第0量子ビットの測定結果を強調">
+            <button value="0" aria-pressed="false">
+              <b>q₀ の結果　0<small>（50%）</small></b>
+              <span>q₁ の状態　<span class="tp-math">|0⟩</span></span>
+              <span>q₁ の測定　0 が 100%</span>
+            </button>
+            <button value="1" aria-pressed="false">
+              <b>q₀ の結果　1<small>（50%）</small></b>
+              <span>q₁ の状態　<span class="tp-math">|1⟩</span></span>
+              <span>q₁ の測定　1 が 100%</span>
+            </button>
+          </div>
+          <div class="caption">q₁ の測定結果は q₀ と必ず一致する</div>
+        </div>
       </div>
-      <div class="card review-pair">
-        <h3>ベル対を共有する</h3>
-        <div class="tp-eq">|Φ⁺⟩ = <span class="frac"><span>1</span><span>√2</span></span>(|00⟩ + |11⟩)</div>
-        <svg viewBox="0 0 510 157" role="img" aria-label="ベル対のうちアリスが q₁、ボブが q₂ を持つ">
-          <use href="#portrait-alice" transform="translate(31 4) scale(1.45)"/>
-          <use href="#portrait-bob" transform="translate(386 4) scale(1.45)"/>
-          <g fill="none" stroke-width="3" stroke="url(#review-link)">
-            <path d="M139 57q29 -35 58 0t58 0t58 0t58 0"/>
-            <path d="M139 57q29 35 58 0t58 0t58 0t58 0"/>
-          </g>
-          <defs><linearGradient id="review-link"><stop stop-color="var(--blue)"/><stop offset="1" stop-color="var(--purple)"/></linearGradient></defs>
-          <text x="78" y="133" fill="var(--blue)">アリス q₁</text>
-          <text x="432" y="133" fill="var(--purple)">ボブ q₂</text>
-        </svg>
-        <p>q₁・q₂ の測定結果（計算基底）</p>
-        <div class="review-outcomes">
-          <span><b><i class="alice">0</i><i class="bob">0</i></b>確率 1/2</span>
-          <span><b><i class="alice">1</i><i class="bob">1</i></b>確率 1/2</span>
+    </div>
+    <div class="recap9" hidden>
+      <p>ベル対は、<b class="kb">最大限にもつれた2量子ビット</b>の組。本編では q₁ と q₂ で <span class="tp-math bob">|Φ⁺⟩</span> を作る。</p>
+      <div class="duo bell">
+        <div class="card">
+          <h3>ベル対を作る回路</h3>
+          <svg class="wire alice" viewBox="0 0 480 110" role="img" aria-label="生成源で00に H と CNOT を順にかけてベル対を作る">
+            <path class="lines" d="M76 23H441M76 87H441M333 23V105"/>
+            <circle cx="333" cy="23" r="8" fill="currentColor"/><circle class="lines" cx="333" cy="87" r="18"/>
+            <rect class="gate" x="160" y="2" width="46" height="44" rx="4"/>
+            <text x="45" y="33">|0⟩</text><text x="45" y="97">|0⟩</text><text x="183" y="34">H</text>
+          </svg>
+          <div class="bell-step"><b>初期状態</b><span class="tp-eq">|00⟩</span></div>
+          <div class="bell-step"><b>H の後</b><span class="tp-eq"><span class="frac"><span>|00⟩ + |10⟩</span><span>√2</span></span></span></div>
+          <div class="bell-step"><b>CNOT の後</b><span class="tp-eq"><span class="frac"><span>|00⟩ + |11⟩</span><span>√2</span></span></span></div>
+        </div>
+        <div class="card review-pair">
+          <h3>ベル対を共有する</h3>
+          <div class="tp-eq">|Φ⁺⟩ = <span class="frac"><span>1</span><span>√2</span></span>(|00⟩ + |11⟩)</div>
+          <svg viewBox="0 0 510 157" role="img" aria-label="ベル対のうちアリスが q₁、ボブが q₂ を持つ">
+            <use href="#portrait-alice" transform="translate(31 4) scale(1.45)"/>
+            <use href="#portrait-bob" transform="translate(386 4) scale(1.45)"/>
+            <g fill="none" stroke-width="3" stroke="url(#review-link)">
+              <path d="M139 57q29 -35 58 0t58 0t58 0t58 0"/>
+              <path d="M139 57q29 35 58 0t58 0t58 0t58 0"/>
+            </g>
+            <defs><linearGradient id="review-link"><stop stop-color="var(--blue)"/><stop offset="1" stop-color="var(--purple)"/></linearGradient></defs>
+            <text x="78" y="133" fill="var(--blue)">アリス q₁</text>
+            <text x="432" y="133" fill="var(--purple)">ボブ q₂</text>
+          </svg>
+          <p>q₁・q₂ の測定結果（計算基底）</p>
+          <div class="review-outcomes">
+            <span><b><i class="alice">0</i><i class="bob">0</i></b>確率 1/2</span>
+            <span><b><i class="alice">1</i><i class="bob">1</i></b>確率 1/2</span>
+          </div>
         </div>
       </div>
     </div>
@@ -3933,6 +3997,26 @@ let exampleSphere;
   stoppers.push(finish);
   addEventListener('beforeprint',finish);
 }
+
+// ベル対の復習。q₀ の測定結果を選ぶと、左右で同じ結果の項と枝が対応する。
+(()=>{
+  const review=$('[data-id=review-bell]');
+  const tabs=review.querySelectorAll('.sync-tabs button');
+  const panels=review.querySelectorAll('.recap9');
+  tabs.forEach((tab,i)=>tab.onclick=()=>{
+    tabs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+    panels.forEach((p,j)=>p.hidden=i!==j);
+    tab.blur();
+  });
+  const branches=review.querySelectorAll('.pair-split button');
+  const terms=review.querySelectorAll('.compare-pairs [data-term]');
+  branches.forEach(button=>button.onclick=()=>{
+    const value=button.getAttribute('aria-pressed')==='true'?null:button.value;
+    branches.forEach(b=>b.setAttribute('aria-pressed',b.value===value));
+    terms.forEach(t=>t.classList.toggle('picked',t.dataset.term===value));
+    button.blur();
+  });
+})();
 
 /* 1頂点と隣接点の例。P は各 CZ と可換で、π の加算は測定のラベルを交換する。 */
 (()=>{
