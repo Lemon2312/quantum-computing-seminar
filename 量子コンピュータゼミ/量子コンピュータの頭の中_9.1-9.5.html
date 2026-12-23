@@ -240,7 +240,10 @@ button.b.playing { background:var(--blue); color:white }
 .pair-split button small { font-size:18px; color:var(--muted); margin-left:4px }
 .pair-split button .tp-math { font-size:30px }
 .pair-split [aria-pressed=true],.compare-pairs .picked { background:var(--yellow); border-color:var(--amber) }
-.compare-pairs .tp-eq .frac > span > b { font-weight:500; padding:1px 4px; border-radius:4px }
+.recap9 .compare-pairs .card { gap:3px; padding:10px 14px }
+.compare-pairs .pair-input { display:grid; align-content:center; height:86px; gap:4px }
+.compare-pairs .pair-def { font-size:25px; font-weight:500 }
+.compare-pairs .tp-eq [data-term] { font-weight:500; padding:1px 4px; border-radius:4px }
 .compare-pairs .caption { color:var(--pair); padding-top:9px; font-size:21px }
 
 /* 導入：入力と出力を同じ縮尺のブロッホ球で示す */
@@ -394,20 +397,27 @@ button.b.playing { background:var(--blue); color:white }
 #string-controls button { min-width:140px; height:42px }
 .strings .ket { font:600 26px var(--math); fill:var(--blue) }
 
-/* UBQC のストリング図式。量子線と古典線は色と本数で区別する。 */
-.ub-proof { display:grid; grid-template-rows:36px 1fr 38px 42px; gap:6px; text-align:center; align-content:center }
-.ub-key { display:flex; align-items:center; gap:24px; font-size:20px; font-weight:650 }
-.ub-key span::before { content:""; display:inline-block; width:34px; margin:0 9px 5px 0; border-top:4px solid var(--ink) }
-.ub-key span+span::before { border-top:7px double #945000 }
-.ub-key strong { margin-left:auto; font:600 26px var(--math) }
-.ub-proof .duo .card { padding:7px 10px 4px }
-.ub-proof .duo h3 { margin:0 }
-.ub-proof svg { display:block; width:100%; height:316px; font-size:20px; fill:var(--ink); text-anchor:middle; font-weight:650 }
-.ub-proof .value { font:600 25px var(--math) }
-.ub-proof p { font-size:23px; font-weight:700; align-self:center }
-.ub-steps .b { padding:3px 25px; height:42px; font-size:20px }
-.ub-steps [aria-pressed=true] { background:var(--yellow); box-shadow:inset 0 -3px var(--amber) }
-
+/* ZX 図ではスパイダーの位相を度数法で表示する。 */
+.zx-proof { --z:#158454; --x:#c63949; --wire:#20263a; display:grid; grid-template-rows:36px 1fr 38px 44px; gap:6px; text-align:center }
+.zx-key,.zx-key span,.zx-controls,.zx-controls > div { display:flex; align-items:center; gap:11px }
+.zx-key,.zx-controls { justify-content:space-between; font-size:20px; font-weight:650 }
+.zx-key span:last-child { font-size:17px; color:var(--muted) }
+.zx-key i { display:inline-block; width:24px; height:24px; border:2px solid var(--wire); border-radius:100% }
+.zx-green { background:var(--z); fill:var(--z) }
+.zx-red { background:var(--x); fill:var(--x) }
+.zx-key .zx-h,.zx-proof rect { background:var(--yellow); fill:var(--yellow); border-radius:2px; font:700 18px/20px var(--math) }
+.zx-proof .duo .card { padding:6px 9px 9px; display:grid; grid-template-rows:35px 283px 36px; align-content:center }
+.zx-proof .duo h3 { margin:0; font-size:24px }
+.zx-proof svg { height:100%; width:100%; fill:var(--ink); text-anchor:middle; font-size:20px; font-weight:650 }
+.zx-proof svg path { fill:none; stroke:var(--wire); stroke-width:3.5 }
+.zx-proof svg circle,.zx-proof svg rect { stroke:var(--wire); stroke-width:2 }
+.zx-proof svg .phase { font:700 24px var(--math); text-anchor:start }
+.zx-proof svg .zx-h-label { font:700 22px var(--math) }
+.zx-proof svg .zx-note { fill:var(--muted); font-size:18px }
+.zx-formula { font:600 26px/36px var(--math); border-top:1px solid #bed1e8 }
+.zx-proof p { font-size:22px; font-weight:700; align-self:center }
+.zx-controls .b { font-size:19px; height:42px; padding:3px 15px }
+.zx-controls [aria-pressed=true] { background:var(--yellow); box-shadow:inset 0 -3px var(--amber) }
 
 /* 分散計算と量子通信 */
 [data-id=exchange-principle] .net { gap:14px }
@@ -806,7 +816,7 @@ body.overview #ink,body.overview #penbar{display:none}
       <li><span class="num">3</span>発展：量子インターネット<em>9.5</em></li>
       <li><span class="num">4</span>秘匿量子計算<em>9.5</em></li>
       <li><span class="num">✓</span>まとめ・復習問題</li>
-      <li><span class="num">＋</span>ストリング図式<em>転送・もつれ交換・秘匿計算</em></li>
+      <li><span class="num">＋</span>ストリング図式<em>転送・もつれ交換・ZX図</em></li>
     </ul>
   </div><div class="pageno"></div>
 </section>
@@ -911,36 +921,41 @@ body.overview #ink,body.overview #penbar{display:none}
       <div class="duo compare-pairs">
         <div class="card">
           <h3>積状態</h3>
-          <div class="tp-eq">|+⟩ ⊗ |+⟩ = <span class="frac"><span><b data-term="0">|0⟩|+⟩</b> + <b data-term="1">|1⟩|+⟩</b></span><span>√2</span></span></div>
-          <p class="pair-before">q₀ の測定前　<span>q₁ の予測は 0 と 1 が各 50%</span></p>
+          <div class="pair-input">
+            <div class="tp-eq">|ψ⟩ ⊗ |φ⟩ = <b data-term="0">a|0⟩|φ⟩</b> + <b data-term="1">b|1⟩|φ⟩</b></div>
+            <div class="pair-def tp-math">|ψ⟩ = a|0⟩ + b|1⟩　 |φ⟩ = c|0⟩ + d|1⟩</div>
+          </div>
+          <p class="pair-before">q₀ の測定前　<span>q₁ の予測　0 は |c|²、1 は |d|²</span></p>
           <div class="pair-split" role="group" aria-label="積状態での第0量子ビットの測定結果を強調">
             <button value="0" aria-pressed="false">
-              <b>q₀ の結果　0<small>（50%）</small></b>
-              <span>q₁ の状態　<span class="tp-math">|+⟩</span></span>
-              <span>q₁ の予測　0・1 各50%</span>
+              <b>q₀ の結果　0<small>（|a|²）</small></b>
+              <span>q₁ の状態　<span class="tp-math">|φ⟩</span></span>
+              <span>0 は |c|²、1 は |d|²</span>
             </button>
             <button value="1" aria-pressed="false">
-              <b>q₀ の結果　1<small>（50%）</small></b>
-              <span>q₁ の状態　<span class="tp-math">|+⟩</span></span>
-              <span>q₁ の予測　0・1 各50%</span>
+              <b>q₀ の結果　1<small>（|b|²）</small></b>
+              <span>q₁ の状態　<span class="tp-math">|φ⟩</span></span>
+              <span>0 は |c|²、1 は |d|²</span>
             </button>
           </div>
-          <div class="caption">q₁ は <span class="tp-math">|+⟩</span> のまま。測定結果はまだ決まらない</div>
+          <div class="caption">q₁ は <span class="tp-math">|φ⟩</span> のまま。測定確率も変わらない</div>
         </div>
         <div class="card">
           <h3>量子もつれ状態（ベル対）</h3>
-          <div class="tp-eq">|Φ⁺⟩ = <span class="frac"><span><b data-term="0">|0⟩|0⟩</b> + <b data-term="1">|1⟩|1⟩</b></span><span>√2</span></span></div>
-          <p class="pair-before">q₀ の測定前　<span>q₁ の予測は 0 と 1 が各 50%</span></p>
+          <div class="pair-input">
+            <div class="tp-eq">|Φ⁺⟩ = <span class="frac"><span><b data-term="0">|0⟩|0⟩</b> + <b data-term="1">|1⟩|1⟩</b></span><span>√2</span></span></div>
+          </div>
+          <p class="pair-before">q₀ の測定前　<span>q₁ の予測　0 と 1 が各 50%</span></p>
           <div class="pair-split" role="group" aria-label="量子もつれ状態（ベル対）での第0量子ビットの測定結果を強調">
             <button value="0" aria-pressed="false">
               <b>q₀ の結果　0<small>（50%）</small></b>
               <span>q₁ の状態　<span class="tp-math">|0⟩</span></span>
-              <span>q₁ の予測　0 が 100%</span>
+              <span>0 が 100%</span>
             </button>
             <button value="1" aria-pressed="false">
               <b>q₀ の結果　1<small>（50%）</small></b>
               <span>q₁ の状態　<span class="tp-math">|1⟩</span></span>
-              <span>q₁ の予測　1 が 100%</span>
+              <span>1 が 100%</span>
             </button>
           </div>
           <div class="caption">q₀ を測った時点で、q₁ は <span class="tp-math">|0⟩</span> か <span class="tp-math">|1⟩</span> に確定</div>
@@ -1782,29 +1797,40 @@ body.overview #ink,body.overview #penbar{display:none}
 
 <section class="slide" data-id="ub-string">
   <div class="chap">第9章 量子テレポーテーション ／ 補足・教科書外</div>
-  <h2>ストリング図式で見る秘匿量子計算<small>9.5 の補足 ／ UBQC の測定1回分</small></h2>
-  <div class="body ub-proof">
-    <div class="ub-key">
-      <b>↑ 下から上へ読む</b><span>量子ビット</span><span>古典ビット</span>
-      <strong>δ = φ′ + θ + rπ = 45° + 90° + 180° = 315°</strong>
+  <h2>ZXカリキュラスで見る秘匿量子計算<small>9.5 の補足 ／ UBQC の測定1回分</small></h2>
+  <div class="body zx-proof">
+    <div class="zx-key">
+      <b>↑ 下から上へ</b>
+      <span><i class="zx-green"></i>Z スパイダー</span>
+      <span><i class="zx-red"></i>X スパイダー</span>
+      <span><i class="zx-h">H</i>アダマール</span>
+      <span>位相の空欄は 0°　全体の係数は省略</span>
     </div>
     <div class="duo">
       <div class="card">
-        <h3>利用者とサーバーが行う操作</h3>
-        <svg viewBox="0 0 530 320" role="img" aria-label="利用者がプラス状態に位相を加え、サーバーがCZで隣と結んで315度で測定し、利用者が結果を反転する"></svg>
+        <h3>サーバーへの指示　δ = 315°</h3>
+        <svg viewBox="0 0 530 300" role="img"></svg>
+        <div class="zx-formula">δ = φ′ + θ + rπ = 45° + 90° + 180°</div>
       </div>
-      <div class="card">
-        <h3>同じ結果を与える図式</h3>
-        <svg viewBox="0 0 530 320" role="img"></svg>
+      <div class="card" aria-live="polite">
+        <h3></h3>
+        <svg viewBox="0 0 530 300" role="img"></svg>
+        <div class="zx-formula"></div>
       </div>
     </div>
     <p aria-live="polite"></p>
-    <div class="ub-steps stpr tp-controls" role="group" aria-label="図式の変形を選ぶ">
-      <button class="b">1　位相回転を移す</button>
-      <button class="b">2　測定角を戻す</button>
-      <button class="b">3　結果を戻す</button>
+    <div class="zx-controls tp-controls">
+      <div role="group" aria-label="サーバーの測定結果を選ぶ">
+        サーバーの結果 <button class="b" value="0">b = 0</button><button class="b" value="1">b = 1</button>
+      </div>
+      <div class="zx-steps" role="group" aria-label="ZX図の変形を選ぶ">
+        <button class="b">1　色を変える</button>
+        <button class="b">2　緑を融合する</button>
+        <button class="b">3　復号する</button>
+      </div>
     </div>
   </div>
+
   <div class="pageno"></div>
 </section>
 
@@ -4014,49 +4040,64 @@ let exampleSphere;
   });
 })();
 
-/* 1頂点と隣接点の例。P は各 CZ と可換で、π の加算は測定のラベルを交換する。 */
+/* 固定した測定結果 b の枝。上端の赤は ⟨b|、直下の H と合わせると緑の効果になる。
+   緑の準備・CZ の制御・測定位相・効果を融合すると θ − δ + bπ ≡ −φ′ + (b⊕r)π。 */
 (()=>{
-  const panel=$('.ub-proof');
-  const [original,reduced]=panel.querySelectorAll('svg');
-  const buttons=panel.querySelectorAll('button');
-  const notes=[
-    '位相回転 P(θ) と CZ は、順序を入れ替えても同じ状態になる。',
-    '測定角から秘密の位相を引くと、δ − θ = 315° − 90° = 225°。',
-    '225° と 45° は同じ測定基底で、0 と 1 が逆。復号すると 45° の測定と同じになる。'
-  ];
-  function diagram(step){
-    const angle=[315,315,225,45][step];
-    const decoded=step===3;
-    const phase=step===0?235:145;
-    const label=(x,y,t,c='var(--ink)',cls='')=>
-      `<text x="${x}" y="${y}" fill="${c}" class="${cls}">${t}</text>`;
-    function operation(y,role,value,highlight){
-      const side=role==='利用者'?'blue':'purple';
-      const color='var(--'+side+')';
-      return `<rect x="166" y="${y-19}" width="144" height="38" rx="5" fill="${highlight?'var(--yellow)':'var(--'+side+'-l)'}" stroke="${color}" stroke-width="2"/>`+
-        label(88,y+7,step?(y===44?'結果の復号':y===100?'測定':'位相回転'):role,color)+label(238,y+8,value,color,'value');
+  const root=$('.zx-proof');
+  const [original,reduced]=root.querySelectorAll('svg');
+  const steps=root.querySelectorAll('.zx-steps button');
+  const bits=root.querySelectorAll('.zx-controls button[value]');
+  let b=0, step=3;
+  function diagram(svg,stage){
+    const decoded=stage===3, fused=stage===2;
+    const bit=decoded?1-b:b;
+    const phase=90-315+b*180;
+    const text=(x,y,txt,cls='')=>`<text x="${x}" y="${y}" class="${cls}">${txt}</text>`;
+    const spider=(x,y,color,angle)=>`<circle cx="${x}" cy="${y}" r="15" class="zx-${color}"/>`+
+      (angle===undefined?'':text(x+24,y+8,angle+'°','phase'));
+    const H=(x,y)=>`<rect x="${x-15}" y="${y-15}" width="30" height="30" rx="2"/>`+text(x,y+7,'H','zx-h-label');
+    // 右の線を H で挟んだ緑・赤の対は CZ を表す。右の入出力はグラフの隣接点。
+    let drawing='<path d="M391 272V13 M208 189H391"/>'+
+      H(391,243)+spider(391,189,'red')+H(391,135)+text(391,295,'隣の量子ビット','zx-note');
+    if(fused){
+      drawing+=spider(208,189,'green')+text(208,235,phase===-45?'−45°':'135°','zx-h-label')+
+        text(96,196,'合計の位相')+text(208,53,'緑の位相を足す')+
+        text(208,99,'θ − δ + bπ','zx-h-label')+
+        '<path d="M208 116V146 M201 139L208 146L215 139"/>';
+    }else{
+      drawing+='<path d="M208 263V26"/>'+
+        spider(208,263,'green',decoded?0:90)+text(96,270,decoded?'準備  |+⟩':'秘密の位相 θ')+
+        spider(208,189,'green')+text(96,196,'もつれの生成')+text(300,178,'CZ','zx-h-label')+
+        spider(208,119,'green',decoded?'−45':'−315')+text(96,126,decoded?'位相 −φ′':'位相 −δ')+
+        spider(208,26,stage===1?'green':'red',bit*180)+
+        text(96,33,decoded?'復号  s = '+bit:'結果  b = '+bit);
+      if(stage!==1)drawing+=H(208,72);
     }
-    return `<path d="M238 277V100 M409 277V8" stroke="var(--ink)" stroke-width="4"/>
-      <path d="M234 100V8 M242 100V8" stroke="#945000" stroke-width="3"/>
-      <path d="M238 190H409" stroke="var(--purple)" stroke-width="4"/>
-      <g fill="var(--purple)"><circle cx="238" cy="190" r="8"/><circle cx="409" cy="190" r="8"/></g>
-      <path d="M189 310V286L238 268L287 286V310Z" fill="var(--blue-l)" stroke="var(--blue)" stroke-width="2"/>`+
-      label(238,300,'|+⟩','var(--blue)','value')+label(409,302,'隣の量子ビット')+
-      label(88,197,step?'もつれの生成':'サーバー','var(--purple)')+label(323,182,'CZ','var(--purple)','value')+
-      (step<2?operation(phase,'利用者','P(90°)',step===1):'')+
-      operation(100,'サーバー','測定 '+angle+'°',step>=2)+
-      (decoded?'':operation(44,'利用者','⊕ 1',false)+label(262,79,'b','#945000','value'))+
-      label(263,20,'s','#945000','value');
+    svg.innerHTML=drawing;
+    svg.setAttribute('aria-label',fused?'融合した緑の位相は '+((phase+360)%360)+' 度':
+      (decoded?'本来の45度の測定。復号結果 '+bit:
+      '秘密の位相90度で準備し、CZで隣と結び315度で測定した結果 '+bit+(stage===1?'。赤とHを緑に変換':'')));
   }
-  function show(step){
-    reduced.innerHTML=diagram(step);
-    reduced.setAttribute('aria-label',notes[step-1]);
-    panel.querySelector('p').textContent=notes[step-1];
-    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',step===i+1));
+  function render(){
+    const s=1-b;
+    const info=[
+      ['H と赤いスパイダーを緑に変換','bπ = '+b*180+'°','上端の赤と H を、同じ位相の緑に置き換える。'],
+      ['つながった緑を1つに融合',`90° − 315° + ${180*b}° ≡ ${s?135:'−45'}°`,
+        '準備と測定の位相を足すと、秘密の位相 θ が打ち消される。'],
+      ['本来の測定　φ′ = 45°',`s = b ⊕ r = ${b} ⊕ 1 = ${s}`,
+        `合計の位相は −45° + ${s} × 180°。結果を反転すると、45° で測った場合と同じになる。`]
+    ][step-1];
+    diagram(original,0);
+    diagram(reduced,step);
+    reduced.previousElementSibling.textContent=info[0];
+    reduced.nextElementSibling.textContent=info[1];
+    root.querySelector('p').textContent=info[2];
+    steps.forEach((el,i)=>el.setAttribute('aria-pressed',step===i+1));
+    bits.forEach(el=>el.setAttribute('aria-pressed',b===Number(el.value)));
   }
-  original.innerHTML=diagram(0);
-  buttons.forEach((b,i)=>b.onclick=()=>{b.blur();show(i+1)});
-  show(3);
+  steps.forEach((el,i)=>el.onclick=()=>{step=i+1;el.blur();render()});
+  bits.forEach(el=>el.onclick=()=>{b=Number(el.value);el.blur();render()});
+  render();
 })();
 
 /* 共通部品（後半）：復習問題・スライド制御・一覧・黒ペン・レーザー。スライド固有のスクリプトより後に置く */
