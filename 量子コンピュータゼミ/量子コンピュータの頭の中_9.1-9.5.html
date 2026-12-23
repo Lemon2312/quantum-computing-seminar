@@ -414,10 +414,30 @@ button.b.playing { background:var(--blue); color:white }
 .swap-math .basis .eq[data-group],.swap-math .inverse { padding:3px 5px }
 .swap-math .basis .related,.swap-math .inverse.related { box-shadow:inset 0 -2px #efc03b }
 .swap-math .sign-rule { background:var(--blue-l); padding:3px 10px; border-radius:4px }
+.swap-math .recap { grid-template-columns:312px 1fr; gap:16px }
+.swap-math .flow { display:grid; width:100%; gap:4px; text-align:left; font-size:20px }
+.swap-math .flow div { display:flex; align-items:center; padding:8px 9px; line-height:1.35 }
+.swap-math .flow b { width:68px; font:700 18px var(--mono); color:var(--blue) }
 .swap-math .flow .related { box-shadow:inset 4px 0 var(--amber) }
-.swap-math .flow { display:grid; grid-template-columns:1fr; width:94%; gap:7px; text-align:left; font-size:21px }
-.swap-math .flow div { display:flex; gap:15px; align-items:center; padding:4px 10px }
-.swap-math .flow b { font:700 19px var(--mono); color:var(--blue) }
+.swap-math .flow div:nth-child(6) { margin-top:8px; position:relative }
+.swap-math .flow div:nth-child(6)::before { content:""; position:absolute; top:-7px; inset-inline:0; border-top:1px solid var(--border) }
+.swap-math .recap .panel { padding:12px; gap:0 }
+.swap-math .recap .recap-stage { display:grid; grid-template-rows:46px 210px 91px; padding:13px 19px; align-content:space-between }
+.recap .scene-head { display:flex; gap:8px; justify-content:space-between; align-items:center }
+.recap .scene-head h3 { color:var(--ink); font-size:24px }
+.recap .recap-stage svg { height:210px; font-size:20px }
+.recap .site { font:700 27px var(--mono) }
+.recap .link { stroke-width:3.4; stroke-linecap:round; fill:none }
+.recap .bell-name { font:26px var(--math) }
+.recap .formulas { display:grid; place-items:center; height:100%; border-top:1px solid var(--border); background:var(--bg) }
+.recap .formulas > * { grid-area:1/1 }
+.recap .formulas .eq { font-size:30px }
+.recap .formulas .terms-inline { font-size:24px }
+.recap .gate-arrow { display:inline-grid; vertical-align:middle; margin:0 16px; line-height:1; color:var(--blue); font-size:24px }
+.recap .gate-arrow::after { content:"⟶"; font-size:34px }
+.recap .gate { background:var(--yellow); border-radius:4px; padding:3px 10px }
+.recap .during { opacity:0 }
+@media print { .recap .replay { display:none } }
 .swap-controls { min-height:46px }
 .swap-controls .sb { width:54px; height:42px }
 .swap-controls .pick { font-size:24px; color:var(--blue); padding:3px 13px; background:white; border:1px solid var(--border); border-radius:4px }
@@ -2309,14 +2329,131 @@ illustrate('distance',5600,(t,get,fade)=>{
   }
   const refs=[[initial],[reorder],[basis,expand],[collect],[match],[measure],[correct]];
   const number=i=>String(i+1).padStart(2,'0');
+  // まとめでは量子ビットの位置を固定する。01〜06 は同じ状態の表記だけが変わる。
+  const recapNames=['2 組のベル対','記述順の変更','ベル基底で展開','同じ因子でくくる','BC と AD の対応','BC をベル測定','必要なら D を補正'];
+  function recapDiagram(){
+    const measured=recap>=5, correction=recap===6;
+    const [v,,,,ops]=bells[outcome];
+    const site=(x,q,outer)=>{
+      const ink=outer?'var(--end)':'var(--blue)';
+      return `<g transform="translate(${x} 95)">
+        <circle r="29" fill="${outer?'var(--end-bg)':'var(--blue-l)'}" stroke="${ink}" stroke-width="3"/>
+        <text y="9" class="site" fill="${ink}">${q}</text></g>`;
+    };
+    // 2 本の波線を中央の測定器の下に通し、BC と交差させない。
+    const strands=[-1,1].map(sign=>Array.from({length:145},(_,i)=>{
+      const t=i/144, x=70+660*t;
+      const y=95+87*(1-(2*t-1)**6)+sign*10*Math.sin(18*Math.PI*t);
+      return (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+    }).join('')).join('');
+    const original=`<g class="original-links ${measured?'during':''}">
+      ${[99,489].map(x=>`<use href="#short-link" class="link" transform="translate(${x} 95) scale(.883 1)" stroke="var(--blue)"/>
+      <text class="bell-name" x="${x+106}" y="62" fill="var(--blue)">${ket('Φ⁺')}</text>`).join('')}
+    </g>`;
+    const meter=`<g class="meter during">
+      <path d="M371 103a29 29 0 0 1 58 0" stroke="var(--blue)" stroke-width="3" fill="none"/>
+      <g transform="translate(400 103)"><path class="needle" d="M0 0V-36" stroke="var(--blue)" stroke-width="4" stroke-linecap="round"/></g>
+      <circle cx="400" cy="103" r="5" fill="var(--blue)"/>
+      <text x="400" y="146">ベル測定</text></g>`;
+    const result=`<g class="measured">
+      <text x="400" y="147" fill="var(--blue)">測定結果　<tspan class="bell-name">${ket(v)}</tspan></text>
+      <path d="${strands}" stroke="var(--end)" class="link"/>
+      <rect x="344" y="161" width="112" height="42" rx="18" fill="var(--end-bg)"/>
+      <text x="400" y="189" fill="var(--end)">交換完了</text></g>`;
+    const send=`<path d="M511 95H687m-12 -9 12 9 -12 9" fill="none" stroke="var(--amber)" stroke-width="3"/>
+      <text x="600" y="64" fill="#854000">古典通信</text>
+      <g class="packet during"><rect x="474" y="74" width="72" height="42" rx="5" fill="var(--yellow)" stroke="var(--amber)"/>
+      <text x="510" y="103" class="bell-name">${ket(v)}</text></g>
+      <g class="bob-op"><path d="M730 125V169" stroke="var(--amber)" stroke-width="2" stroke-dasharray="4 4"/>
+        <rect x="675" y="169" width="110" height="36" rx="6" fill="var(--yellow)"/>
+      <text x="730" y="194">${ops.join(' → ')||'補正なし'}</text></g>`;
+    const description=measured?'B と C のベル測定の結果は '+v+'。A と D がベル対になる。':'A と B、C と D がそれぞれベル対。';
+    return `<svg viewBox="0 0 800 210" role="img" aria-label="${description}">
+      <text x="70" y="28">アリス</text><text x="400" y="28">量子リピーター</text><text x="730" y="28">ボブ</text>
+      <rect x="290" y="44" width="220" height="114" rx="9" fill="#eff6ff" stroke="var(--border)" stroke-width="2"/>
+      ${!correction?original:''}${measured?result:''}${correction?send:''}
+      ${recap===5?meter:''}
+      ${site(70,'A',true)}${site(340,'B',false)}${site(460,'C',false)}${site(730,'D',true)}
+    </svg>`;
+  }
+  function recapFormula(){
+    const [v,,,,ops]=bells[outcome], [bits,parts]=orderRows[component];
+    const pair=bells[factor][0];
+    switch(recap){
+      case 0:return eq(omega('ABCD')+' = '+product);
+      case 1:{
+        // 0000 と 1111 だけでは並べ替えが見えないため、別の項も併記する。
+        const example=orderRows[component===1?2:1];
+        return eq(ket(bits,'ABCD')+' = '+parts+'　　'+ket(example[0],'ABCD')+' = '+example[1]);
+      }
+      case 2:return eq(bc(pairs[component])+' = '+frac(replaceBC(component)));
+      case 3:return eq(frac('1','2√2')+bc(pair)+color('('+definition(factor)+')','AD')+' = ½ '+bc(pair)+ad(pair));
+      case 4:return eq(omega('BCAD')+' = ½ ['+bells.map(([s])=>bc(s)+ad(s)).join(' + ')+']','terms-inline');
+      case 5:return eq(product,'during before-eq')+eq(bc(v)+'　⇒　'+ad(v)+' = '+frac(definition(outcome)),'after-eq');
+      case 6:{
+        let current=outcome, path=ad(v);
+        for(const op of ops){
+          current=op==='X'?current-2:0;
+          path+=`<span class="gate-step"><span class="gate-arrow"><span class="gate">${op}${sub('D')}</span></span>${ad(bells[current][0])}</span>`;
+        }
+        return eq(ops.length?path:path+' = '+frac(definition(0)));
+      }
+    }
+  }
   function summary(){
-    const list=items=>`<div class="flow">${items.map(([n,title])=>`<div><b>${refs[n].map(page=>number(pages.indexOf(page))).join('–')}</b>${title}</div>`).join('')}</div>`;
-    return panels(h('測定前　状態は変わらない')+
-      list([[0,'AB と CD のベル対をテンソル積で表す'],[1,'記述順を ABCD から BCAD に変更'],[2,'BC をベル基底で表して展開'],[3,'同じベル状態でくくる'],[4,'BC と AD の対応を確認']]),
-      h('ベル測定で交換が完了し、補正は任意')+list([[5,'中央の B と C をベル測定']])+
-      note('どの測定結果でも A と D はベル対になる')+
-      list([[6,'結果を伝え、必要なら D を補正して '+ket('Φ⁺')+' にそろえる']])+
-      eq(ad('Φ⁺')+' = '+frac(definition(0)),'answer'));
+    const list=recapNames.map((title,n)=>`<div><b>${refs[n].map(page=>number(pages.indexOf(page))).join('–')}</b>${title}</div>`).join('');
+    const titles=['AB と CD は独立したベル対','BC を先に書く。量子ビットの位置は同じ',
+      'BC の計算基底をベル基底で表す','BC のベル状態でくくり、AD の項をまとめる',
+      '測定前の状態を 4 通りの組で表す',
+      '<span class="bc">B と C</span> を測ると、<span class="ad">A と D</span> がベル対になる',
+      '交換は完了。必要なら '+ket('Φ⁺')+' にそろえる'];
+    const replay=recap>=5?`<button class="b replay">▶ ${recap===5?'交換':'通知と補正'}を再生</button>`:'';
+    return `<div class="pair-view recap">
+      <div class="panel card"><div class="flow">${list}</div></div>
+      <div class="panel card recap-stage"><div class="scene-head">${h(titles[recap])}${replay}</div>
+        ${recapDiagram()}<div class="formulas">${recapFormula()}</div>
+      </div></div>`;
+  }
+  // タブを開いた時点では静止画。再生ボタンでその操作だけを一度動かす。
+  let animations=[];
+  function finishRecap(){
+    animations.forEach(a=>a.cancel());
+    animations=[];
+    const button=view.querySelector('.replay');
+    if(button)button.textContent='▶ '+(recap===5?'交換':'通知と補正')+'を再生';
+  }
+  stoppers.push(finishRecap);
+  function playRecap(button){
+    if(animations.length){
+      const paused=animations[0].playState==='paused';
+      animations.forEach(a=>paused?a.play():a.pause());
+      button.textContent=paused?'Ⅱ 一時停止':'▶ 再開';
+      return;
+    }
+    const duration=recap===5?4200:3700;
+    const animate=(selector,frames)=>{
+      for(const node of view.querySelectorAll(selector))
+        animations.push(node.animate(frames,{duration,fill:'both'}));
+    };
+    const fade=(selector,offset,opacity)=>animate(selector,{offset,opacity});
+    if(recap===5){
+      fade('.original-links,.before-eq',[0,.48,.6,1],[1,1,0,0]);
+      fade('.meter',[0,.17,.27,.5,.6,1],[0,0,1,1,0,0]);
+      if(!reduced.matches)animate('.needle',{transform:['rotate(-60deg)','rotate(-60deg)','rotate(48deg)','rotate(48deg)'],offset:[0,.23,.49,1]});
+      fade('.measured',[0,.6,.79,1],[0,0,1,1]);
+      fade('.after-eq',[0,.69,.87,1],[0,0,1,1]);
+    }else{
+      fade('.packet',[0,.07,.43,.5,1],[0,1,1,0,0]);
+      if(!reduced.matches)animate('.packet',{transform:['translateX(0px)','translateX(152px)','translateX(152px)'],offset:[0,.47,1]});
+      fade('.bob-op',[0,.46,.58,1],[0,0,1,1]);
+      view.querySelectorAll('.gate-step').forEach((node,i)=>{
+        const start=.52+.22*i;
+        animations.push(node.animate({offset:[0,start,start+.14,1],opacity:[0,0,1,1]},{duration,fill:'both'}));
+      });
+    }
+    button.textContent='Ⅱ 一時停止';
+    const first=animations[0];
+    first.onfinish=()=>{if(animations[0]===first)finishRecap()};
   }
   // 同じ番号の項を結ぶ。展開は展開前の項、整理は共通のベル状態で分類する。
   function linkTerms(){
@@ -2373,8 +2510,7 @@ illustrate('distance',5600,(t,get,fade)=>{
       case summary:
         connect('.flow div');
         for(const ref of refs[recap])tabs.children[pages.indexOf(ref)].classList.add('related');
-        if(recap===5)view.querySelector('.note').classList.add('related');
-        if(recap===6)view.querySelector('.answer').classList.add('related');
+        if(recap>=5)view.querySelector('.replay').onclick=e=>playRecap(e.currentTarget);
         break;
     }
   }
@@ -2404,15 +2540,16 @@ illustrate('distance',5600,(t,get,fade)=>{
   options.innerHTML='<span></span>'+bells.map(([v])=>`<button class="pick">${ket(v)}</button>`).join('');
   const picks=[...options.querySelectorAll('button')];
   function show(i){
+    finishRecap();
     step=(i+pages.length)%pages.length;
     [...tabs.children].forEach((button,k)=>button.setAttribute('aria-pressed',k===step));
-    options.hidden=![collect,measure,correct].includes(pages[step]);
+    options.hidden=![collect,measure,correct].includes(pages[step]) && !(pages[step]===summary && recap>=5);
     options.firstElementChild.textContent=pages[step]===collect?'くくるベル状態':'BC の測定結果';
     picks.forEach((button,k)=>button.setAttribute('aria-pressed',k===(pages[step]===collect?factor:outcome)));
     view.innerHTML=pages[step]();
     const help=slide.querySelector('.term-help');
     help.hidden=!options.hidden;
-    help.textContent=pages[step]===summary?'各行を選ぶと、対応するタブが光ります':'式の項を選ぶと、対応する項が光ります';
+    help.textContent=pages[step]===summary?'左の行を選ぶと、図と式が切り替わります':'式の項を選ぶと、対応する項が光ります';
     linkTerms();
   }
   [...tabs.children].forEach((button,i)=>button.onclick=()=>{button.blur();show(i)});
