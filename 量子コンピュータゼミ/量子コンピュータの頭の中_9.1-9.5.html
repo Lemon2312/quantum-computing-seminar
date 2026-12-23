@@ -454,26 +454,21 @@ button.b.playing { background:var(--blue); color:white }
 .swap-math .pair-states { display:grid; grid-template-columns:1fr 1fr; width:100% }
 .swap-math .pair-states .eq { font-size:24px }
 .swap-math .pair-product { width:100%; border-top:1px solid var(--border); padding-top:12px }
-/* 19枚目　回路の CZ とグラフの辺を同じ順に示す。 */
-.graph-intro { display:grid; grid-template-rows:auto 325px auto 44px; align-content:space-evenly; text-align:center }
+/* 19枚目　回路の CZ とグラフの辺を静止図で比較する。 */
+.graph-intro { display:grid; grid-template-rows:auto 342px auto; align-content:space-evenly; text-align:center }
 .graph-intro > p { font-size:24px; font-weight:600; line-height:1.45 }
 .graph-intro .tp-math { font-size:1.2em }
 .graph-intro .duo .card { padding:11px 18px; display:grid; grid-template-rows:38px 1fr; align-items:center }
 .graph-intro .card h3 { margin:0 }
 .graph-intro svg { width:100%; height:255px; display:block; font:700 22px var(--mono); text-anchor:middle }
 .graph-intro .input-ket { font:26px var(--math); fill:var(--ink) }
-.graph-intro .gate,.graph-intro .vertex { color:var(--blue) }
-.graph-intro .vertex.linked { color:var(--purple) }
-.graph-intro .gate.current,.graph-intro .vertex.current { color:var(--amber) }
-.graph-intro .vertex.current circle,.graph-intro .gate.current rect { fill:var(--yellow) }
-.graph-intro .edge { stroke:var(--purple); stroke-width:5; stroke-linecap:round }
-.graph-intro .edge.current { stroke:var(--amber); stroke-width:7 }
-.graph-intro .gate.waiting { opacity:.16 }
-.graph-intro .graph-controls button { min-width:90px; height:42px; font-size:19px }
+.graph-wires { color:var(--blue) }
+.graph-nodes { color:var(--purple) }
+.graph-nodes .edge { stroke:currentColor; stroke-width:5; stroke-linecap:round }
+
 .graph-controls .graph-play { width:210px; white-space:nowrap; color:white; background:var(--blue) }
 .graph-controls .graph-play:hover { background:var(--accent) }
 .graph-controls button[aria-pressed=true] { background:var(--yellow); box-shadow:inset 0 -3px var(--amber) }
-.graph-controls sub { margin-left:2px; font-size:75% }
 
 /* 20枚目　同じグラフ状態で測定角だけを変え、補正後の状態と比較する。 */
 .mb { display:grid; grid-template-rows:64px 342px 46px 44px; align-content:space-evenly; text-align:center; font-size:24px; font-weight:600 }
@@ -1333,10 +1328,6 @@ body.overview #ink,body.overview #penbar{display:none}
       </div>
     </div>
     <p>測定型量子計算では、グラフ状態の量子ビットを<span class="bob">順に測定して計算を進める。</span></p>
-    <div class="graph-controls stpr tp-controls" role="group" aria-label="グラフ状態の作り方">
-      <button class="b graph-play">▶ 作り方を再生</button>
-      <button class="b" data-count="0">準備</button>
-    </div>
   </div>
   <div class="pageno"></div>
 </section>
@@ -2737,7 +2728,6 @@ const graphPairs=[[0,1],[1,2],[3,4],[4,5],[1,4]];
 {
   const slide=$('[data-id=graph]');
   const wires=slide.querySelector('.graph-wires'), graph=slide.querySelector('.graph-nodes');
-  const controls=slide.querySelector('.graph-controls'), play=controls.querySelector('.graph-play');
   const nodes=Array.from({length:6},(_,i)=>[90+170*(i%3),57+138*Math.floor(i/3)]);
   const lineY=i=>26+40*i;
   const vertex=(x,y,i,r)=>`<g class="vertex" transform="translate(${x} ${y})">
@@ -2747,65 +2737,11 @@ const graphPairs=[[0,1],[1,2],[3,4],[4,5],[1,4]];
     <text class="input-ket" x="81" y="${lineY(i)+8}">|+⟩</text>
     <path d="M111 ${lineY(i)}H504" stroke="var(--border)" stroke-width="2.4"/>`).join('')+
     graphPairs.map(([a,b],i)=>`<g class="gate" transform="translate(${157+i*76} 0)" fill="currentColor">
-      <rect x="-19" y="${lineY(a)-16}" width="38" height="${lineY(b)-lineY(a)+32}" rx="10" fill="none" fill-opacity=".72"/>
       <path d="M0 ${lineY(a)}V${lineY(b)}" stroke="currentColor" stroke-width="3.5"/>
       <circle cy="${lineY(a)}" r="8"/><circle cy="${lineY(b)}" r="8"/></g>`).join('');
-  graph.innerHTML=graphPairs.map(([a,b])=>`<path class="edge" pathLength="1" d="M${nodes[a].join(' ')}L${nodes[b].join(' ')}"/>`).join('')+
+  graph.innerHTML=graphPairs.map(([a,b])=>`<path class="edge" d="M${nodes[a].join(' ')}L${nodes[b].join(' ')}"/>`).join('')+
     nodes.map(([x,y],i)=>vertex(x,y,i,29)).join('');
-  controls.insertAdjacentHTML('beforeend',graphPairs.map(([a,b],i)=>
-    `<button class="b" data-count="${i+1}" aria-label="${a+1} と ${b+1} に CZ">CZ<sub>${a+1},${b+1}</sub></button>`).join('')+
-    '<button class="b" data-count="all">完成図</button>');
-  const gates=wires.querySelectorAll('.gate'), edges=graph.querySelectorAll('.edge');
-  const buttons=controls.querySelectorAll('[data-count]');
-  let timer=0, count=graphPairs.length, complete=true;
-  function draw(n,all=false,animate=false){
-    count=n;complete=all;
-    const pair=all?[]:graphPairs[n-1]||[];
-    gates.forEach((gate,i)=>{
-      const current=i===n-1&&!all, edge=edges[i];
-      gate.classList.toggle('current',current);
-      gate.classList.toggle('waiting',i>=n);
-      edge.classList.toggle('current',current);
-      edge.style.display=i<n?'':'none';
-      edge.getAnimations().forEach(a=>a.cancel());
-      if(current&&animate&&!reduced.matches){
-        edge.animate([{strokeDasharray:'0 1'},{strokeDasharray:'1 1'}],{duration:510,easing:'ease-out'});
-      }
-    });
-    slide.querySelectorAll('.vertex').forEach((node,i)=>{
-      const k=i%nodes.length;
-      node.classList.toggle('current',pair.includes(k));
-      node.classList.toggle('linked',i>=nodes.length&&graphPairs.slice(0,n).some(p=>p.includes(k)));
-    });
-    graph.setAttribute('aria-label',n?'CZ をかけた組　'+graphPairs.slice(0,n).map(([a,b])=>(a+1)+' と '+(b+1)).join('、'):'独立した6個の量子ビット');
-    buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.count===(all?'all':String(n))));
-  }
-  function stop(){
-    clearTimeout(timer);timer=0;
-    play.textContent=complete||!count||count===graphPairs.length?'▶ 作り方を再生':'▶ 再開';
-  }
-  function advance(){
-    if(count===graphPairs.length){draw(count,true);stop();return}
-    draw(count+1,false,true);
-    timer=setTimeout(advance,1550);
-  }
-  play.onclick=()=>{
-    play.blur();
-    if(timer){stop();return}
-    if(complete||count===graphPairs.length)draw(0);
-    play.textContent='Ⅱ 一時停止';
-    timer=setTimeout(advance,count?150:1100);
-  };
-  buttons.forEach(b=>b.onclick=()=>{
-    const all=b.dataset.count==='all';
-    draw(all?graphPairs.length:Number(b.dataset.count),all,true);
-    stop();b.blur();
-  });
-  function finish(){draw(graphPairs.length,true);stop()}
-  stoppers.push(finish);
-  onEnter.graph=finish;
-  addEventListener('beforeprint',finish);
-  finish();
+  graph.setAttribute('aria-label','CZ をかけた組　'+graphPairs.map(([a,b])=>(a+1)+' と '+(b+1)).join('、'));
 }
 
 /* A を |±α⟩ で測定。X^s 補正後の B は、全体位相を除き
